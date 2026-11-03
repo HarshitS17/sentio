@@ -2,9 +2,12 @@ package com.sentio.config;
 
 import lombok.Getter;
 import lombok.Setter;
+import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -22,6 +25,13 @@ import java.util.List;
 @Component
 @ConfigurationProperties(prefix = "app")
 public class AppProperties {
+
+    /**
+     * Explicit deployment override. Kept separate from the app.* binding because
+     * the documented public variable is APP_RSS_FEEDS (with both words separated).
+     */
+    @Value("${APP_RSS_FEEDS:__sentio_rss_feeds_unset__}")
+    private String rssFeedsOverride;
 
     /**
      * List of ticker symbols to track, e.g. ["AAPL", "TSLA", "NVDA", "MSFT"].
@@ -47,4 +57,21 @@ public class AppProperties {
      * Comes from app.price-poll-interval-seconds in application.yaml.
      */
     private int pricePollIntervalSeconds = 60;
+
+    @PostConstruct
+    void applyOverridesAndValidate() {
+        if (!"__sentio_rss_feeds_unset__".equals(rssFeedsOverride)) {
+            rssFeeds = Arrays.stream(rssFeedsOverride.split(",", -1))
+                    .map(String::trim)
+                    .toList();
+        }
+
+        if (tickers == null || rssFeeds == null || tickers.size() != rssFeeds.size()) {
+            throw new IllegalStateException("app.tickers and app.rss-feeds must contain the same number of entries");
+        }
+        if (tickers.stream().anyMatch(ticker -> ticker == null || ticker.isBlank())
+                || rssFeeds.stream().anyMatch(feed -> feed == null || feed.isBlank())) {
+            throw new IllegalStateException("app.tickers and app.rss-feeds must not contain blank entries");
+        }
+    }
 }

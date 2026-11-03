@@ -1,6 +1,6 @@
 package com.sentio.config;
 
-import org.springframework.beans.factory.annotation.Value;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.config.CorsRegistry;
 import org.springframework.web.reactive.config.WebFluxConfigurer;
@@ -18,19 +18,18 @@ import org.springframework.web.reactive.config.WebFluxConfigurer;
  *   CORS_ALLOWED_ORIGINS=http://localhost:3000,https://sentio-ui.vercel.app
  */
 @Configuration
+@RequiredArgsConstructor
 public class CorsConfig implements WebFluxConfigurer {
 
-    @Value("${cors.allowed-origins:http://localhost:3000,http://127.0.0.1:3000}")
-    private String[] allowedOrigins;
+    private final CorsProperties corsProperties;
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
-                .allowedOriginPatterns("*")   // allows any origin incl. Vercel previews
-                .allowedOrigins(allowedOrigins)
+                .allowedOrigins(corsProperties.resolveAllowedOrigins().toArray(String[]::new))
                 .allowedMethods("GET", "OPTIONS")
                 .allowedHeaders("*")
                 .exposedHeaders("Content-Type", "Cache-Control")
-                .maxAge(3600);
+                .maxAge(corsProperties.getMaxAge());
     }
 }
