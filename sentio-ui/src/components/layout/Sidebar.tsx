@@ -46,7 +46,7 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
                 </div>
                 
                 <div className="flex flex-col pt-1">
-                  <span className="text-white text-3xl tracking-wide" style={{ fontFamily: 'var(--font-pacifico), cursive' }}>
+                  <span className="text-white text-3xl tracking-wide" style={{ fontFamily: 'var(--font-pacifico, cursive)' }}>
                     Sentio
                   </span>
                   <span className="text-white/70 text-[0.45rem] tracking-[0.2em] font-bold mt-[-4px] uppercase">
