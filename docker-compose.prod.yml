@@ -1,0 +1,219 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# Sentio — PRODUCTION stack (Oracle Cloud Always Free)
+#
+# Run with:  docker compose -f docker-compose.prod.yml up -d --build
+#
+# ── NETWORK EXPOSURE POLICY (deliberate) ────────────────────────────────────
+# Only two things are reachable from the public internet:
+#
+#   • SSH      → the OCI VM itself (set in the OCI security list, not here)
+#   • 80 + 443 → the Caddy reverse proxy, the only container that publishes ports
+#
+# Kafka (9092) and Redis (6379) publish NO ports — they are reachable only from
+# other containers on the `sentio-net` bridge. The Spring Boot app also does NOT
+# publish 8080: Caddy reaches it over the internal network instead.
+#
+# Why this matters: an exposed Kafka PLAINTEXT listener would let anyone on the
+# internet read the news stream and inject fake sentiment scores. An exposed Redis
+# would grant full read/write access to the sentiment cache and prices. Neither
+# has authentication configured.
+# ══════════════════════════════════════════════════════════════════════════════
+
+name: sentio
+
+services:
+  # ────────────────────────────────────────────────────────────────────────────
+  # ZooKeeper — Kafka coordination. No published ports.
+  # ────────────────────────────────────────────────────────────────────────────
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.16
+    container_name: sentio-zookeeper
+    restart: unless-stopped
+    networks:
+      - sentio-net
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    healthcheck:
+      # `ruok` answers "imok" only once the server accepts connections.
+      test: ["CMD-SHELL", "echo ruok | nc -w 2 localhost 2181 | grep -q imok"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # Kafka — event bus. No published ports.
+  #
+  # The original docker-compose.yml exposed PLAINTEXT_HOST on 9092 because the
+  # app ran on the developer's Mac. Here the app is a container on this same
+  # network, so it uses the INTERNAL listener and no host port is published.
+  # ────────────────────────────────────────────────────────────────────────────
+  kafka:
+    image: confluentinc/cp-kafka:7.5.16
+    container_name: sentio-kafka
+    restart: unless-stopped
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    networks:
+      - sentio-net
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+
+      # A single internal listener on 29092. There is deliberately NO external
+      # listener — nothing outside this network should ever speak to Kafka.
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092
+      # What Kafka hands back to clients after the metadata handshake. This MUST
+      # be the in-network service name: a client told "localhost" would try to
+      # connect to itself and fail.
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+
+      # Single node, so every replication factor must be 1.
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+
+      # Kafka's default heap is 1GB — a large slice of a small VM. Capping it
+      # keeps the JVM from starving Redis and the app.
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx768m"
+
+      # Retention is the difference between a demo and a 47GB disk filling up in
+      # a week. 6 hours far exceeds the 10-minute snapshot TTL the app uses, so
+      # nothing the app still needs is ever evicted.
+      KAFKA_LOG_RETENTION_HOURS: 6
+      KAFKA_LOG_SEGMENT_BYTES: 268435456
+      KAFKA_LOG_RETENTION_CHECK_INTERVAL_MS: 900000
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      # Checking the broker API (not just an open socket) means we only report
+      # healthy once Kafka can actually serve metadata.
+      test: ["CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:29092"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # Redis — sentiment snapshot + price cache. No published ports.
+  # ────────────────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: sentio-redis
+    restart: unless-stopped
+    networks:
+      - sentio-net
+    # ── WHY PERSISTENCE IS DISABLED ────────────────────────────────────────
+    # Everything Sentio stores is a cache: price ticks expire after 5 minutes,
+    # sentiment snapshots after 10. Nothing justifies a disk write, and disabling
+    # RDB/AOF removes a background fork that would spike memory on a small VM.
+    # The pipeline rebuilds all of it within a minute of a restart anyway.
+    command: >
+      redis-server
+      --save ""
+      --appendonly no
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # Sentio API — Spring Boot (WebFlux). No published ports; Caddy proxies to it.
+  # ────────────────────────────────────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentio-app
+    restart: unless-stopped
+    depends_on:
+      kafka:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - sentio-net
+    environment:
+      # Service names, not localhost — the app is a container and resolves peers
+      # through Docker's embedded DNS.
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: "6379"
+      SERVER_PORT: "8080"
+
+      # ── CORS ──────────────────────────────────────────────────────────────
+      # Must be the exact origin the browser sends. Set this in .env to add Vercel
+      # preview domains without rebuilding the image.
+      CORS_ALLOWED_ORIGINS: "${CORS_ALLOWED_ORIGINS:-https://sentio-ui.vercel.app}"
+      CORS_MAX_AGE: "${CORS_MAX_AGE:-3600}"
+
+      # Keep ticker/feed lists aligned. AppProperties rejects mismatched lengths
+      # during startup rather than assigning a feed to the wrong ticker.
+      APP_TICKERS: "${APP_TICKERS:-AAPL,TSLA,NVDA,MSFT}"
+      APP_RSS_FEEDS: "${APP_RSS_FEEDS:-https://feeds.finance.yahoo.com/rss/2.0/headline?s=AAPL&region=US&lang=en-US,https://feeds.finance.yahoo.com/rss/2.0/headline?s=TSLA&region=US&lang=en-US,https://feeds.finance.yahoo.com/rss/2.0/headline?s=NVDA&region=US&lang=en-US,https://feeds.finance.yahoo.com/rss/2.0/headline?s=MSFT&region=US&lang=en-US}"
+      APP_SCRAPEINTERVALSECONDS: "${SCRAPE_INTERVAL_SECONDS:-30}"
+      APP_PRICEPOLLINTERVALSECONDS: "${PRICE_POLL_INTERVAL_SECONDS:-60}"
+
+      LOGGING_LEVEL_COM_SENTIO: "${LOG_LEVEL:-INFO}"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      # The endpoint returns 200 only after real Kafka and Redis probes succeed.
+      start_period: 120s
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # Caddy — TLS termination + HTTP→HTTPS redirect.
+  # The ONLY container publishing ports to the host.
+  #
+  # Caddy rather than nginx because it obtains and renews Let's Encrypt
+  # certificates automatically over ACME with no config, as long as a DNS A
+  # record already points at this VM and 80/443 are open in the OCI security list.
+  # ────────────────────────────────────────────────────────────────────────────
+  caddy:
+    image: caddy:2-alpine
+    container_name: sentio-caddy
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      - sentio-net
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"   # HTTP/3
+    environment:
+      # Public hostname. Needs an A record pointing at this VM, otherwise the
+      # Let's Encrypt HTTP-01 challenge fails and no certificate is issued.
+      SENTIO_DOMAIN: "${SENTIO_DOMAIN:?Set SENTIO_DOMAIN in .env — see .env.example}"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Persisted so container restarts don't burn through the Let's Encrypt
+      # certificate-issue rate limit.
+      - caddy-data:/data
+      - caddy-config:/config
+
+networks:
+  # NOT `internal: true` — that would block the outbound internet access needed
+  # to reach Yahoo Finance RSS and the quote API. An ordinary bridge is correct;
+  # its isolation guarantee (no inbound reachability without a published port) is
+  # exactly what the exposure policy above relies on.
+  sentio-net:
+    driver: bridge
+
+volumes:
+  kafka-data:
+  caddy-data:
+  caddy-config:

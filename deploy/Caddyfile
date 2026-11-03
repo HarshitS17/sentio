@@ -1,0 +1,86 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# Sentio — Caddy reverse proxy
+#
+# Caddy terminates TLS with a Let's Encrypt certificate and forwards plain HTTP
+# to the Spring Boot container on the internal Docker network.
+#
+# REQUIRED SETUP (otherwise no certificate is issued):
+#   1. A DNS A record for SENTIO_DOMAIN pointing at the VM's public IP.
+#   2. TCP 80 and 443 open in the OCI security list. Port 80 is required even for
+#      HTTPS-only use — the ACME HTTP-01 challenge needs it.
+#
+# On first boot Caddy requests the cert automatically and renews it ~30 days
+# before expiry. Certificates live in the caddy-data volume, so restarts don't
+# re-trigger issuance (which is rate-limited by Let's Encrypt).
+# ══════════════════════════════════════════════════════════════════════════════
+
+{
+	# Email for Let's Encrypt expiry notices. Optional but recommended.
+	email {$ACME_EMAIL:admin@example.com}
+
+	# Uncomment to see every request in `docker logs sentio-caddy`:
+	# debug
+}
+
+# `{$SENTIO_DOMAIN}` is injected from the Compose environment. Production
+# Compose requires SENTIO_DOMAIN to be set; configure it in the production
+# environment file before validating or starting this stack.
+{$SENTIO_DOMAIN} {
+	encode zstd gzip
+
+	# ── SSE SUPPORT ────────────────────────────────────────────────────────────
+	# Server-Sent Events is a long-lived, unbuffered response. Two settings are
+	# mandatory for /api/sentiment/stream/{ticker} to work behind a proxy:
+	#
+	#   flush_interval -1 disables response buffering entirely. Without it Caddy
+	#     accumulates small writes and the browser sees nothing for many seconds.
+	#   request_body off - not needed for GETs, but avoids any body handling.
+	#
+	# Nginx users hit this constantly: without flush_interval -1 the stream
+	# appears frozen even though events are flowing.
+	header {
+		# Tell intermediaries not to buffer this response.
+		X-Accel-Buffering "no"
+		# Some proxies still try to cache; this is harmless for our read-only API.
+		Cache-Control "no-cache, no-transform"
+	}
+
+	# ── API ROUTES ────────────────────────────────────────────────────────────
+	# Everything under /api goes to the app container on the internal network.
+	# `app` resolves via Docker's embedded DNS — the app publishes no host port.
+	handle /api/* {
+		reverse_proxy app:8080 {
+			# Stream responses straight through with no buffering or timeout.
+			flush_interval -1
+		}
+	}
+
+	# ── HEALTH CHECK ──────────────────────────────────────────────────────────
+	# A tiny unauthenticated liveness probe so uptime checks and the OCI load
+	# balancer do not have to hit a full API route.
+	handle /healthz {
+		respond "ok" 200
+	}
+
+	# ── STATIC UI ─────────────────────────────────────────────────────────────
+	# src/main/resources/static/index.html is bundled into the jar and served by
+	# Spring at the root. This is the legacy single-page dashboard, kept working
+	# as a zero-JavaScript fallback for the Next.js app.
+	handle {
+		reverse_proxy app:8080
+	}
+
+	# ── ACCESS LOG ────────────────────────────────────────────────────────────
+	log {
+		output stdout
+		format console
+	}
+}
+
+# ── HTTP → HTTPS ─────────────────────────────────────────────────────────────
+# Enforced in Caddy rather than at the browser so plaintext never leaves the VM.
+# Note this block also covers SENTIO_DOMAIN, so the redirect happens before any
+# routing above.
+http://{$SENTIO_DOMAIN} {
+	redir https://{host}{uri} permanent
+}
