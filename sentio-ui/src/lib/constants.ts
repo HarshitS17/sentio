@@ -54,9 +54,12 @@ export const TICKER_INFO: Record<string, { name: string; color: string; sector: 
 };
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080';
+  (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080').replace(/\/+$/, '');
+export const API_IS_INSECURE =
+  typeof window !== 'undefined' && window.location.protocol === 'https:' && API_BASE_URL.startsWith('http://');
 
 export const API_ENDPOINTS = {
+  health: `${API_BASE_URL}/api/health`,
   price: (ticker: string) => `${API_BASE_URL}/api/price/${ticker}`,
   fullSnapshot: (ticker: string) => `${API_BASE_URL}/api/price/full/${ticker}`,
   sentimentSnapshot: (ticker: string) => `${API_BASE_URL}/api/sentiment/snapshot/${ticker}`,

@@ -44,3 +44,42 @@ export interface SystemStatus {
   status: 'operational' | 'degraded' | 'outage';
   latency?: number;
 }
+
+export interface HealthReport {
+  status: 'operational' | 'degraded';
+  timestamp: string;
+  components: HealthComponent[];
+}
+
+export interface HealthComponent {
+  name: string;
+  status: 'operational' | 'degraded' | 'unreachable' | 'connecting' | 'reconnecting';
+}
+
+export interface TickerView {
+  ticker: string;
+  sentiment: number | null;
+  trend: SentimentLabel;
+  sampleCount: number;
+  sentimentUpdatedAt: string | null;
+  hasLiveSentiment: boolean;
+  price: number | null;
+  change: number | null;
+  changePercent: number | null;
+  volume: number | null;
+  priceUpdatedAt: string | null;
+  hasLivePrice: boolean;
+  isDemo: boolean;
+}
+
+export interface HeadlineView {
+  id: string;
+  ticker: string;
+  headline: string;
+  compound: number;
+  label: SentimentLabel;
+  timestamp: string;
+  sourceUrl: string | null;
+  confidence: number | null;
+  isDemo: boolean;
+}

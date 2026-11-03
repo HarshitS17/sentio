@@ -24,7 +24,7 @@ function seededRandom(seed: number): number {
   return x - Math.floor(x);
 }
 
-function generateMockPrice(ticker: string): { price: number; change: number; changePercent: number; volume: number } {
+export function generateMockPrice(ticker: string): { price: number; change: number; changePercent: number; volume: number } {
   const basePrices: Record<string, number> = {
     AAPL: 198.5, TSLA: 248.3, NVDA: 875.2, MSFT: 420.8, GOOGL: 175.4,
     AMZN: 185.7, META: 505.3, NFLX: 625.1, AMD: 165.8, INTC: 32.5,

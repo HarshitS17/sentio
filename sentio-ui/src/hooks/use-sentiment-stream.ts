@@ -1,48 +1,40 @@
 'use client';
-import { useState, useEffect, useRef } from 'react';
+
+import { useEffect, useRef, useState } from 'react';
 import type { SentimentSnapshot } from '@/types';
-import { API_BASE_URL } from '@/lib/constants';
+import { API_ENDPOINTS } from '@/lib/constants';
+
+export type StreamStatus = 'connecting' | 'connected' | 'reconnecting' | 'unavailable';
 
 export function useSentimentStream(ticker: string | null) {
   const [data, setData] = useState<SentimentSnapshot | null>(null);
-  const [isConnected, setIsConnected] = useState(false);
+  const [status, setStatus] = useState<StreamStatus>('connecting');
   const [error, setError] = useState<Error | null>(null);
-  
   const eventSourceRef = useRef<EventSource | null>(null);
-  const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reconnectAttemptRef = useRef(0);
 
   useEffect(() => {
     let active = true;
-
-    const t = setTimeout(() => {
-      if (active) {
-        setData(null);
-        setError(null);
-      }
-    }, 0);
-
     reconnectAttemptRef.current = 0;
-    
-    if (reconnectTimeoutRef.current) {
-      clearTimeout(reconnectTimeoutRef.current);
-    }
+    setTimeout(() => {
+      if (!active) return;
+      setData(null);
+      setError(null);
+      setStatus(ticker ? 'connecting' : 'unavailable');
+    }, 0);
 
     const connect = () => {
       if (!ticker || !active) return;
-
-      if (eventSourceRef.current) {
-        eventSourceRef.current.close();
-      }
+      eventSourceRef.current?.close();
 
       try {
-        const url = `${API_BASE_URL}/api/sentiment/stream/${ticker}`;
-        const eventSource = new EventSource(url);
+        const eventSource = new EventSource(API_ENDPOINTS.sentimentStream(encodeURIComponent(ticker)));
         eventSourceRef.current = eventSource;
 
         eventSource.onopen = () => {
           if (!active) return;
-          setIsConnected(true);
+          setStatus('connected');
           setError(null);
           reconnectAttemptRef.current = 0;
         };
@@ -50,50 +42,37 @@ export function useSentimentStream(ticker: string | null) {
         eventSource.addEventListener('sentiment-update', (event) => {
           if (!active) return;
           try {
-            const parsedData = JSON.parse(event.data) as SentimentSnapshot;
-            setData(parsedData);
-          } catch (err) {
-            console.error('Error parsing SSE data', err);
+            setData(JSON.parse(event.data) as SentimentSnapshot);
+          } catch {
+            setError(new Error('The sentiment stream sent invalid JSON'));
           }
         });
 
         eventSource.onerror = () => {
           if (!active) return;
           eventSource.close();
-          setIsConnected(false);
-          setError(new Error('SSE Connection lost'));
-          
-          // Exponential backoff reconnect
-          const timeout = Math.min(1000 * Math.pow(2, reconnectAttemptRef.current), 30000);
+          setStatus('reconnecting');
+          setError(new Error('SSE connection lost; retrying'));
+          const delay = Math.min(1000 * 2 ** reconnectAttemptRef.current, 30_000);
           reconnectAttemptRef.current += 1;
-          
-          reconnectTimeoutRef.current = setTimeout(() => {
-            connect();
-          }, timeout);
+          reconnectTimeoutRef.current = setTimeout(connect, delay);
         };
-      } catch (err) {
+      } catch (connectError) {
         if (!active) return;
-        setError(err instanceof Error ? err : new Error('Unknown error connecting to SSE'));
-        setIsConnected(false);
+        setStatus('unavailable');
+        setError(connectError instanceof Error ? connectError : new Error('Unable to create SSE connection'));
       }
     };
 
-    if (ticker) {
-      connect();
-    }
+    if (ticker) connect();
 
     return () => {
       active = false;
-      clearTimeout(t);
-      if (reconnectTimeoutRef.current) {
-        clearTimeout(reconnectTimeoutRef.current);
-      }
-      if (eventSourceRef.current) {
-        eventSourceRef.current.close();
-      }
-      setIsConnected(false);
+      if (reconnectTimeoutRef.current) clearTimeout(reconnectTimeoutRef.current);
+      eventSourceRef.current?.close();
+      eventSourceRef.current = null;
     };
   }, [ticker]);
 
-  return { data, isConnected, error };
+  return { data, status, isConnected: status === 'connected', error };
 }
