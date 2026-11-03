@@ -9,12 +9,15 @@ import com.sentio.config.AppProperties;
 import com.sentio.config.KafkaProducerService;
 import com.sentio.model.NewsArticle;
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
+import reactor.core.Disposable;
+import reactor.util.retry.Retry;
 
 import java.io.IOException;
 import java.net.URL;
@@ -59,23 +62,40 @@ public class RssScraper {
 
     // Tracks URLs of articles we've already sent to Kafka — prevents re-publishing.
     private final Set<String> seenUrls = ConcurrentHashMap.newKeySet();
+    private final Set<String> publishingUrls = ConcurrentHashMap.newKeySet();
+
+    // Holds the interval subscription so it can be disposed on clean shutdown.
+    private Disposable scrapeSubscription;
 
     /**
      * Starts the scraping loop when the Spring context is ready.
      * Runs immediately on startup (delay = 0), then repeats every scrapeIntervalSeconds.
      */
     @PostConstruct
-    public void start() {
+    public synchronized void start() {
+        if (scrapeSubscription != null && !scrapeSubscription.isDisposed()) return;
         int intervalSeconds = appProperties.getScrapeIntervalSeconds();
         log.info("RssScraper starting — polling {} feeds every {}s",
                 appProperties.getRssFeeds().size(), intervalSeconds);
 
-        Flux.interval(Duration.ZERO, Duration.ofSeconds(intervalSeconds))
-                .flatMap(tick -> scrapeAllFeeds())  // on every tick, scrape all feeds
+        scrapeSubscription = Flux.interval(Duration.ZERO, Duration.ofSeconds(intervalSeconds))
+                .onBackpressureDrop()
+                .concatMap(tick -> scrapeAllFeeds())
                 .subscribe(
                         result -> {},               // each article is logged inside publishArticle()
                         error -> log.error("RssScraper fatal error: {}", error.getMessage())
                 );
+    }
+
+    /**
+     * Stops the scraping loop on clean shutdown.
+     */
+    @PreDestroy
+    public synchronized void stop() {
+        if (scrapeSubscription != null) {
+            scrapeSubscription.dispose();
+            log.info("RssScraper stopped");
+        }
     }
 
     /**
@@ -101,16 +121,24 @@ public class RssScraper {
      * @return Flux<Void> — one item per successfully published article
      */
     private Flux<Void> scrapeFeed(String feedUrl, String ticker) {
-        // Mono.fromCallable wraps the blocking Rome call.
-        // subscribeOn(boundedElastic) moves it off the reactor thread pool.
         return Mono.fromCallable(() -> parseFeed(feedUrl))
                 .subscribeOn(Schedulers.boundedElastic())
-                .doOnError(e -> log.warn("Failed to parse RSS feed [{}]: {}", ticker, e.getMessage()))
-                .onErrorReturn(Collections.emptyList())  // if feed is down, return empty list
-                .flatMapMany(Flux::fromIterable)         // List<SyndEntry> → Flux<SyndEntry>
-                .filter(entry -> isNew(entry))           // skip articles we've already seen
-                .map(entry -> toNewsArticle(entry))      // SyndEntry → NewsArticle
-                .flatMap(article -> publishArticle(article, ticker));
+                .flatMapMany(Flux::fromIterable)
+                .filter(entry -> hasUnseenUrl(entry))
+                .flatMap(entry -> {
+                    NewsArticle article = toNewsArticle(entry);
+                    return publishArticle(article, ticker)
+                            .doOnSuccess(ignored -> markSeen(entry))
+                            .onErrorResume(e -> {
+                                releaseForRetry(entry);
+                                log.warn("Failed to publish RSS article [{}]: {}", ticker, e.getMessage());
+                                return Mono.empty();
+                            });
+                })
+                .onErrorResume(e -> {
+                    log.warn("Failed to scrape RSS feed [{}]: {}", ticker, e.getMessage());
+                    return Flux.empty();
+                });
     }
 
     /**
@@ -132,10 +160,21 @@ public class RssScraper {
      * ConcurrentHashMap.add() returns true only on first insert — this is
      * the standard pattern for atomic "check then insert" without a lock.
      */
-    private boolean isNew(SyndEntry entry) {
+    private boolean hasUnseenUrl(SyndEntry entry) {
         String url = entry.getLink();
         if (url == null || url.isBlank()) return false;
-        return seenUrls.add(url);   // returns true if newly added
+        return !seenUrls.contains(url) && publishingUrls.add(url);
+    }
+
+    private void markSeen(SyndEntry entry) {
+        if (entry.getLink() != null && !entry.getLink().isBlank()) {
+            seenUrls.add(entry.getLink());
+            publishingUrls.remove(entry.getLink());
+        }
+    }
+
+    private void releaseForRetry(SyndEntry entry) {
+        if (entry.getLink() != null) publishingUrls.remove(entry.getLink());
     }
 
     /**
@@ -168,6 +207,7 @@ public class RssScraper {
      */
     private Mono<Void> publishArticle(NewsArticle article, String ticker) {
         log.info("[RssScraper] Publishing: ticker={} title=\"{}\"", ticker, article.getTitle());
-        return kafkaProducerService.send("raw-news", ticker, article);
+        return Mono.defer(() -> kafkaProducerService.send("raw-news", ticker, article))
+                .retryWhen(Retry.backoff(3, Duration.ofMillis(100)));
     }
 }

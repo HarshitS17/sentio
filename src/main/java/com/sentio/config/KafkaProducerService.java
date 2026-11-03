@@ -31,15 +31,19 @@ public class KafkaProducerService {
      * @return Mono<Void> that completes when the send is acknowledged
      */
     public Mono<Void> send(String topic, String key, Object payload) {
-        final String json;
-        try {
-            json = objectMapper.writeValueAsString(payload);
-        } catch (JsonProcessingException e) {
-            log.error("JSON serialization failed for key=[{}]: {}", key, e.getMessage());
-            return Mono.error(e);
-        }
+        return Mono.defer(() -> {
+            try {
+                return sendSerialized(topic, key, objectMapper.writeValueAsString(payload));
+            } catch (JsonProcessingException e) {
+                log.error("JSON serialization failed for key=[{}]: {}", key, e.getMessage());
+                return Mono.error(e);
+            }
+        });
+    }
 
-        return Mono.fromFuture(kafkaTemplate.send(topic, key, json).toCompletableFuture())
+    /** Publishes an already serialized message unchanged, for dead-letter records. */
+    public Mono<Void> sendSerialized(String topic, String key, String json) {
+        return Mono.defer(() -> Mono.fromFuture(kafkaTemplate.send(topic, key, json).toCompletableFuture()))
                 .doOnSuccess(r -> log.debug("Sent to [{}] key=[{}]", topic, key))
                 .doOnError(ex -> log.error("Failed to send to [{}] key=[{}]: {}", topic, key, ex.getMessage()))
                 .then();

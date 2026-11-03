@@ -1,17 +1,21 @@
 package com.sentio.processor;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.sentio.config.KafkaProducerService;
 import com.sentio.model.SentimentLabel;
 import com.sentio.model.SentimentResult;
 import com.sentio.model.SentimentSnapshot;
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.kafka.autoconfigure.KafkaProperties;
 import org.springframework.data.redis.core.ReactiveRedisTemplate;
 import org.springframework.stereotype.Service;
+import reactor.core.Disposable;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
+import reactor.util.retry.Retry;
 import reactor.kafka.receiver.KafkaReceiver;
 import reactor.kafka.receiver.ReceiverOptions;
 import reactor.kafka.receiver.ReceiverRecord;
@@ -74,10 +78,12 @@ public class SentimentAggregator {
 
     // Injected so we can call buildConsumerProperties() — same pattern as KafkaConsumerConfig
     private final KafkaProperties kafkaProperties;
+    private final KafkaProducerService kafkaProducerService;
 
     private static final int MAX_RESULTS = 50;
     private static final int RECENT_HEADLINES_COUNT = 5;
     private static final Duration SNAPSHOT_TTL = Duration.ofMinutes(10);
+    private Disposable aggregatorSubscription;
     private static final String RESULTS_PREFIX = "results:";
     private static final String SNAPSHOT_PREFIX = "snapshot:";
 
@@ -107,16 +113,27 @@ public class SentimentAggregator {
     }
 
     @PostConstruct
-    public void start() {
+    public synchronized void start() {
+        if (aggregatorSubscription != null && !aggregatorSubscription.isDisposed()) return;
         log.info("SentimentAggregator starting — listening on sentiment-out topic");
 
-        buildReceiver()
+        aggregatorSubscription = buildReceiver()
                 .receive()
-                .flatMap(this::processRecord)
+                .concatMap(this::processRecord)
+                .retryWhen(Retry.backoff(Long.MAX_VALUE, Duration.ofSeconds(1)))
                 .subscribe(
                         result -> {},
                         error -> log.error("SentimentAggregator fatal error: {}", error.getMessage())
                 );
+    }
+
+    /** Stops the aggregator on clean shutdown. */
+    @PreDestroy
+    public synchronized void stop() {
+        if (aggregatorSubscription != null) {
+            aggregatorSubscription.dispose();
+            log.info("SentimentAggregator stopped");
+        }
     }
 
     /**
@@ -131,21 +148,21 @@ public class SentimentAggregator {
     private Mono<Void> processRecord(ReceiverRecord<String, String> record) {
         String ticker = record.key();
 
-        return Mono.fromCallable(() -> objectMapper.readValue(record.value(), SentimentResult.class))
+        String rawJson = record.value();
+        return Mono.fromCallable(() -> objectMapper.readValue(rawJson, SentimentResult.class))
                 .subscribeOn(Schedulers.boundedElastic())
                 .flatMap(result -> pushToWindow(ticker, result))
                 .flatMap(window -> buildAndSaveSnapshot(ticker, window))
+                .retryWhen(Retry.backoff(3, Duration.ofMillis(100)))
                 .doOnSuccess(v -> {
                     record.receiverOffset().acknowledge();
                     log.debug("[Aggregator] Snapshot updated: ticker={}", ticker);
                 })
                 .doOnError(e -> {
                     log.error("[Aggregator] Failed: ticker={} error={}", ticker, e.getMessage());
-                    // Acknowledge even on error — otherwise this record blocks the
-                    // entire partition and no subsequent messages get processed
-                    record.receiverOffset().acknowledge();
                 })
-                .onErrorResume(e -> Mono.empty());
+                .onErrorResume(e -> kafkaProducerService.sendSerialized("sentiment-out-dlq", ticker, rawJson)
+                        .doOnSuccess(v -> record.receiverOffset().acknowledge()));
     }
 
     /**
@@ -167,6 +184,9 @@ public class SentimentAggregator {
 
         return Mono.fromCallable(() -> objectMapper.writeValueAsString(result))
                 .subscribeOn(Schedulers.boundedElastic())
+                // Remove a previous copy before inserting. If the process dies
+                // after Redis succeeds but before Kafka ack, redelivery is idempotent.
+                .flatMap(json -> redisTemplate.opsForList().remove(listKey, 0, json).thenReturn(json))
                 .flatMap(json -> redisTemplate.opsForList().leftPush(listKey, json))
                 .flatMap(size -> redisTemplate.opsForList().trim(listKey, 0, MAX_RESULTS - 1))
                 .flatMap(ok -> redisTemplate.opsForList().range(listKey, 0, MAX_RESULTS - 1).collectList())

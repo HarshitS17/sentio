@@ -6,11 +6,13 @@ import com.sentio.config.AppProperties;
 import com.sentio.config.KafkaProducerService;
 import com.sentio.model.PriceTick;
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
+import reactor.core.Disposable;
 import reactor.core.publisher.Mono;
 
 import java.time.Duration;
@@ -22,20 +24,24 @@ import java.time.Instant;
  *
  * ── WHICH API ARE WE CALLING? ─────────────────────────────────────────────
  * Yahoo Finance's public (unofficial) chart endpoint:
- *   https://query1.finance.yahoo.com/v8/finance/chart/{TICKER}
+ * https://query1.finance.yahoo.com/v8/finance/chart/{TICKER}
  *
- * It returns JSON with a "meta" block that contains all the price fields we need.
- * No API key required. Note: this endpoint is rate-limited — don't poll too fast.
+ * It returns JSON with a "meta" block that contains all the price fields we
+ * need.
+ * No API key required. Note: this endpoint is rate-limited — don't poll too
+ * fast.
  * 60s intervals (our default) is safe for 4 tickers.
  *
  * ── WHY WEBCLIENT, NOT RESTTEMPLATE? ──────────────────────────────────────
  * WebClient is the reactive HTTP client in Spring WebFlux. It's non-blocking —
  * the thread is free while waiting for the HTTP response. RestTemplate is
- * deprecated in WebFlux apps because it blocks the thread for the full round-trip.
+ * deprecated in WebFlux apps because it blocks the thread for the full
+ * round-trip.
  *
  * ── WHY @Autowired ON THE CONSTRUCTOR? ────────────────────────────────────
  * Spring can inject WebClient.Builder automatically because Spring Boot
- * auto-configures it as a prototype-scoped bean (a fresh builder per injection).
+ * auto-configures it as a prototype-scoped bean (a fresh builder per
+ * injection).
  * We use @Autowired explicitly (instead of @RequiredArgsConstructor) because
  * Lombok's generated constructor doesn't include WebClient.Builder — Spring
  * needs the explicit hint to resolve it correctly.
@@ -47,16 +53,16 @@ import java.time.Instant;
  *
  * The response looks like:
  * {
- *   "chart": {
- *     "result": [{
- *       "meta": {
- *         "regularMarketPrice": 178.52,
- *         "regularMarketChange": 3.21,
- *         "regularMarketChangePercent": 1.83,
- *         "regularMarketVolume": 52340000
- *       }
- *     }]
- *   }
+ * "chart": {
+ * "result": [{
+ * "meta": {
+ * "regularMarketPrice": 178.52,
+ * "regularMarketChange": 3.21,
+ * "regularMarketChangePercent": 1.83,
+ * "regularMarketVolume": 52340000
+ * }
+ * }]
+ * }
  * }
  */
 @Slf4j
@@ -71,18 +77,20 @@ public class YahooPricePoller {
 
     // Base URL for Yahoo Finance chart API — no API key needed
     private static final String YAHOO_BASE_URL = "https://query1.finance.yahoo.com";
+    private Disposable pollSubscription;
 
     /**
      * @Autowired is required here (not just @Service + constructor) because
-     * WebClient.Builder is a prototype bean — Spring needs an explicit signal
-     * to inject it into a non-@RequiredArgsConstructor constructor.
+     *            WebClient.Builder is a prototype bean — Spring needs an explicit
+     *            signal
+     *            to inject it into a non-@RequiredArgsConstructor constructor.
      */
     @Autowired
     public YahooPricePoller(AppProperties appProperties,
-                            KafkaProducerService kafkaProducerService,
-                            PriceStore priceStore,
-                            WebClient.Builder webClientBuilder,
-                            ObjectMapper objectMapper) {
+            KafkaProducerService kafkaProducerService,
+            PriceStore priceStore,
+            WebClient.Builder webClientBuilder,
+            ObjectMapper objectMapper) {
         this.appProperties = appProperties;
         this.kafkaProducerService = kafkaProducerService;
         this.priceStore = priceStore;
@@ -96,17 +104,27 @@ public class YahooPricePoller {
      * Polls immediately (delay = 0), then repeats every pricePollIntervalSeconds.
      */
     @PostConstruct
-    public void start() {
+    public synchronized void start() {
+        if (pollSubscription != null && !pollSubscription.isDisposed()) return;
         int intervalSeconds = appProperties.getPricePollIntervalSeconds();
         log.info("YahooPricePoller starting — polling {} tickers every {}s",
                 appProperties.getTickers().size(), intervalSeconds);
 
-        Flux.interval(Duration.ZERO, Duration.ofSeconds(intervalSeconds))
-                .flatMap(tick -> pollAllTickers())
+        pollSubscription = Flux.interval(Duration.ZERO, Duration.ofSeconds(intervalSeconds))
+                .onBackpressureDrop()
+                .flatMap(tick -> pollAllTickers(), 1)
                 .subscribe(
                         result -> {},
-                        error -> log.error("YahooPricePoller fatal error: {}", error.getMessage())
-                );
+                        error -> log.error("YahooPricePoller fatal error: {}", error.getMessage()));
+    }
+
+    /** Stops the polling loop on clean shutdown. */
+    @PreDestroy
+    public synchronized void stop() {
+        if (pollSubscription != null) {
+            pollSubscription.dispose();
+            log.info("YahooPricePoller stopped");
+        }
     }
 
     /**
@@ -124,16 +142,17 @@ public class YahooPricePoller {
      * maps it to a PriceTick, and publishes to Kafka + Redis.
      *
      * .bodyToMono(JsonNode.class)
-     *   → WebClient deserializes the response JSON into a Jackson JsonNode tree
+     * → WebClient deserializes the response JSON into a Jackson JsonNode tree
      *
      * .onErrorResume(...)
-     *   → if Yahoo returns 429 / network error / market closed, log and skip
-     *     so the rest of the tickers still get polled
+     * → if Yahoo returns 429 / network error / market closed, log and skip
+     * so the rest of the tickers still get polled
      */
+
     private Mono<Void> pollTicker(String ticker) {
-        return webClient.get()
+        return Mono.defer(() -> webClient.get()
                 .uri("/v8/finance/chart/{ticker}", ticker)
-                .header("User-Agent", "Mozilla/5.0")   // Yahoo rejects requests without a User-Agent
+                .header("User-Agent", "Mozilla/5.0")
                 .retrieve()
                 .bodyToMono(String.class)
                 .flatMap(jsonStr -> {
@@ -144,9 +163,12 @@ public class YahooPricePoller {
                         return Mono.error(e);
                     }
                 })
-                .flatMap(priceTick -> publishPriceTick(priceTick, ticker))
+                .flatMap(priceTick -> publishPriceTick(priceTick, ticker)))
                 .onErrorResume(e -> {
-                    log.warn("[YahooPricePoller] Failed to fetch price for {}: {}", ticker, e.getMessage());
+                    log.warn(
+                            "[YahooPricePoller] Failed to fetch price for {}: {}",
+                            ticker,
+                            e.getMessage());
                     return Mono.empty();
                 });
     }
