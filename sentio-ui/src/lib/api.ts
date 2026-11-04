@@ -1,4 +1,4 @@
-import type { PriceTick, TickerFullSnapshot, SentimentSnapshot, HealthReport } from '@/types';
+import type { PriceTick, TickerCatalogItem, TickerFullSnapshot, SentimentSnapshot, HealthReport } from '@/types';
 import { API_ENDPOINTS } from '@/lib/constants';
 
 export type FetchFailureReason = 'network' | 'server-error' | 'invalid-response';
@@ -36,6 +36,10 @@ async function fetchJson<T>(url: string): Promise<FetchResult<T>> {
 
 export function fetchHealth(): Promise<FetchResult<HealthReport>> {
   return fetchJson(API_ENDPOINTS.health);
+}
+
+export function fetchTickers(): Promise<FetchResult<TickerCatalogItem[]>> {
+  return fetchJson(API_ENDPOINTS.tickers);
 }
 
 export async function fetchPrice(ticker: string): Promise<PriceTick | null> {

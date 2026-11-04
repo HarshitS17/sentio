@@ -3,6 +3,7 @@ package com.sentio.controller;
 import com.sentio.config.AppProperties;
 import com.sentio.model.SentimentSnapshot;
 import com.sentio.stream.SentimentStreamService;
+import com.sentio.service.TickerCatalogService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
@@ -39,6 +40,7 @@ public class SentimentStreamController {
 
     private final SentimentStreamService streamService;
     private final AppProperties appProperties;
+    private final TickerCatalogService tickerCatalogService;
 
     private static final Duration HEARTBEAT_INTERVAL = Duration.ofSeconds(15);
 
@@ -50,7 +52,7 @@ public class SentimentStreamController {
      */
     @GetMapping(value = "/stream/{ticker}", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<ServerSentEvent<SentimentSnapshot>> stream(@PathVariable String ticker) {
-        String upperTicker = ticker.toUpperCase();
+        String upperTicker = tickerCatalogService.requireCanonical(ticker);
 
         Flux<ServerSentEvent<SentimentSnapshot>> data = streamService.streamFor(upperTicker)
                 .map(snapshot -> ServerSentEvent.<SentimentSnapshot>builder()
@@ -75,9 +77,11 @@ public class SentimentStreamController {
      */
     @GetMapping("/snapshot/{ticker}")
     public Mono<ResponseEntity<SentimentSnapshot>> snapshot(@PathVariable String ticker) {
-        return streamService.snapshot(ticker.toUpperCase())
+        String canonical = tickerCatalogService.requireCanonical(ticker);
+        return streamService.snapshot(canonical)
+                .onErrorMap(error -> com.sentio.service.TickerApiException.sourceUnavailable("Sentiment"))
                 .map(ResponseEntity::ok)
-                .defaultIfEmpty(ResponseEntity.notFound().build());
+                .switchIfEmpty(Mono.error(com.sentio.service.TickerApiException.unavailable(canonical, "Sentiment")));
     }
 
     /**

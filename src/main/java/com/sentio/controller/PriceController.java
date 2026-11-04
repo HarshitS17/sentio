@@ -4,6 +4,8 @@ import com.sentio.model.PriceTick;
 import com.sentio.model.SentimentSnapshot;
 import com.sentio.model.TickerFullSnapshot;
 import com.sentio.scraper.PriceStore;
+import com.sentio.service.TickerApiException;
+import com.sentio.service.TickerCatalogService;
 import com.sentio.stream.SentimentStreamService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -33,6 +35,7 @@ public class PriceController {
 
     private final PriceStore priceStore;
     private final SentimentStreamService streamService;
+    private final TickerCatalogService tickerCatalogService;
 
     /**
      * Latest price for one ticker. 404 if YahooPricePoller hasn't polled it
@@ -40,9 +43,11 @@ public class PriceController {
      */
     @GetMapping("/{ticker}")
     public Mono<ResponseEntity<PriceTick>> price(@PathVariable String ticker) {
-        return priceStore.get(ticker.toUpperCase())
+        String canonical = tickerCatalogService.requireCanonical(ticker);
+        return priceStore.get(canonical)
+                .onErrorMap(error -> TickerApiException.sourceUnavailable("Price"))
                 .map(ResponseEntity::ok)
-                .defaultIfEmpty(ResponseEntity.notFound().build());
+                .switchIfEmpty(Mono.error(TickerApiException.unavailable(canonical, "Price")));
     }
 
     /**
@@ -57,7 +62,7 @@ public class PriceController {
      */
     @GetMapping("/full/{ticker}")
     public Mono<TickerFullSnapshot> full(@PathVariable String ticker) {
-        String upperTicker = ticker.toUpperCase();
+        String upperTicker = tickerCatalogService.requireCanonical(ticker);
 
         // Mono.zip short-circuits to empty if EITHER source is empty, but we
         // want to return whichever piece of data IS available even if the
@@ -74,7 +79,9 @@ public class PriceController {
                         .ticker(upperTicker)
                         .price(price.getTicker() == null ? null : price)
                         .sentiment(sentiment.getTicker() == null ? null : sentiment)
+                        .priceStatus(price.getTicker() == null ? "UNAVAILABLE" : "AVAILABLE")
+                        .sentimentStatus(sentiment.getTicker() == null ? "UNAVAILABLE" : "AVAILABLE")
                         .build()
-        );
+        ).onErrorMap(error -> TickerApiException.sourceUnavailable("Ticker snapshot"));
     }
 }

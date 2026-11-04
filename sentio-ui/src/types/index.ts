@@ -30,6 +30,13 @@ export interface TickerFullSnapshot {
   ticker: string;
   price: PriceTick | null;
   sentiment: SentimentSnapshot | null;
+  priceStatus?: 'AVAILABLE' | 'UNAVAILABLE';
+  sentimentStatus?: 'AVAILABLE' | 'UNAVAILABLE';
+}
+
+export interface TickerCatalogItem {
+  symbol: string;
+  trackingStatus: 'TRACKED';
 }
 
 export interface NavItem {

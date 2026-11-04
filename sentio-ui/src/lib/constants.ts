@@ -60,6 +60,7 @@ export const API_IS_INSECURE =
 
 export const API_ENDPOINTS = {
   health: `${API_BASE_URL}/api/health`,
+  tickers: `${API_BASE_URL}/api/tickers`,
   price: (ticker: string) => `${API_BASE_URL}/api/price/${ticker}`,
   fullSnapshot: (ticker: string) => `${API_BASE_URL}/api/price/full/${ticker}`,
   sentimentSnapshot: (ticker: string) => `${API_BASE_URL}/api/sentiment/snapshot/${ticker}`,

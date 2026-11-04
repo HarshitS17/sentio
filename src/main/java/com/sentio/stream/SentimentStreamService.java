@@ -82,7 +82,10 @@ public class SentimentStreamService {
 
     private Flux<SentimentSnapshot> buildSharedStream(String ticker) {
         return Flux.interval(POLL_INTERVAL)
-                .flatMap(tick -> fetchSnapshot(ticker))
+                .flatMap(tick -> fetchSnapshot(ticker).onErrorResume(e -> {
+                    log.warn("[Stream] Failed to read snapshot for {}: {}", ticker, e.getMessage());
+                    return Mono.empty();
+                }))
                 .distinctUntilChanged(SentimentSnapshot::getGeneratedAt)
                 .doOnSubscribe(s -> log.info("[Stream] Subscriber attached: ticker={}", ticker))
                 .doOnCancel(() -> log.info("[Stream] Subscriber detached: ticker={}", ticker))
@@ -117,10 +120,10 @@ public class SentimentStreamService {
         return redisTemplate.opsForValue()
                 .get(SNAPSHOT_PREFIX + ticker)
                 .flatMap(json -> Mono.fromCallable(() -> objectMapper.readValue(json, SentimentSnapshot.class))
-                        .subscribeOn(Schedulers.boundedElastic()))
-                .onErrorResume(e -> {
-                    log.warn("[Stream] Failed to read/parse snapshot for {}: {}", ticker, e.getMessage());
-                    return Mono.empty();
-                });
+                        .subscribeOn(Schedulers.boundedElastic())
+                        .onErrorResume(e -> {
+                            log.warn("[Stream] Failed to parse snapshot for {}: {}", ticker, e.getMessage());
+                            return Mono.empty();
+                        }));
     }
 }

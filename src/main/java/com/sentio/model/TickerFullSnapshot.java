@@ -26,4 +26,8 @@ public class TickerFullSnapshot {
     private String ticker;
     private PriceTick price;
     private SentimentSnapshot sentiment;
+    /** AVAILABLE when cached data exists; otherwise UNAVAILABLE (not yet produced or expired). */
+    private String priceStatus;
+    /** AVAILABLE when cached data exists; otherwise UNAVAILABLE (not yet produced or expired). */
+    private String sentimentStatus;
 }

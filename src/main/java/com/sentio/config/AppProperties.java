@@ -9,6 +9,8 @@ import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
 /**
  * Binds everything under "app:" in application.yaml into a single typed object.
@@ -25,6 +27,7 @@ import java.util.List;
 @Component
 @ConfigurationProperties(prefix = "app")
 public class AppProperties {
+    private static final Pattern TICKER_PATTERN = Pattern.compile("^[A-Za-z][A-Za-z0-9.-]{0,9}$");
 
     /**
      * Explicit deployment override. Kept separate from the app.* binding because
@@ -72,6 +75,13 @@ public class AppProperties {
         if (tickers.stream().anyMatch(ticker -> ticker == null || ticker.isBlank())
                 || rssFeeds.stream().anyMatch(feed -> feed == null || feed.isBlank())) {
             throw new IllegalStateException("app.tickers and app.rss-feeds must not contain blank entries");
+        }
+        if (tickers.stream().anyMatch(ticker -> !TICKER_PATTERN.matcher(ticker.trim()).matches())) {
+            throw new IllegalStateException("app.tickers contains an invalid ticker symbol");
+        }
+        tickers = tickers.stream().map(ticker -> ticker.trim().toUpperCase(Locale.ROOT)).toList();
+        if (tickers.stream().distinct().count() != tickers.size()) {
+            throw new IllegalStateException("app.tickers must not contain duplicate symbols");
         }
     }
 }
