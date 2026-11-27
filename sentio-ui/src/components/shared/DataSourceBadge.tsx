@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import { FlaskConical, WifiOff, AlertTriangle, LoaderCircle, RefreshCw, type LucideIcon } from 'lucide-react';
+import { WifiOff, AlertTriangle, LoaderCircle, RefreshCw, type LucideIcon } from 'lucide-react';
 
-export type DataBadgeVariant = 'demo' | 'insecure' | 'waiting' | 'loading' | 'live' | 'stale' | 'unavailable';
+export type DataBadgeVariant = 'insecure' | 'waiting' | 'loading' | 'live' | 'stale' | 'unavailable';
 
 export interface DataSourceBadgeProps {
   variant: DataBadgeVariant;
@@ -16,11 +16,6 @@ const VARIANTS: Record<
   DataBadgeVariant,
   { label: string; icon: LucideIcon | null; className: string }
 > = {
-  demo: {
-    label: 'Demo Data',
-    icon: FlaskConical,
-    className: 'bg-[#F59E0B]/10 text-[#F59E0B] border-[#F59E0B]/25',
-  },
   insecure: {
     label: 'Insecure API URL',
     icon: AlertTriangle,
@@ -55,17 +50,7 @@ const VARIANTS: Record<
   },
 };
 
-/**
- * The single source of truth for "is this real?".
- *
- * Every page that can fall back to mock data renders this badge. It is deliberately
- * loud — amber "Demo Data", red for a broken config — because the failure this
- * prevents is a deployment that looks healthy while showing nothing real.
- *
- * Before this existed, the dashboard regenerated random numbers on a 3-second
- * timer under a heading reading "Live · updates every 3s", so a backend that was
- * entirely disconnected was indistinguishable from a working one.
- */
+/** Shows the current API data state next to each live view. */
 export function DataSourceBadge({ variant, detail, className = '' }: DataSourceBadgeProps) {
   const config = VARIANTS[variant];
   const Icon = config.icon;
@@ -83,43 +68,10 @@ export function DataSourceBadge({ variant, detail, className = '' }: DataSourceB
 }
 
 /**
- * Full-width banner for the case where the whole page is running on mock data.
- *
- * A small badge can be missed in a corner; a banner across the top of the content
- * cannot. Render this on pages that are entirely mock when the API is down.
- */
-export function DemoDataBanner({
-  reason,
-  apiUrl,
-}: {
-  reason: string | null;
-  apiUrl: string;
-}) {
-  return (
-    <div className="flex items-start gap-3 p-4 rounded-xl bg-[#F59E0B]/10 border border-[#F59E0B]/25">
-      <FlaskConical className="w-5 h-5 text-[#F59E0B] shrink-0 mt-0.5" />
-      <div className="min-w-0">
-        <p className="text-sm font-semibold text-[#F59E0B]">
-          Showing demo data — live sentiment is unavailable
-        </p>
-        <p className="text-xs text-[#94A3B8] mt-1 leading-relaxed">
-          {reason ? `${reason}. ` : ''}
-          Prices and sentiment below are generated locally and are <strong>not</strong>{' '}
-          real market data.
-        </p>
-        <p className="text-[11px] text-[#64748B] mt-2 font-mono break-all">
-          NEXT_PUBLIC_API_URL = {apiUrl}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-/**
  * Banner for an http:// backend behind an https:// page.
  *
  * Browsers block this outright as mixed content, so every request fails and the
- * page silently drops to demo mode. Naming the cause is far more actionable than
+ * page cannot reach the API. Naming the cause is more actionable than
  * a generic "unreachable".
  */
 export function InsecureUrlBanner({ apiUrl }: { apiUrl: string }) {

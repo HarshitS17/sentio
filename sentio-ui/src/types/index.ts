@@ -1,37 +1,37 @@
+export type SentimentLabel = 'POSITIVE' | 'NEGATIVE' | 'NEUTRAL';
+
 export interface PriceTick {
   ticker: string;
-  regularMarketPrice: number;
-  regularMarketChange: number;
-  regularMarketChangePercent: number;
-  regularMarketVolume: number;
-  fetchedAt: string;
+  regularMarketPrice: number | null;
+  regularMarketChange: number | null;
+  regularMarketChangePercent: number | null;
+  regularMarketVolume: number | null;
+  fetchedAt: string | null;
 }
-
-export type SentimentLabel = 'POSITIVE' | 'NEGATIVE' | 'NEUTRAL';
 
 export interface SentimentResult {
   ticker: string;
+  articleId: string | null;
   headline: string;
-  compound: number;
-  label: SentimentLabel;
-  timestamp: string;
+  compound: number | null;
+  label: SentimentLabel | null;
+  timestamp: string | null;
+  sourceUrl: string | null;
 }
 
 export interface SentimentSnapshot {
   ticker: string;
-  rollingAverage: number;
-  trend: string;
-  sampleCount: number;
+  rollingAverage: number | null;
+  trend: SentimentLabel | null;
+  sampleCount: number | null;
   recentHeadlines: SentimentResult[];
-  generatedAt: string;
+  generatedAt: string | null;
 }
 
 export interface TickerFullSnapshot {
   ticker: string;
   price: PriceTick | null;
   sentiment: SentimentSnapshot | null;
-  priceStatus?: 'AVAILABLE' | 'UNAVAILABLE';
-  sentimentStatus?: 'AVAILABLE' | 'UNAVAILABLE';
 }
 
 export interface TickerCatalogItem {
@@ -39,54 +39,42 @@ export interface TickerCatalogItem {
   trackingStatus: 'TRACKED';
 }
 
-export interface NavItem {
-  icon: string;
-  label: string;
-  href: string;
-  badge?: string;
+export interface NewsArticle {
+  articleId: string;
+  ticker: string;
+  title: string;
+  sourceUrl: string | null;
+  sourceName: string | null;
+  publishedAt: string | null;
+  ingestedAt: string | null;
+  sentimentScore: number | null;
+  sentimentLabel: SentimentLabel | null;
+  sentimentScoredAt: string | null;
+  sentimentModel: string | null;
 }
 
-export interface SystemStatus {
-  name: string;
-  status: 'operational' | 'degraded' | 'outage';
-  latency?: number;
+export interface NewsPage {
+  items: NewsArticle[];
+  nextCursor: string | null;
+}
+
+export interface PriceHistoryItem {
+  eventId: string;
+  ticker: string;
+  price: number | null;
+  observedAt: string | null;
+  ingestedAt: string | null;
 }
 
 export interface HealthReport {
   status: 'operational' | 'degraded';
-  timestamp: string;
-  components: HealthComponent[];
+  components: { name: string; status: 'operational' | 'unreachable' | 'degraded' }[];
 }
 
-export interface HealthComponent {
-  name: string;
-  status: 'operational' | 'degraded' | 'unreachable' | 'connecting' | 'reconnecting';
-}
-
+export type DataState = 'loading' | 'available' | 'stale' | 'error';
 export interface TickerView {
   ticker: string;
-  sentiment: number | null;
-  trend: SentimentLabel;
-  sampleCount: number;
-  sentimentUpdatedAt: string | null;
-  hasLiveSentiment: boolean;
-  price: number | null;
-  change: number | null;
-  changePercent: number | null;
-  volume: number | null;
-  priceUpdatedAt: string | null;
-  hasLivePrice: boolean;
-  isDemo: boolean;
-}
-
-export interface HeadlineView {
-  id: string;
-  ticker: string;
-  headline: string;
-  compound: number;
-  label: SentimentLabel;
-  timestamp: string;
-  sourceUrl: string | null;
-  confidence: number | null;
-  isDemo: boolean;
+  quote: PriceTick | null;
+  sentiment: SentimentSnapshot | null;
+  quoteState: DataState;
 }

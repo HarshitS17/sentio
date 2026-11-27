@@ -1,78 +1,88 @@
 'use client';
-
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { API_ENDPOINTS, API_IS_INSECURE } from '@/lib/constants';
+import { snapshot } from '@/lib/decode';
 import type { SentimentSnapshot } from '@/types';
-import { API_ENDPOINTS } from '@/lib/constants';
 
-export type StreamStatus = 'connecting' | 'connected' | 'reconnecting' | 'unavailable';
-
+type Status = 'connecting' | 'connected' | 'reconnecting' | 'unavailable';
 export function useSentimentStream(ticker: string | null) {
-  const [data, setData] = useState<SentimentSnapshot | null>(null);
-  const [status, setStatus] = useState<StreamStatus>('connecting');
-  const [error, setError] = useState<Error | null>(null);
-  const eventSourceRef = useRef<EventSource | null>(null);
-  const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const reconnectAttemptRef = useRef(0);
-
+  const [state, setState] = useState<{
+    ticker: string;
+    status: Status;
+    data: SentimentSnapshot | null;
+    error: string | null;
+    received: number;
+  } | null>(null);
   useEffect(() => {
+    if (!ticker || API_IS_INSECURE) return;
+    const symbol = ticker;
     let active = true;
-    reconnectAttemptRef.current = 0;
-    setTimeout(() => {
+    let attempt = 0;
+    let source: EventSource | undefined;
+    let timer: ReturnType<typeof setTimeout>;
+    function status(value: Status, error: string | null = null) {
+      setState((prev) => ({
+        ticker: symbol,
+        status: value,
+        error,
+        received: prev?.ticker === symbol ? prev.received : 0,
+        data: prev?.ticker === symbol ? prev.data : null,
+      }));
+    }
+    function connect() {
       if (!active) return;
-      setData(null);
-      setError(null);
-      setStatus(ticker ? 'connecting' : 'unavailable');
-    }, 0);
-
-    const connect = () => {
-      if (!ticker || !active) return;
-      eventSourceRef.current?.close();
-
       try {
-        const eventSource = new EventSource(API_ENDPOINTS.sentimentStream(encodeURIComponent(ticker)));
-        eventSourceRef.current = eventSource;
-
-        eventSource.onopen = () => {
-          if (!active) return;
-          setStatus('connected');
-          setError(null);
-          reconnectAttemptRef.current = 0;
-        };
-
-        eventSource.addEventListener('sentiment-update', (event) => {
-          if (!active) return;
-          try {
-            setData(JSON.parse(event.data) as SentimentSnapshot);
-          } catch {
-            setError(new Error('The sentiment stream sent invalid JSON'));
-          }
-        });
-
-        eventSource.onerror = () => {
-          if (!active) return;
-          eventSource.close();
-          setStatus('reconnecting');
-          setError(new Error('SSE connection lost; retrying'));
-          const delay = Math.min(1000 * 2 ** reconnectAttemptRef.current, 30_000);
-          reconnectAttemptRef.current += 1;
-          reconnectTimeoutRef.current = setTimeout(connect, delay);
-        };
-      } catch (connectError) {
-        if (!active) return;
-        setStatus('unavailable');
-        setError(connectError instanceof Error ? connectError : new Error('Unable to create SSE connection'));
+        source = new EventSource(API_ENDPOINTS.sentimentStream(encodeURIComponent(symbol)));
+      } catch {
+        status('unavailable', 'The stream could not be opened.');
+        return;
       }
-    };
-
-    if (ticker) connect();
-
+      const current = source;
+      current.onopen = () => {
+        if (active && source === current) {
+          status('connected');
+          attempt = 0;
+        }
+      };
+      current.addEventListener('sentiment-update', (event) => {
+        if (!active || source !== current) return;
+        try {
+          const data = snapshot(JSON.parse(event.data), symbol);
+          const received = Date.now();
+          setState((prev) => {
+            if (
+              prev?.ticker === symbol &&
+              prev.data?.generatedAt &&
+              (!data.generatedAt || Date.parse(prev.data.generatedAt) >= Date.parse(data.generatedAt))
+            )
+              return prev;
+            return { ticker: symbol, status: 'connected', error: null, data, received };
+          });
+        } catch {
+          status('connected', 'An invalid stream update was ignored.');
+        }
+      });
+      current.onerror = () => {
+        if (!active || current !== source) return;
+        current.close();
+        source = undefined;
+        status('reconnecting');
+        timer = setTimeout(connect, Math.min(1000 * 2 ** attempt++, 30000));
+      };
+    }
+    queueMicrotask(connect);
     return () => {
       active = false;
-      if (reconnectTimeoutRef.current) clearTimeout(reconnectTimeoutRef.current);
-      eventSourceRef.current?.close();
-      eventSourceRef.current = null;
+      clearTimeout(timer);
+      source?.close();
     };
   }, [ticker]);
-
-  return { data, status, isConnected: status === 'connected', error };
+  return ticker && !API_IS_INSECURE && state?.ticker === ticker
+    ? state
+    : {
+        data: null,
+        status: ticker && !API_IS_INSECURE ? 'connecting' : 'unavailable',
+        error: null,
+        received: 0,
+      };
 }

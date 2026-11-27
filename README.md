@@ -212,6 +212,14 @@ data: {
 
 ---
 
+# Frontend product scope
+
+The current public preview exposes the dashboard, tracked stock directory and detail pages, persisted news feed, and a browser-local watchlist. The frontend loads its tracked symbols from `GET /api/tickers`; a missing API or missing market data is shown as unavailable instead of being replaced with generated values. The news feed uses `GET /api/news` for source-linked, paginated articles.
+
+The watchlist is stored only in the current browser. Security detail includes raw stored price observations where available. Login, account sync, alert delivery and report generation remain unavailable. The analytics route explains research scope and evidence requirements. The alerts, reports and settings routes describe their availability. See [frontend setup and local verification](sentio-ui/README.md).
+
+---
+
 # 🎯 Future Improvements
 
 - Authentication & user watchlists

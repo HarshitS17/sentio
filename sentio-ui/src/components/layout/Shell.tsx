@@ -1,27 +1,36 @@
 'use client';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Sidebar from './Sidebar';
 import TopNav from './TopNav';
+import { CatalogProvider, useCatalog } from './Catalog';
+import { API_IS_INSECURE } from '@/lib/constants';
+
+function ConnectionNotice() {
+  const catalog = useCatalog();
+  return catalog.state === 'error' && API_IS_INSECURE ? (
+    <p className="notice" role="alert">
+      This workspace requires an HTTPS backend. Check NEXT_PUBLIC_API_URL.
+    </p>
+  ) : null;
+}
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
-
   return (
-    <div className="relative flex min-h-screen text-white overflow-hidden bg-transparent">
-      <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
-      <div 
-        className="flex-1 flex flex-col min-w-0 transition-all duration-300 ease-in-out"
-        style={{ paddingLeft: collapsed ? '112px' : '292px' }} 
-      >
-        <div className="p-4 pb-0">
-          <TopNav collapsed={collapsed} />
-        </div>
-        <main className="flex-1 p-4 overflow-y-auto">
-          <div className="h-full w-full">
+    <CatalogProvider>
+      <div className={'workspace' + (collapsed ? ' collapsed' : '')}>
+        <a href="#workspace-content" className="skip-link">
+          Skip to content
+        </a>
+        <Sidebar collapsed={collapsed} toggle={() => setCollapsed((v) => !v)} />
+        <div className="workspace-main">
+          <TopNav />
+          <main id="workspace-content" tabIndex={-1} className="content">
+            <ConnectionNotice />
             {children}
-          </div>
-        </main>
+          </main>
+        </div>
       </div>
-    </div>
+    </CatalogProvider>
   );
 }

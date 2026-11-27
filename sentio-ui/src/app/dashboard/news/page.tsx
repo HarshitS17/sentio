@@ -1,60 +1,259 @@
 'use client';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Search } from 'lucide-react';
+import { useCatalog } from '@/components/layout/Catalog';
+import { Article } from '@/components/shared/Article';
+import { PageHeader, Panel, ResourceNotice, State } from '@/components/shared/Workspace';
+import { updateParams } from '@/lib/url';
+import { fetchNews, type NewsQuery } from '@/lib/api';
+import { label } from '@/lib/decode';
+import { useResource } from '@/hooks/use-resource';
+import type { NewsArticle } from '@/types';
 
-import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Clock, Newspaper, Search } from 'lucide-react';
-import { DataSourceBadge, DemoDataBanner, InsecureUrlBanner } from '@/components/shared/DataSourceBadge';
-import { SentimentBadge } from '@/components/ui/SentimentBadge';
-import { useLiveData } from '@/hooks/use-live-data';
+function Results({ query }: { query: NewsQuery }) {
+  const load = useResource(useCallback((signal: AbortSignal) => fetchNews(query, signal), [query]));
+  const [extra, setExtra] = useState<NewsArticle[]>([]);
+  const [next, setNext] = useState<string | null | undefined>();
+  const source = useSearchParams().get('source') ?? '';
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  const pending = useRef<AbortController | null>(null);
+  useEffect(() => () => pending.current?.abort(), []);
+  const cursor = next === undefined ? load.data?.nextCursor : next;
+  async function more() {
+    if (!cursor || pending.current) return;
+    const controller = new AbortController();
+    pending.current = controller;
+    setBusy(true);
+    const response = await fetchNews({ ...query, cursor }, controller.signal);
+    if (controller.signal.aborted) return;
+    if (response.status === 'ok') {
+      const ids = new Set([...(load.data?.items ?? []), ...extra].map((a) => a.articleId));
+      const additional = response.data.items.filter((article) => {
+        if (ids.has(article.articleId)) return false;
+        ids.add(article.articleId);
+        return true;
+      });
+      setExtra((previous) => [...previous, ...additional]);
+      setNext(response.data.nextCursor);
+      setMessage('');
+    } else setMessage(response.message);
+    pending.current = null;
+    setBusy(false);
+  }
+  const all = [...(load.data?.items ?? []), ...extra];
+  const sources = [...new Set(all.flatMap((a) => (a.sourceName ? [a.sourceName] : [])))].sort();
+  const visible = source ? all.filter((a) => a.sourceName === source) : all;
+  return (
+    <Panel
+      title="Article feed"
+      meta="Ordered by publication time, with ingestion time used for undated articles."
+    >
+      <ResourceNotice resource={load} name="Article feed" />
+      {load.data && (
+        <>
+          <div className="table-tools">
+            <label>
+              Source{' '}
+              <select aria-label="Source in loaded articles" value={source} onChange={(e) => updateParams({ source: e.target.value })}>
+                <option value="">All sources</option>
+                {source && !sources.includes(source) && (
+                  <option value={source}>{source} (outside loaded page)</option>
+                )}
+                {sources.map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
+            </label>
+            <span className="count" role="status">
+              {visible.length} of {all.length} loaded
+            </span>
+          </div>
+          {visible.length ? (
+            visible.map((a) => <Article key={a.articleId} article={a} />)
+          ) : (
+            <State
+              title="No matching articles returned"
+              detail={source && all.length ? 'No loaded articles match this source. Choose another source or clear the filter.' : 'The archive returned no articles for this query.'}
+            />
+          )}
+          {message && (
+            <p className="notice" role="status">
+              {message} Try loading the next page again.
+            </p>
+          )}
+          {cursor && (
+            <div className="panel-body">
+              <button className="btn" disabled={busy} onClick={more}>
+                {busy ? 'Loading…' : 'Load more articles'}
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </Panel>
+  );
+}
+
+function Feed() {
+  const params = useSearchParams();
+  const catalog = useCatalog();
+  const ticker = params.get('ticker')?.trim().toUpperCase() ?? '';
+  const sentiment = params.get('sentiment')?.toUpperCase() ?? '';
+  const q = params.get('q')?.trim() ?? '';
+  const from = params.get('from') ?? '',
+    to = params.get('to') ?? '';
+  const query = useMemo<NewsQuery>(
+    () => ({
+      ticker: ticker || undefined,
+      sentiment: label(sentiment) ?? undefined,
+      q: q || undefined,
+      from: from ? from + 'T00:00:00Z' : undefined,
+      to: to ? to + 'T23:59:59.999999999Z' : undefined,
+    }),
+    [ticker, sentiment, q, from, to],
+  );
+  const titleInput = useRef<HTMLInputElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const validDate = (s: string) =>
+    !s ||
+    (/^\d{4}-\d{2}-\d{2}$/.test(s) &&
+      Number.isFinite(Date.parse(s)) &&
+      new Date(s).toISOString().startsWith(s));
+  const invalid =
+    ticker && catalog.data && !catalog.data.some((s) => s.symbol === ticker)
+      ? 'Choose a tracked security.'
+      : sentiment && !label(sentiment)
+        ? 'Choose a supported sentiment label.'
+        : !validDate(from) || !validDate(to) || (from && to && from > to)
+          ? 'Choose a valid publication date range.'
+          : q.length > 200
+            ? 'Title queries are limited to 200 characters.'
+            : '';
+  return (
+    <>
+      <form
+        className="filters"
+        aria-label="News filters"
+        onSubmit={(e) => {
+          e.preventDefault();
+          updateParams({ q: titleInput.current?.value.trim() ?? '', source: '' });
+        }}
+      >
+        <label>
+          Headline search
+          <div className="search-field">
+            <Search size={15} />
+            <input
+              aria-label="Search article titles"
+              type="search"
+              placeholder="Search titles"
+              maxLength={200}
+              key={q}
+              defaultValue={q}
+              ref={titleInput}
+            />
+            <button type="submit" className="text-link">
+              Search
+            </button>
+          </div>
+        </label>
+        <button
+          type="button"
+          className="btn filter-toggle"
+          aria-controls="archive-filters"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((v) => !v)}
+        >
+          {expanded ? 'Hide filters' : 'Filters'}
+          {[ticker, sentiment, from, to].filter(Boolean).length > 0 &&
+            ' · ' + [ticker, sentiment, from, to].filter(Boolean).length}
+        </button>
+        <div id="archive-filters" className={'archive-filters' + (expanded ? ' open' : '')}>
+          <label>
+            Security
+            <select
+              aria-label="Security"
+              value={ticker}
+              onChange={(e) => updateParams({ ticker: e.target.value, source: '' })}
+            >
+              <option value="">All securities</option>
+              {ticker && !catalog.data?.some((s) => s.symbol === ticker) && (
+                <option value={ticker}>{ticker}</option>
+              )}
+              {catalog.data?.map((s) => (
+                <option key={s.symbol}>{s.symbol}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Sentiment
+            <select
+              aria-label="Sentiment"
+              value={sentiment}
+              onChange={(e) => updateParams({ sentiment: e.target.value, source: '' })}
+            >
+              <option value="">All labels</option>
+              {['POSITIVE', 'NEUTRAL', 'NEGATIVE'].map((s) => (
+                <option key={s} value={s}>
+                  {s.toLowerCase()}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Published from (UTC)
+            <input
+              type="date"
+              value={from}
+              max={to || undefined}
+              onChange={(e) => updateParams({ from: e.target.value, source: '' })}
+            />
+          </label>
+          <label>
+            Through (UTC)
+            <input
+              type="date"
+              value={to}
+              min={from || undefined}
+              onChange={(e) => updateParams({ to: e.target.value, source: '' })}
+            />
+          </label>
+          <button
+            type="button"
+            className="text-link"
+            onClick={() => {
+              if (titleInput.current) titleInput.current.value = '';
+              updateParams({ ticker: '', sentiment: '', q: '', from: '', to: '', source: '' });
+            }}
+          >
+            Reset filters
+          </button>
+        </div>
+      </form>
+      {catalog.state !== 'available' && <ResourceNotice name="Filter catalog" resource={catalog} />}
+      {invalid ? (
+        <p className="notice" role="status">
+          {invalid}
+        </p>
+      ) : (
+        (!ticker || catalog.data) && <Results key={JSON.stringify(query)} query={query} />
+      )}
+    </>
+  );
+}
 
 export default function NewsPage() {
-  const live = useLiveData();
-  const [tickerFilter, setTickerFilter] = useState('ALL');
-  const [sentimentFilter, setSentimentFilter] = useState('ALL');
-  const [search, setSearch] = useState('');
-  const tickers = [...new Set(live.headlines.map((item) => item.ticker))];
-
-  const filtered = useMemo(() => live.headlines.filter((item) =>
-    (tickerFilter === 'ALL' || item.ticker === tickerFilter) &&
-    (sentimentFilter === 'ALL' || item.label === sentimentFilter) &&
-    item.headline.toLowerCase().includes(search.toLowerCase()),
-  ), [live.headlines, tickerFilter, sentimentFilter, search]);
-
-  const variant = live.dataSource === 'loading' ? 'loading' : live.dataSource === 'stale' ? 'stale' : live.dataSource === 'demo' ? 'demo' : live.dataSource === 'unavailable' ? 'unavailable' : live.headlines.length === 0 ? 'waiting' : 'live';
-
   return (
-    <div className="space-y-6">
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-1"><Newspaper className="w-6 h-6 text-[#3B82F6]" /><h1 className="text-2xl font-bold text-white">Scored News Feed</h1></div>
-          <p className="text-[#94A3B8]">{filtered.length} headlines returned by the sentiment API.</p>
-        </div>
-        <DataSourceBadge variant={variant} detail={live.reason} />
-      </header>
-      {live.insecureUrl ? <InsecureUrlBanner apiUrl={live.apiUrl} /> : null}
-      {live.isDemo ? <DemoDataBanner reason={live.reason} apiUrl={live.apiUrl} /> : null}
-      {live.dataSource === 'stale' ? <p className="text-sm text-[#FCD34D]">Showing the last successful API response; the latest refresh failed.</p> : null}
-
-      <div className="flex flex-wrap gap-3">
-        <div className="relative flex-1 min-w-[200px] max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
-          <input type="search" placeholder="Search headlines..." value={search} onChange={(event) => setSearch(event.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-white placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/50" />
-        </div>
-        <div className="flex gap-1.5 flex-wrap">{['ALL', ...tickers].map((ticker) => <button key={ticker} onClick={() => setTickerFilter(ticker)}
-          className={`px-3 py-2 rounded-lg text-xs font-medium ${tickerFilter === ticker ? 'bg-[#3B82F6] text-white' : 'bg-white/5 text-[#94A3B8] hover:bg-white/10'}`}>{ticker === 'ALL' ? 'All tickers' : ticker}</button>)}</div>
-        <div className="flex gap-1.5">{['ALL', 'POSITIVE', 'NEGATIVE', 'NEUTRAL'].map((sentiment) => <button key={sentiment} onClick={() => setSentimentFilter(sentiment)}
-          className={`px-3 py-2 rounded-lg text-xs font-medium ${sentimentFilter === sentiment ? 'bg-white/15 text-white' : 'bg-white/5 text-[#94A3B8] hover:bg-white/10'}`}>{sentiment === 'ALL' ? 'All moods' : sentiment}</button>)}</div>
-      </div>
-
-      {filtered.length > 0 ? <div className="space-y-3"><AnimatePresence>
-        {filtered.map((item, index) => <motion.article key={item.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ delay: Math.min(index * 0.02, 0.25) }}
-          className="p-4 rounded-xl bg-white/[0.04] border border-white/[0.06]">
-          <div className="flex flex-wrap items-center gap-2 mb-2"><span className="text-xs font-bold text-white bg-white/10 px-2 py-0.5 rounded">{item.ticker}</span><SentimentBadge label={item.label} /><span className="text-xs text-[#94A3B8]">VADER score {item.compound.toFixed(3)}</span></div>
-          <h2 className="text-sm font-medium text-white leading-relaxed mb-2">{item.headline}</h2>
-          <time className="flex items-center gap-1 text-[10px] text-[#94A3B8]" dateTime={item.timestamp}><Clock className="w-3 h-3" />{new Date(item.timestamp).toLocaleString()}</time>
-        </motion.article>)}
-      </AnimatePresence></div> : <div className="rounded-xl border border-white/[0.06] p-8 text-center text-sm text-[#64748B]">{live.dataSource === 'loading' ? 'Loading scored headlines…' : 'No scored headlines match the current filters.'}</div>}
+    <div className="page-stack archive-page">
+      <PageHeader
+        title="News intelligence"
+        description="Search scored headlines and inspect their source, publication time and processing history."
+      />
+      <Suspense fallback={<State loading title="Loading article filters…" />}>
+        <Feed />
+      </Suspense>
     </div>
   );
 }
