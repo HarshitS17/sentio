@@ -1,0 +1,13 @@
+id	security_a	headline_a	date_a	security_b	headline_b	date_b	duplicate
+01	INE040A01034	HDFC Bank reports annual earnings	2026-10-01	INE040A01034	HDFC Bank reports annual earnings!	2026-10-01	true
+02	INE090A01021	ICICI Bank announces demerger	2026-10-01	INE090A01021	ICICI Bank announces demerger	2026-10-01	true
+03	INE009A01021	Infosys revenue increases	2026-10-01	INE009A01021	Infosys revenue increases.	2026-10-01	true
+04	INE397D01024	Bharti Airtel secures major order	2026-10-01	INE397D01024	Airtel wins large contract	2026-10-01	true
+05	INE467B01029	Tata Consultancy Services CFO steps down	2026-10-01	INE467B01029	TCS finance chief resigns	2026-10-01	true
+06	INE002A01018	Reliance Industries plans merger	2026-10-01	INE002A01018	RIL considers merger	2026-10-01	true
+07	INE040A01034	HDFC Bank reports annual earnings	2026-10-01	INE040A01034	HDFC Bank announces dividend	2026-10-01	false
+08	INE090A01021	ICICI Bank announces demerger	2026-10-01	INE090A01021	ICICI Bank announces merger	2026-10-01	false
+09	INE009A01021	Infosys revenue increases	2026-10-01	INE009A01021	Infosys revenue increases	2027-01-01	false
+10	INE009A01021	Company wins order	2026-10-01	INE467B01029	Company wins order	2026-10-01	false
+11	INE397D01024	Bharti Airtel plans acquisition	2026-10-01	INE397D01024	Bharti Airtel completes acquisition	2026-10-01	false
+12	INE062A01020	State Bank of India CFO steps down	2026-10-01	INE062A01020	State Bank of India CEO steps down	2026-10-01	false

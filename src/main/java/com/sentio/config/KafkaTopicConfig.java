@@ -49,4 +49,9 @@ public class KafkaTopicConfig {
     public NewTopic sentimentDeadLetterTopic() {
         return TopicBuilder.name("sentiment-out-dlq").partitions(1).replicas(1).build();
     }
+
+    @Bean
+    public NewTopic priceTickDeadLetterTopic() {
+        return TopicBuilder.name("price-tick-dlq").partitions(1).replicas(1).build();
+    }
 }

@@ -43,6 +43,20 @@ export function list<T>(value: unknown, decode: (item: unknown) => T): T[] {
   return value.map((item) => decode(item));
 }
 
+export function corporateEvent(value: unknown, expected: string) {
+  const row = record(value);
+  symbol(row.symbol, expected);
+  const url = new URL(required(row.source_url));
+  const received = instant(row.first_seen_at);
+  const published = instant(row.published_at);
+  if (row.provenance_kind !== 'OFFICIAL' || url.protocol !== 'https:' || !received ||
+      (row.published_at != null && !published)) throw Error('Invalid disclosure provenance');
+  return {
+    id: required(row.id), title: required(row.title), category: required(row.event_type),
+    source: required(row.source), url: url.href, attribution: required(row.attribution), received, published,
+  };
+}
+
 export function catalog(value: unknown): TickerCatalogItem[] {
   return list(value, (item) => {
     const r = record(item);

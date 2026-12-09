@@ -1,0 +1,14 @@
+[
+  {
+    "source": "FIXTURE_NSE_HISTORY",
+    "kind": "SYNTHETIC",
+    "licenseStatus": "SELF_CREATED_SYNTHETIC",
+    "evidence": "sentio-authored-test-fixtures-v1",
+    "provenance": "https://fixture.invalid/nse-history",
+    "attribution": "Sentio synthetic test fixtures",
+    "retention": "DISPOSABLE_TEST_DATABASE",
+    "permittedOperations": ["archive", "read", "integrity_check", "local_export", "file_checksum"],
+    "symbols": ["RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK"],
+    "types": ["PRICE", "ACTION", "DISCLOSURE"]
+  }
+]

@@ -9,14 +9,14 @@
 #   • SSH      → the OCI VM itself (set in the OCI security list, not here)
 #   • 80 + 443 → the Caddy reverse proxy, the only container that publishes ports
 #
-# Kafka (9092) and Redis (6379) publish NO ports — they are reachable only from
-# other containers on the `sentio-net` bridge. The Spring Boot app also does NOT
+# Kafka (9092), Redis (6379), and PostgreSQL (5432) publish NO ports — they are
+# reachable only from other containers on the `sentio-net` bridge. The Spring Boot app also does NOT
 # publish 8080: Caddy reaches it over the internal network instead.
 #
 # Why this matters: an exposed Kafka PLAINTEXT listener would let anyone on the
 # internet read the news stream and inject fake sentiment scores. An exposed Redis
-# would grant full read/write access to the sentiment cache and prices. Neither
-# has authentication configured.
+# would grant full read/write access to the sentiment cache and prices. Those
+# internal services are not published to the internet.
 # ══════════════════════════════════════════════════════════════════════════════
 
 name: sentio
@@ -127,6 +127,26 @@ services:
       retries: 10
       start_period: 10s
 
+  # PostgreSQL — durable scored-news store. Private to the Compose network.
+  postgres:
+    image: postgres:16-alpine
+    container_name: sentio-postgres
+    restart: unless-stopped
+    networks:
+      - sentio-net
+    environment:
+      POSTGRES_DB: "${DB_NAME:-sentio}"
+      POSTGRES_USER: "${DB_USERNAME:?Set DB_USERNAME in .env}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env}"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
   # ────────────────────────────────────────────────────────────────────────────
   # Sentio API — Spring Boot (WebFlux). No published ports; Caddy proxies to it.
   # ────────────────────────────────────────────────────────────────────────────
@@ -141,6 +161,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      postgres:
+        condition: service_healthy
     networks:
       - sentio-net
     environment:
@@ -149,6 +171,11 @@ services:
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
       SPRING_DATA_REDIS_HOST: redis
       SPRING_DATA_REDIS_PORT: "6379"
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: "${DB_NAME:-sentio}"
+      DB_USERNAME: "${DB_USERNAME:?Set DB_USERNAME in .env}"
+      DB_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env}"
       SERVER_PORT: "8080"
 
       # ── CORS ──────────────────────────────────────────────────────────────
@@ -215,5 +242,6 @@ networks:
 
 volumes:
   kafka-data:
+  postgres-data:
   caddy-data:
   caddy-config:

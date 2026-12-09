@@ -5,6 +5,8 @@ import com.sentio.config.KafkaProducerService;
 import com.sentio.model.SentimentLabel;
 import com.sentio.model.SentimentResult;
 import com.sentio.model.SentimentSnapshot;
+import com.sentio.model.ArticleIdentity;
+import com.sentio.repository.NewsArticleStore;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import lombok.RequiredArgsConstructor;
@@ -13,6 +15,7 @@ import org.springframework.boot.kafka.autoconfigure.KafkaProperties;
 import org.springframework.data.redis.core.ReactiveRedisTemplate;
 import org.springframework.stereotype.Service;
 import reactor.core.Disposable;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 import reactor.util.retry.Retry;
@@ -79,6 +82,7 @@ public class SentimentAggregator {
     // Injected so we can call buildConsumerProperties() — same pattern as KafkaConsumerConfig
     private final KafkaProperties kafkaProperties;
     private final KafkaProducerService kafkaProducerService;
+    private final NewsArticleStore newsArticleStore;
 
     private static final int MAX_RESULTS = 50;
     private static final int RECENT_HEADLINES_COUNT = 5;
@@ -139,11 +143,12 @@ public class SentimentAggregator {
     /**
      * Processes one Kafka record:
      * 1. Deserialize JSON → SentimentResult
-     * 2. Push to Redis rolling window (LPUSH + LTRIM)
-     * 3. Read back window (LRANGE)
-     * 4. Compute rolling average + build SentimentSnapshot
-     * 5. Save snapshot to Redis with TTL
-     * 6. Acknowledge Kafka offset
+     * 2. Persist the article and sentiment in PostgreSQL (idempotent insert)
+     * 3. Push to Redis rolling window (LPUSH + LTRIM)
+     * 4. Read back window (LRANGE)
+     * 5. Compute rolling average + build SentimentSnapshot
+     * 6. Save snapshot to Redis with TTL
+     * 7. Acknowledge Kafka offset
      */
     private Mono<Void> processRecord(ReceiverRecord<String, String> record) {
         String ticker = record.key();
@@ -151,7 +156,14 @@ public class SentimentAggregator {
         String rawJson = record.value();
         return Mono.fromCallable(() -> objectMapper.readValue(rawJson, SentimentResult.class))
                 .subscribeOn(Schedulers.boundedElastic())
-                .flatMap(result -> pushToWindow(ticker, result))
+                .flatMap(result -> {
+                    if (result.getArticleId() == null || result.getArticleId().isBlank()) {
+                        result.setArticleId(ArticleIdentity.create(ticker, result.getSourceUrl(), result.getHeadline(), result.getPublishedAt()));
+                    }
+                    if (result.getIngestedAt() == null) result.setIngestedAt(Instant.now());
+                    return newsArticleStore.saveIfAbsent(result)
+                            .then(pushToWindow(ticker, result));
+                })
                 .flatMap(window -> buildAndSaveSnapshot(ticker, window))
                 .retryWhen(Retry.backoff(3, Duration.ofMillis(100)))
                 .doOnSuccess(v -> {
@@ -186,11 +198,32 @@ public class SentimentAggregator {
                 .subscribeOn(Schedulers.boundedElastic())
                 // Remove a previous copy before inserting. If the process dies
                 // after Redis succeeds but before Kafka ack, redelivery is idempotent.
-                .flatMap(json -> redisTemplate.opsForList().remove(listKey, 0, json).thenReturn(json))
+                .flatMap(json -> removePriorArticle(listKey, result, json))
                 .flatMap(json -> redisTemplate.opsForList().leftPush(listKey, json))
                 .flatMap(size -> redisTemplate.opsForList().trim(listKey, 0, MAX_RESULTS - 1))
                 .flatMap(ok -> redisTemplate.opsForList().range(listKey, 0, MAX_RESULTS - 1).collectList())
                 .flatMap(this::deserializeWindow);
+    }
+
+    private Mono<String> removePriorArticle(String listKey, SentimentResult result, String serialized) {
+        if (result.getArticleId() == null || result.getArticleId().isBlank()) {
+            return redisTemplate.opsForList().remove(listKey, 0, serialized).thenReturn(serialized);
+        }
+        return redisTemplate.opsForList().range(listKey, 0, -1).collectList()
+                .flatMap(existing -> Flux.fromIterable(existing)
+                        .filter(json -> hasArticleId(json, result.getArticleId()))
+                        .flatMap(json -> redisTemplate.opsForList().remove(listKey, 0, json))
+                        .then(Mono.just(serialized)));
+    }
+
+    private boolean hasArticleId(String json, String articleId) {
+        try {
+            SentimentResult existing = objectMapper.readValue(json, SentimentResult.class);
+            return articleId.equals(existing.getArticleId());
+        } catch (Exception error) {
+            log.warn("[Aggregator] Skipping malformed entry while deduplicating Redis window: {}", error.getMessage());
+            return false;
+        }
     }
 
     /**

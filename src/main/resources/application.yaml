@@ -22,19 +22,31 @@ spring:
       host: localhost
       port: 6379
 
+  r2dbc:
+    url: ${DB_R2DBC_URL:r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:sentio}}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+
+  flyway:
+    url: ${DB_JDBC_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:sentio}}
+    user: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+    locations: classpath:db/migration
+
 server:
   port: 8080
 
 app:
+  external-polling-enabled: false
   tickers:
     - AAPL
     - TSLA
     - NVDA
     - MSFT
-  rss-feeds:
-    - https://feeds.finance.yahoo.com/rss/2.0/headline?s=AAPL&region=US&lang=en-US
-    - https://feeds.finance.yahoo.com/rss/2.0/headline?s=TSLA&region=US&lang=en-US
-    - https://feeds.finance.yahoo.com/rss/2.0/headline?s=NVDA&region=US&lang=en-US
-    - https://feeds.finance.yahoo.com/rss/2.0/headline?s=MSFT&region=US&lang=en-US
+  rss-feeds-by-ticker:
+    AAPL: https://feeds.finance.yahoo.com/rss/2.0/headline?s=AAPL&region=US&lang=en-US
+    TSLA: https://feeds.finance.yahoo.com/rss/2.0/headline?s=TSLA&region=US&lang=en-US
+    NVDA: https://feeds.finance.yahoo.com/rss/2.0/headline?s=NVDA&region=US&lang=en-US
+    MSFT: https://feeds.finance.yahoo.com/rss/2.0/headline?s=MSFT&region=US&lang=en-US
   scrape-interval-seconds: 30
   price-poll-interval-seconds: 60

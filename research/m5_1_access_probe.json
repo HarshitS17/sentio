@@ -1,0 +1,60 @@
+{
+  "milestone": "M5.1",
+  "checked_on": "2026-11-26",
+  "status": "BLOCKED_BEFORE_PRICE_AND_NEWS_EXPERIMENT",
+  "nasdaq_wiki": {
+    "api_key_present_in_process_environment": false,
+    "api_key_present_in_checked_local_env_files": false,
+    "authenticated_request_made": false,
+    "blocker": "NASDAQ_DATA_LINK_API_KEY is absent; no authenticated AAPL/MSFT 2016 price records can be validated.",
+    "previous_unauthenticated_response": "HTTP 403 QEPx04: valid API key required",
+    "future_access_ruled_out": false
+  },
+  "gdelt_2017_01_03": {
+    "source_url": "https://data.gdeltproject.org/gkg/20170103.gkg.csv.zip",
+    "download_http_status": 200,
+    "compressed_bytes": 59555069,
+    "sha256": "540382b3d2603ee4e9a120c73dc7bf2d2563280584f9d6c601aeb5e794dc757e",
+    "metadata_rows": 157022,
+    "archive_dates": ["2017-01-03"],
+    "candidate_match_rule": "Exact semicolon-delimited ORGANIZATIONS entry: apple/apple inc or microsoft/microsoft corporation/corp; this is a mention rule, not a verified issuer association.",
+    "AAPL": {"candidate_rows": 123, "unique_source_urls": 129, "unique_url_domains": 85},
+    "MSFT": {"candidate_rows": 741, "unique_source_urls": 1043, "unique_url_domains": 704},
+    "unique_urls_across_both": 1157,
+    "urls_mentioning_both": 15,
+    "security_match_precision": null,
+    "precision_reason": "No labeled issuer relevance ground truth or article text was available in the GKG metadata archive; URL and organization mentions are insufficient to label true company-specific stories.",
+    "publisher_publication_timestamps_present": 0,
+    "observation_timestamps": "One date-level GKG archive date; per-article observation time is not in this file.",
+    "verified_us_trading_sessions_covered": 0,
+    "coverage_reason": "Only one archive date was sampled and no US session calendar or price records were supplied."
+  },
+  "academic_fallback_2017": {
+    "source_url": "https://raw.githubusercontent.com/FelixDrinkall/financial-news-dataset/main/data/2017_processed.json.xz",
+    "license_source_url": "https://github.com/FelixDrinkall/financial-news-dataset",
+    "declared_license": "CC BY-NC-SA 4.0; academic noncommercial use claimed by dataset author; upstream publisher rights require separate review",
+    "download_http_status": 200,
+    "compressed_bytes": 640040,
+    "sha256": "ec812bf7a9204e2a58893534a1b7d60ea0b125ead1ef03ce13dfe4e225dca5c7",
+    "article_rows": 403,
+    "unique_article_urls": 403,
+    "publication_dates": 195,
+    "download_dates": 206,
+    "AAPL": {"article_rows": 137, "publication_dates": 89, "midnight_publication_timestamps": 66, "complete_previous_current_next_close_fields": 128},
+    "MSFT": {"article_rows": 30, "publication_dates": 28, "midnight_publication_timestamps": 7, "complete_previous_current_next_close_fields": 25},
+    "adjusted_close_present": false,
+    "corporate_action_fields_present": false,
+    "outlet_count": 1,
+    "suitability": "Downloadable academic noncommercial benchmark with associated raw price outcomes, but unsuitable for the requested adjusted-price six-model evaluation without independent price and rights validation."
+  },
+  "experiment": {
+    "classification": "RETROSPECTIVE_IF_FUTURE_DATA_VALIDATION_SUCCEEDS",
+    "price_rows_imported": 0,
+    "matched_training_rows": 0,
+    "models_run": [],
+    "metrics": null,
+    "event_features": "UNAVAILABLE; no historical classifier revisions",
+    "point_in_time_claim": false
+  },
+  "actionable_blocker": "Provide NASDAQ_DATA_LINK_API_KEY privately or an authenticated WIKI/PRICES AAPL/MSFT 2016 CSV export with raw close, adjusted close, ex-dividend, and split ratio fields."
+}

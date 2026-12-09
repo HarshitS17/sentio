@@ -1,0 +1,2 @@
+source,kind,symbol,isin,revision,published_at,corrected_at,document_id,document_url,title,category
+FIXTURE_NSE_HISTORY,SYNTHETIC,TCS,INE467B01029,1,,,demo-meeting,https://fixture.invalid/meeting,"Outcome of Board Meeting, synthetic example",BOARD_MEETING

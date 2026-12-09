@@ -142,6 +142,30 @@ test('all existing routes and login redirect remain reachable', async (t) =>
     }
   }));
 
+test('research disclosures show issuer-specific records, source and receipt time', async (t) => {
+  await scenario(t, async (page) => {
+    await go(page, '/dashboard/analytics');
+    await waitText(page, 'No verified disclosures recorded.');
+    await page.getByLabel('NSE issuer').selectOption('TCS');
+    await page.getByRole('link', { name: 'Synthetic browser test disclosure' }).waitFor();
+    await waitText(page, 'Publication time unknown');
+    await waitText(page, 'First seen 2026-11-27T12:00:00Z');
+    await page.getByLabel('NSE issuer').selectOption('INFY');
+    await waitText(page, 'The API returned HTTP 503.');
+  }, { handle: (url, route, reply) => {
+    if (url.pathname !== '/api/research/corporate-events') return;
+    assert.equal(url.searchParams.get('limit'), '10');
+    assert.equal(url.searchParams.has('fixtures'), false);
+    if (url.searchParams.get('symbol') === 'INFY') return reply({}, 503);
+    if (url.searchParams.get('symbol') === 'TCS') return reply([{
+      id: 'mock-revision', title: 'Synthetic browser test disclosure', symbol: 'TCS', source: 'TEST',
+      provenance_kind: 'OFFICIAL', attribution: 'Browser fixture', source_url: 'https://fixture.invalid/test',
+      first_seen_at: '2026-11-27T12:00:00Z', event_type: 'BOARD_MEETING', published_at: null,
+    }]);
+    return reply([]);
+  } });
+});
+
 test('disconnection, retry, loading and empty catalog have different representations', async (t) => {
   const settings = { offline: true };
   await scenario(

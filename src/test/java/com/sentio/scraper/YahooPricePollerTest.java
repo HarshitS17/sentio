@@ -3,6 +3,7 @@ package com.sentio.scraper;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sentio.config.AppProperties;
 import com.sentio.config.KafkaProducerService;
+import com.sentio.model.PriceTick;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -98,6 +99,43 @@ class YahooPricePollerTest {
         verify(objectMapper, times(1)).readTree("not-json");
         verify(kafkaProducerService, never()).send(any(), any(), any());
         verify(priceStore, never()).save(anyString(), any());
+    }
+
+    @Test
+    void pollTicker_missingPriceDoesNotPublishFabricatedZero() throws Exception {
+        String body = """
+                {"chart":{"result":[{"meta":{"regularMarketChange":1.2,
+                "regularMarketChangePercent":0.5,"regularMarketVolume":1000}}]}}
+                """;
+        stubResponse(Mono.just(body));
+        when(objectMapper.readTree(body)).thenReturn(new ObjectMapper().readTree(body));
+
+        Mono<Void> result = (Mono<Void>) ReflectionTestUtils.invokeMethod(
+                poller, "pollTicker", "AAPL");
+
+        assertThat(await(result, 10, TimeUnit.SECONDS)).isNull();
+        verify(kafkaProducerService, never()).send(any(), any(), any());
+        verify(priceStore, never()).save(anyString(), any());
+    }
+
+    @Test
+    void validPriceStillPublishesKafkaAndUpdatesRedisLatestValue() throws Exception {
+        String body = """
+                {"chart":{"result":[{"meta":{"regularMarketPrice":100.0,
+                "regularMarketChange":1.0,"regularMarketChangePercent":1.0,
+                "regularMarketVolume":1000}}]}}
+                """;
+        stubResponse(Mono.just(body));
+        when(objectMapper.readTree(body)).thenReturn(new ObjectMapper().readTree(body));
+        when(kafkaProducerService.send(eq("price-tick"), eq("AAPL"), any(PriceTick.class)))
+                .thenReturn(Mono.empty());
+        when(priceStore.save(eq("AAPL"), any(PriceTick.class))).thenReturn(Mono.just(true));
+
+        Mono<Void> result = (Mono<Void>) ReflectionTestUtils.invokeMethod(poller, "pollTicker", "AAPL");
+        assertThat(await(result, 10, TimeUnit.SECONDS)).isNull();
+        org.mockito.InOrder order = inOrder(kafkaProducerService, priceStore);
+        order.verify(kafkaProducerService).send(eq("price-tick"), eq("AAPL"), any(PriceTick.class));
+        order.verify(priceStore).save(eq("AAPL"), any(PriceTick.class));
     }
 
     @Test

@@ -3,6 +3,8 @@ package com.sentio.scraper;
 import com.sentio.config.AppProperties;
 import com.sentio.config.KafkaProducerService;
 import com.sentio.model.NewsArticle;
+import com.rometools.rome.feed.synd.SyndEntry;
+import com.sentio.model.ArticleIdentity;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -40,7 +42,7 @@ class RssScraperTest {
     @BeforeEach
     void setUp() {
         scraper = new RssScraper(appProperties, kafkaProducerService);
-        when(appProperties.getRssFeeds()).thenReturn(List.of("not-a-valid-url"));
+        when(appProperties.getRssFeedsByTicker()).thenReturn(java.util.Map.of("AAPL", "not-a-valid-url"));
         when(appProperties.getTickers()).thenReturn(List.of("AAPL"));
         when(appProperties.getScrapeIntervalSeconds()).thenReturn(60);
     }
@@ -97,7 +99,7 @@ class RssScraperTest {
      */
     @Test
     void scrapeFeed_parseFailure_returnsEmptyDoesNotThrow() throws Exception {
-        when(appProperties.getRssFeeds()).thenReturn(List.of("not-a-valid-url"));
+        when(appProperties.getRssFeedsByTicker()).thenReturn(java.util.Map.of("AAPL", "not-a-valid-url"));
         when(appProperties.getTickers()).thenReturn(List.of("BAD"));
 
         // scrapeFeed returns Flux<Void>, not Mono<Void>
@@ -105,6 +107,26 @@ class RssScraperTest {
                 scraper, "scrapeFeed", "not-a-valid-url", "BAD");
 
         assertThat(((reactor.core.publisher.Flux<?>) result).blockLast(Duration.ofSeconds(10))).isNull();
+    }
+
+    @Test
+    void convertsFeedArticleWithoutPublicationTimeWithoutFabricatingTimestamp() {
+        SyndEntry entry = mock(SyndEntry.class);
+        when(entry.getTitle()).thenReturn("A headline without a publication date");
+        when(entry.getLink()).thenReturn("https://example.test/headline");
+        when(entry.getPublishedDate()).thenReturn(null);
+        when(entry.getDescription()).thenReturn(null);
+
+        NewsArticle article = (NewsArticle) ReflectionTestUtils.invokeMethod(
+                scraper, "toNewsArticle", entry, "AAPL", "Yahoo Finance");
+
+        assertThat(article.getPublishedAt()).isNull();
+        assertThat(article.getSourceUrl()).isEqualTo("https://example.test/headline");
+        assertThat(article.getSourceName()).isEqualTo("Yahoo Finance");
+        assertThat(article.getTicker()).isEqualTo("AAPL");
+        assertThat(article.getArticleId()).isEqualTo(ArticleIdentity.create(
+                "AAPL", "https://example.test/headline", "A headline without a publication date", null));
+        assertThat(article.getIngestedAt()).isNotNull();
     }
 
     /**

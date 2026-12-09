@@ -1,0 +1,44 @@
+{
+  "milestone": "M5",
+  "status": "BLOCKED_BEFORE_EXPERIMENT",
+  "created_on": "2026-11-26",
+  "dataset_kind": "NONE_SELECTED",
+  "india_remains_primary_destination": true,
+  "benchmark_candidate": {
+    "market": "US equities",
+    "price_source": "Nasdaq Data Link WIKI/PRICES (public-domain historical archive)",
+    "price_source_url": "https://data.nasdaq.com/api/v3/datatables/WIKI/PRICES.csv",
+    "price_coverage_end": "2018-03-27",
+    "adjustment_fields_expected": ["close", "adj_close", "ex_dividend", "split_ratio"],
+    "price_access_probe": "HTTP 403 QEPx04: valid API key required",
+    "news_source": "GDELT Global Knowledge Graph historical metadata",
+    "news_source_url": "https://data.gdeltproject.org/gkg/20170103.gkg.csv.zip",
+    "news_access_probe": "HTTP 200, application/zip",
+    "news_probe_sha256": "540382b3d2603ee4e9a120c73dc7bf2d2563280584f9d6c601aeb5e794dc757e",
+    "news_probe_rows": 157022,
+    "news_probe_scope": "One daily GKG archive; date-level metadata, not a matched model dataset",
+    "overlap_window_if_price_access_succeeds": ["2013-04-01", "2018-03-27"],
+    "availability_policy": "Retrospective archives must use their actual 2026 import time in Sentio. Source dates may support a separately labeled retrospective benchmark, never a claim of live historical point-in-time observation.",
+    "event_features": "UNAVAILABLE_UNTIL_TAXONOMY_VALIDATED"
+  },
+  "experiment": {
+    "date_range": null,
+    "price_records": 0,
+    "matched_news_records": 0,
+    "train_samples": 0,
+    "validation_samples": 0,
+    "holdout_samples": 0,
+    "models_run": [],
+    "brier_score": null,
+    "log_loss": null,
+    "directional_accuracy": null,
+    "coverage": null,
+    "calibration": null,
+    "uncertainty": null
+  },
+  "blockers": [
+    "No accessible, validated adjusted US equity price records matched to the GDELT archive; WIKI/PRICES requires a personal API key.",
+    "The existing strict point-in-time pipeline correctly rejects historical forecasts using retrospectively imported 2026 records. A separately labeled retrospective benchmark mode is needed after price access is supplied."
+  ],
+  "required_user_action": "Provide a free Nasdaq Data Link WIKI/PRICES key through a private channel, or place an authenticated WIKI/PRICES export for at least two US tickers covering 2014-2018 in the workspace. No paid plan is requested."
+}

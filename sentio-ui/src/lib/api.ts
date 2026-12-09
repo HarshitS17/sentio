@@ -106,3 +106,8 @@ export function fetchNews(query: NewsQuery = {}, signal?: AbortSignal) {
     if (value != null && value !== '') params.set(key, String(value));
   return read(`${API_ENDPOINTS.news}?${params}`, (b) => decode.news(b, query.ticker), signal);
 }
+
+export function fetchCorporateEvents(symbol: string, signal: AbortSignal) {
+  return read(`${API_BASE_URL}/api/research/corporate-events?symbol=${encodeURIComponent(symbol)}&limit=10`,
+    body => decode.list(body, item => decode.corporateEvent(item, symbol)), signal);
+}

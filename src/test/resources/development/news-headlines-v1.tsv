@@ -1,0 +1,31 @@
+id	headline	security_keys	ambiguous	events	status
+01	HDFC Bank declares dividend	INE040A01034	false	DIVIDEND_ANNOUNCEMENT	CONFIRMED
+02	HDFC Bank denies dividend	INE040A01034	false		
+03	Reliance Industries reports Q2 results	INE002A01018	false	EARNINGS_RESULTS	CONFIRMED
+04	RIL Q2 results released	INE002A01018	false	EARNINGS_RESULTS	REPORTED
+05	Reliance shares climb on Monday		true		
+06	Jio launches 5G network		false		
+07	ICICI Bank fined by RBI	INE090A01021	false	REGULATORY_ACTION	REPORTED
+08	SEBI investigates ICICI Bank	INE090A01021	false	REGULATORY_ACTION	REPORTED
+09	State Bank of India announces bonus issue	INE062A01020	false	BONUS_ISSUE	CONFIRMED
+10	SBI bank exams held nationwide		true		
+11	TCS quarterly earnings released	INE467B01029	false	EARNINGS_RESULTS	REPORTED
+12	TCS exam results announced		true		
+13	Tata Consultancy Services wins major contract	INE467B01029	false	CONTRACT_ORDER	REPORTED
+14	Infosys secures a contract	INE009A01021	false	CONTRACT_ORDER	REPORTED
+15	Infosys does not win contract	INE009A01021	false		
+16	Bharti Airtel plans acquisition	INE397D01024	false	MERGER_ACQUISITION	REPORTED
+17	Bharti Airtel completes acquisition	INE397D01024	false	MERGER_ACQUISITION	REPORTED
+18	Rumors surround Bharti Airtel merger	INE397D01024	false	MERGER_ACQUISITION	RUMORED
+19	HDFC Bank and ICICI Bank announce merger	INE040A01034,INE090A01021	false	MERGER_ACQUISITION	CONFIRMED
+20	ICICI Bank launches new product	INE090A01021	false	PRODUCT_LAUNCH	REPORTED
+21	Infosys revenue grows	INE009A01021	false	REVENUE_GROWTH	REPORTED
+22	Infosys warns of lower profit	INE009A01021	false	PROFIT_WARNING	REPORTED
+23	Government raises interest rates		false		
+24	Reliance Industries appoints new CEO	INE002A01018	false	MANAGEMENT_CHANGE	REPORTED
+25	Tata Consultancy Services CFO resigns	INE467B01029	false	MANAGEMENT_CHANGE	REPORTED
+26	Infosys faces lawsuit	INE009A01021	false	LEGAL_DISPUTE	REPORTED
+27	Reliance Industries announces stock split	INE002A01018	false	STOCK_SPLIT	CONFIRMED
+28	Reliance Industries calls off stock split	INE002A01018	false		
+29	HDFC Bank announces demerger	INE040A01034	false	DEMERGER	CONFIRMED
+30	HDFC Bank denies demerger	INE040A01034	false		

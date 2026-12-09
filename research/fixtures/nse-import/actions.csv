@@ -1,0 +1,2 @@
+source,kind,symbol,isin,revision,published_at,corrected_at,action_id,action_type,event_date,announcement_date,record_date,effective_date,effective_at,new_shares,old_shares,cash_per_share,currency
+FIXTURE_NSE_HISTORY,SYNTHETIC,RELIANCE,INE002A01018,1,,,demo-split,SPLIT,,2026-01-06,,2026-01-12,,2,1,,INR

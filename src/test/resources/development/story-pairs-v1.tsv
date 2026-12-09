@@ -1,0 +1,15 @@
+id	security_a	headline_a	date_a	security_b	headline_b	date_b	duplicate
+01	INE002A01018	Reliance Industries reports Q2 results	2026-11-01	INE002A01018	Reliance Industries reports Q2 results!	2026-11-01	true
+02	INE040A01034	HDFC Bank announces dividend	2026-11-01	INE040A01034	HDFC Bank announces dividend	2026-11-01	true
+03	INE009A01021	Infosys wins contract	2026-11-01	INE009A01021	Infosys wins contract.	2026-11-01	true
+04	INE467B01029	Tata Consultancy Services reports earnings	2026-11-01	INE467B01029	TCS quarterly results announced	2026-11-01	true
+05	INE002A01018	Reliance Industries reports quarterly earnings	2026-11-01	INE002A01018	RIL announces Q2 results	2026-11-01	true
+06	INE040A01034	HDFC Bank declares dividend	2026-11-01	INE040A01034	HDFC Bank announces dividend	2026-11-01	true
+07	INE002A01018	Reliance Industries reports earnings	2026-11-01	INE002A01018	Reliance Industries announces dividend	2026-11-01	false
+08	INE002A01018	Reliance Industries reports earnings	2026-11-01	INE002A01018	Reliance Industries reports earnings	2027-02-01	false
+09	INE040A01034	Bank reports earnings	2026-11-01	INE090A01021	Bank reports earnings	2026-11-01	false
+10	INE009A01021	Infosys wins contract	2026-11-01	INE009A01021	Infosys loses contract	2026-11-01	false
+11	INE397D01024	Bharti Airtel plans acquisition	2026-11-01	INE397D01024	Bharti Airtel completes acquisition	2026-11-01	false
+12	INE062A01020	State Bank of India announces bonus issue	2026-11-01	INE062A01020	State Bank of India announces stock split	2026-11-01	false
+13	INE002A01018	Reliance Industries reports earnings	2026-11-01	INE002A01018	Reliance Industries reports earnings	2026-11-01	true
+14	INE090A01021	ICICI Bank quarterly results	2026-11-01	INE090A01021	ICICI Bank annual results	2026-11-01	false
