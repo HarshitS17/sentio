@@ -1,0 +1,3 @@
+source,kind,symbol,isin,revision,published_at,corrected_at,trade_date,currency,volume_unit,open,high,low,close,volume,turnover_inr
+FIXTURE_NSE_HISTORY,SYNTHETIC,RELIANCE,INE002A01018,1,,,2026-01-05,INR,SHARES,100,110,90,105,20,
+FIXTURE_NSE_HISTORY,SYNTHETIC,TCS,INE467B01029,1,,,2026-01-05,INR,SHARES,50,55,45,51,10,510

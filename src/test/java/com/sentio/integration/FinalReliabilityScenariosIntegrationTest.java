@@ -107,7 +107,7 @@
           consumer.subscribe(List.of(topic));
 
           AppProperties properties = org.mockito.Mockito.mock(AppProperties.class);
-          org.mockito.Mockito.when(properties.getRssFeeds()).thenReturn(List.of());
+          org.mockito.Mockito.when(properties.getRssFeedsByTicker()).thenReturn(Map.of());
           org.mockito.Mockito.when(properties.getTickers()).thenReturn(List.of("AAPL"));
           KafkaTemplate<String, String> faultInjectedTemplate = spy(kafkaTemplate);
           AtomicInteger publishAttempts = new AtomicInteger();

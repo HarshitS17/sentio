@@ -1,6 +1,6 @@
 # 🚀 Sentio
 
-> **Real-time Stock Sentiment Analysis Platform** built with **Spring Boot, WebFlux, Apache Kafka, Redis, and VADER Sentiment Analysis**. Sentio continuously ingests financial news, analyzes sentiment in real time, aggregates market insights, and streams live updates to clients using Server-Sent Events (SSE).
+> **Real-time Stock Sentiment Analysis Platform** built with **Spring Boot, WebFlux, Apache Kafka, PostgreSQL, Redis, and VADER Sentiment Analysis**. Sentio continuously ingests financial news, analyzes sentiment in real time, persists scored articles, aggregates market insights, and streams live updates to clients using Server-Sent Events (SSE).
 
 ![Java](https://img.shields.io/badge/Java-25-orange?style=for-the-badge&logo=openjdk)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.0-green?style=for-the-badge&logo=springboot)
@@ -53,8 +53,9 @@ Instead of traditional request-response processing, Sentio leverages **Apache Ka
                            │
                            ▼
                  Sentiment Aggregator
-                           │
-                     Redis Cache
+                     ┌─────┴─────┐
+                     ▼           ▼
+               PostgreSQL   Redis Cache
                            │
         ┌──────────────────┴──────────────────┐
         ▼                                     ▼
@@ -73,6 +74,7 @@ Instead of traditional request-response processing, Sentio leverages **Apache Ka
 | Framework | Spring Boot 4 |
 | Reactive Programming | Spring WebFlux |
 | Messaging | Apache Kafka |
+| Durable news storage | PostgreSQL via reactive R2DBC; Flyway migrations |
 | Cache | Redis |
 | NLP | VADER Sentiment Analysis |
 | Data Source | Yahoo Finance RSS |
@@ -89,8 +91,9 @@ Instead of traditional request-response processing, Sentio leverages **Apache Ka
 3. Sentiment Processor consumes articles and computes sentiment using VADER.
 4. Processed results are published to Kafka (`sentiment-out` topic).
 5. Sentiment Aggregator maintains rolling sentiment statistics in Redis.
-6. REST APIs expose historical and aggregated data.
-7. SSE streams push live updates directly to connected clients.
+6. Sentiment aggregation writes scored article provenance to PostgreSQL and updates Redis's current rolling window.
+7. REST APIs expose current snapshots, prices, ticker catalog, and persisted news.
+8. SSE streams push live sentiment updates directly to connected clients.
 
 ---
 
@@ -151,6 +154,7 @@ sentio/
 - Java 25+
 - Maven
 - Docker Desktop
+- PostgreSQL credentials configured with `DB_USERNAME` and `DB_PASSWORD` (see `.env.example`)
 
 ---
 
@@ -165,8 +169,20 @@ cd sentio
 
 ## Start Infrastructure
 
+Create a local environment file and choose a database password:
+
+```bash
+cp .env.example .env
+```
+
+Start local services, then load the same database credentials into the shell that runs Spring Boot:
+
 ```bash
 docker compose up -d
+set -a
+source .env
+set +a
+```
 ```
 
 This starts:
@@ -205,14 +221,19 @@ Example response:
 event: sentiment-update
 data: {
   "ticker":"AAPL",
-  "averageScore":0.74,
-  "label":"POSITIVE"
+  "rollingAverage":0.42,
+  "trend":"POSITIVE",
+  "sampleCount":3,
+  "recentHeadlines":[],
+  "generatedAt":"2026-11-17T12:00:00Z"
 }
 ```
 
 ---
 
 # Frontend product scope
+
+The India-first, next-trading-day prediction direction and its evidence gate are documented in [docs/INDIA_PREDICTION_MVP.md](docs/INDIA_PREDICTION_MVP.md). Sentio does not currently generate stock-movement forecasts.
 
 The current public preview exposes the dashboard, tracked stock directory and detail pages, persisted news feed, and a browser-local watchlist. The frontend loads its tracked symbols from `GET /api/tickers`; a missing API or missing market data is shown as unavailable instead of being replaced with generated values. The news feed uses `GET /api/news` for source-linked, paginated articles.
 

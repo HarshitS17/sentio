@@ -3,6 +3,7 @@ package com.sentio.processor;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sentio.config.KafkaProducerService;
 import com.sentio.model.NewsArticle;
+import com.sentio.model.SentimentResult;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -55,7 +56,14 @@ class SentimentProcessorServiceTest {
         when(record.receiverOffset()).thenReturn(offset);
 
         NewsArticle article = NewsArticle.builder()
+                .articleId("stable-article-id")
+                .ticker("AAPL")
                 .title("Apple beats earnings")
+                .description("Quarterly revenue exceeded expectations")
+                .sourceUrl("https://example.test/apple")
+                .sourceName("Example Finance Feed")
+                .publishedAt(java.time.Instant.parse("2026-11-04T09:00:00Z"))
+                .ingestedAt(java.time.Instant.parse("2026-11-04T09:01:00Z"))
                 .build();
 
         doReturn(article).when(objectMapper).readValue("{\"title\":\"Apple beats earnings\"}", NewsArticle.class);
@@ -67,6 +75,15 @@ class SentimentProcessorServiceTest {
         assertThat(result.block(Duration.ofMinutes(1))).isNull();
 
         verify(offset, times(1)).acknowledge();
+        org.mockito.ArgumentCaptor<Object> sent = org.mockito.ArgumentCaptor.forClass(Object.class);
+        verify(kafkaProducerService).send(eq("sentiment-out"), eq("AAPL"), sent.capture());
+        SentimentResult enriched = (SentimentResult) sent.getValue();
+        assertThat(enriched.getArticleId()).isEqualTo("stable-article-id");
+        assertThat(enriched.getSourceUrl()).isEqualTo("https://example.test/apple");
+        assertThat(enriched.getSourceName()).isEqualTo("Example Finance Feed");
+        assertThat(enriched.getPublishedAt()).isEqualTo(java.time.Instant.parse("2026-11-04T09:00:00Z"));
+        assertThat(enriched.getIngestedAt()).isEqualTo(java.time.Instant.parse("2026-11-04T09:01:00Z"));
+        assertThat(enriched.getModelId()).isEqualTo("VADER-Java/1.1.1");
     }
 
     @Test

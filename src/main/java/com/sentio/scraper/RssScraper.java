@@ -8,6 +8,7 @@ import com.rometools.rome.io.XmlReader;
 import com.sentio.config.AppProperties;
 import com.sentio.config.KafkaProducerService;
 import com.sentio.model.NewsArticle;
+import com.sentio.model.ArticleIdentity;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import lombok.RequiredArgsConstructor;
@@ -37,7 +38,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * 2. Every tick, we iterate over all configured RSS feed URLs.
  * 3. For each URL, we call Rome's SyndFeedInput to parse the XML.
  * 4. We map each RSS entry → NewsArticle and publish it to Kafka.
- * 5. Duplicate headlines are suppressed via a seen-URLs set (in-memory dedup).
+ * 5. Duplicate articles are suppressed via stable IDs in-process; PostgreSQL
+ *    provides the durable uniqueness guarantee after restarts.
  *
  * ── WHY BLOCKING I/O ON A SEPARATE SCHEDULER ─────────────────────────────
  * Rome's SyndFeedInput.build(new XmlReader(url)) is a blocking HTTP call.
@@ -50,7 +52,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * receive the same headline 100+ times per hour. We store seen source URLs
  * and skip any article we've already published. ConcurrentHashMap.newKeySet()
  * is thread-safe without locks — important since multiple feeds scrape in parallel.
- * Note: this resets on restart. For production, you'd persist seen URLs in Redis.
+ * The in-memory set is only an optimization. Database uniqueness is authoritative.
  */
 @Slf4j
 @Service
@@ -61,8 +63,8 @@ public class RssScraper {
     private final KafkaProducerService kafkaProducerService;
 
     // Tracks URLs of articles we've already sent to Kafka — prevents re-publishing.
-    private final Set<String> seenUrls = ConcurrentHashMap.newKeySet();
-    private final Set<String> publishingUrls = ConcurrentHashMap.newKeySet();
+    private final Set<String> seenArticleIds = ConcurrentHashMap.newKeySet();
+    private final Set<String> publishingArticleIds = ConcurrentHashMap.newKeySet();
 
     // Holds the interval subscription so it can be disposed on clean shutdown.
     private Disposable scrapeSubscription;
@@ -73,10 +75,14 @@ public class RssScraper {
      */
     @PostConstruct
     public synchronized void start() {
+        if (!appProperties.isExternalPollingEnabled()) {
+            log.info("RSS external polling disabled pending source permission review");
+            return;
+        }
         if (scrapeSubscription != null && !scrapeSubscription.isDisposed()) return;
         int intervalSeconds = appProperties.getScrapeIntervalSeconds();
         log.info("RssScraper starting — polling {} feeds every {}s",
-                appProperties.getRssFeeds().size(), intervalSeconds);
+                appProperties.getRssFeedsByTicker().size(), intervalSeconds);
 
         scrapeSubscription = Flux.interval(Duration.ZERO, Duration.ofSeconds(intervalSeconds))
                 .onBackpressureDrop()
@@ -106,11 +112,8 @@ public class RssScraper {
      * then flatMap fires all scrapes concurrently (up to default concurrency).
      */
     private Flux<Void> scrapeAllFeeds() {
-        List<String> feeds = appProperties.getRssFeeds();
-        List<String> tickers = appProperties.getTickers();
-
-        return Flux.range(0, feeds.size())
-                .flatMap(i -> scrapeFeed(feeds.get(i), tickers.get(i)));
+        return Flux.fromIterable(appProperties.getRssFeedsByTicker().entrySet())
+                .flatMap(feed -> scrapeFeed(feed.getValue(), feed.getKey()));
     }
 
     /**
@@ -123,18 +126,18 @@ public class RssScraper {
     private Flux<Void> scrapeFeed(String feedUrl, String ticker) {
         return Mono.fromCallable(() -> parseFeed(feedUrl))
                 .subscribeOn(Schedulers.boundedElastic())
-                .flatMapMany(Flux::fromIterable)
-                .filter(entry -> hasUnseenUrl(entry))
+                .flatMapMany(feed -> Flux.fromIterable(feed.entries())
+                .filter(entry -> hasUnseenArticle(entry, ticker))
                 .flatMap(entry -> {
-                    NewsArticle article = toNewsArticle(entry);
+                    NewsArticle article = toNewsArticle(entry, ticker, feed.title());
                     return publishArticle(article, ticker)
-                            .doOnSuccess(ignored -> markSeen(entry))
+                            .doOnSuccess(ignored -> markSeen(article.getArticleId()))
                             .onErrorResume(e -> {
-                                releaseForRetry(entry);
+                                releaseForRetry(article.getArticleId());
                                 log.warn("Failed to publish RSS article [{}]: {}", ticker, e.getMessage());
                                 return Mono.empty();
                             });
-                })
+                }))
                 .onErrorResume(e -> {
                     log.warn("Failed to scrape RSS feed [{}]: {}", ticker, e.getMessage());
                     return Flux.empty();
@@ -147,45 +150,35 @@ public class RssScraper {
      *
      * @return list of feed entries (articles), or empty list on parse error
      */
-    private List<SyndEntry> parseFeed(String feedUrl) throws IOException, FeedException {
+    private ParsedFeed parseFeed(String feedUrl) throws IOException, FeedException {
         SyndFeedInput input = new SyndFeedInput();
         SyndFeed feed = input.build(new XmlReader(new URL(feedUrl)));
-        return feed.getEntries();
+        return new ParsedFeed(feed.getTitle(), feed.getEntries());
     }
 
-    /**
-     * Returns true if this article's URL hasn't been seen before.
-     * Also registers it as seen so future calls return false.
-     *
-     * ConcurrentHashMap.add() returns true only on first insert — this is
-     * the standard pattern for atomic "check then insert" without a lock.
-     */
-    private boolean hasUnseenUrl(SyndEntry entry) {
-        String url = entry.getLink();
-        if (url == null || url.isBlank()) return false;
-        return !seenUrls.contains(url) && publishingUrls.add(url);
+    private boolean hasUnseenArticle(SyndEntry entry, String ticker) {
+        if (entry.getTitle() == null || entry.getTitle().isBlank()) return false;
+        String articleId = articleId(entry, ticker);
+        return !seenArticleIds.contains(articleId) && publishingArticleIds.add(articleId);
     }
 
-    private void markSeen(SyndEntry entry) {
-        if (entry.getLink() != null && !entry.getLink().isBlank()) {
-            seenUrls.add(entry.getLink());
-            publishingUrls.remove(entry.getLink());
-        }
+    private void markSeen(String articleId) {
+        seenArticleIds.add(articleId);
+        publishingArticleIds.remove(articleId);
     }
 
-    private void releaseForRetry(SyndEntry entry) {
-        if (entry.getLink() != null) publishingUrls.remove(entry.getLink());
+    private void releaseForRetry(String articleId) {
+        publishingArticleIds.remove(articleId);
     }
 
     /**
      * Converts a Rome SyndEntry into our domain model NewsArticle.
      * Handles null fields defensively — RSS feeds are inconsistent.
      */
-    private NewsArticle toNewsArticle(SyndEntry entry) {
-        // publishedDate can be null for malformed RSS entries — fall back to now
+    private NewsArticle toNewsArticle(SyndEntry entry, String ticker, String sourceName) {
         Instant publishedAt = (entry.getPublishedDate() != null)
                 ? entry.getPublishedDate().toInstant()
-                : Instant.now();
+                : null;
 
         // Some feeds put the summary in description, others leave it null
         String description = (entry.getDescription() != null)
@@ -193,11 +186,20 @@ public class RssScraper {
                 : "";
 
         return NewsArticle.builder()
+                .articleId(articleId(entry, ticker))
+                .ticker(ticker)
                 .title(entry.getTitle())
                 .description(description)
+                .sourceName(sourceName)
                 .publishedAt(publishedAt)
+                .ingestedAt(Instant.now())
                 .sourceUrl(entry.getLink())
                 .build();
+    }
+
+    private String articleId(SyndEntry entry, String ticker) {
+        Instant publishedAt = entry.getPublishedDate() == null ? null : entry.getPublishedDate().toInstant();
+        return ArticleIdentity.create(ticker, entry.getLink(), entry.getTitle(), publishedAt);
     }
 
     /**
@@ -210,4 +212,6 @@ public class RssScraper {
         return Mono.defer(() -> kafkaProducerService.send("raw-news", ticker, article))
                 .retryWhen(Retry.backoff(3, Duration.ofMillis(100)));
     }
+
+    private record ParsedFeed(String title, List<SyndEntry> entries) {}
 }

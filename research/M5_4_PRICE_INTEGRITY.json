@@ -1,0 +1,59 @@
+{
+  "audit_version": "bokeh-price-integrity-v1",
+  "common_missing_exchange_sessions": null,
+  "date_range_by_ticker": {
+    "AAPL": {
+      "first": "2000-03-01",
+      "last": "2013-03-01"
+    },
+    "MSFT": {
+      "first": "2000-03-01",
+      "last": "2013-03-01"
+    }
+  },
+  "exchange_calendar_verified": false,
+  "issues": [],
+  "peer_missing_dates": {
+    "AAPL": [],
+    "MSFT": []
+  },
+  "peer_union_session_count": 3270,
+  "point_in_time_reason": "Archive has no historical price, adjustment, or ingestion revision timestamps; adjusted prices include later corporate actions.",
+  "rows_by_ticker": {
+    "AAPL": 3270,
+    "MSFT": 3270
+  },
+  "scope": "RETROSPECTIVE_PRICE_INTEGRITY_ONLY",
+  "selected_rows": 6540,
+  "source": {
+    "bytes": 294246,
+    "commit": "d15511fb06b9bad0278af177bbcb82648764334c",
+    "license": "Public Domain (Bokeh provenance inventory)",
+    "provenance_url": "https://github.com/bokeh/bokeh_sampledata/blob/d15511fb06b9bad0278af177bbcb82648764334c/licenses/README.md",
+    "sha256": "5abadf99b2d394f920120a27de6f0df129859d71d4cfb0bf661bcc99446ab1fd",
+    "upstream": "Quandl WIKI Prices via Bokeh sampledata",
+    "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz"
+  },
+  "source_rows": 12154,
+  "split_check": {
+    "adjusted_close_return": 0.008203168895372093,
+    "as_traded_close_after": 44.86,
+    "as_traded_close_before": 88.99,
+    "effective_date": "2005-02-28",
+    "factor_after_over_before": 1.9999999999999813,
+    "present": true,
+    "raw_close_return": -0.4958984155523092,
+    "reference_ratio": "2-for-1",
+    "reference_url": "https://investor.apple.com/faq/default.aspx",
+    "retrospective_adjusted_close_after": 5.7651352430039,
+    "retrospective_adjusted_close_before": 5.7182276557615,
+    "split_normalized_raw_return": 0.00820316889538164,
+    "ticker": "AAPL"
+  },
+  "status": "PASS",
+  "strict_point_in_time_eligible": false,
+  "tickers": [
+    "AAPL",
+    "MSFT"
+  ]
+}

@@ -5,6 +5,7 @@ import com.vader.sentiment.analyzer.SentimentAnalyzer;
 import com.vader.sentiment.analyzer.SentimentPolarities;
 import com.sentio.config.KafkaProducerService;
 import com.sentio.model.NewsArticle;
+import com.sentio.model.ArticleIdentity;
 import com.sentio.model.SentimentLabel;
 import com.sentio.model.SentimentResult;
 import jakarta.annotation.PostConstruct;
@@ -87,6 +88,7 @@ public class SentimentProcessorService {
     // VADER thresholds - these are the standard values from the original paper
     private static final float POSITIVE_THRESHOLD = 0.05f;
     private static final float NEGATIVE_THRESHOLD = -0.05f;
+    private static final String MODEL_ID = "VADER-Java/1.1.1";
 
     /**
      * Starts consuming from Kafka on startup.
@@ -170,16 +172,27 @@ public class SentimentProcessorService {
     private Mono<SentimentResult> scoreArticle(NewsArticle article, String ticker) {
         return Mono.fromCallable(() -> {
             String headline = article.getTitle();
+            Instant ingestedAt = article.getIngestedAt() == null ? Instant.now() : article.getIngestedAt();
+            String articleId = article.getArticleId() == null || article.getArticleId().isBlank()
+                    ? ArticleIdentity.create(ticker, article.getSourceUrl(), headline, article.getPublishedAt())
+                    : article.getArticleId();
 
             SentimentPolarities scores = SentimentAnalyzer.getScoresFor(headline);
             float compound = scores.getCompoundPolarity();
 
             SentimentResult result = SentimentResult.builder()
                     .ticker(ticker)
+                    .articleId(articleId)
                     .headline(headline)
+                    .description(article.getDescription())
+                    .sourceUrl(article.getSourceUrl())
+                    .sourceName(article.getSourceName())
+                    .publishedAt(article.getPublishedAt())
+                    .ingestedAt(ingestedAt)
                     .compound(compound)
                     .label(classifyCompound(compound))
                     .timestamp(Instant.now())
+                    .modelId(MODEL_ID)
                     .build();
 
             log.info("[Processor] Scored: ticker={} compound={} label={} headline=\"{}\"",

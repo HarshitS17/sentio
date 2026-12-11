@@ -105,6 +105,10 @@ public class YahooPricePoller {
      */
     @PostConstruct
     public synchronized void start() {
+        if (!appProperties.isExternalPollingEnabled()) {
+            log.info("Yahoo external polling disabled pending source permission review");
+            return;
+        }
         if (pollSubscription != null && !pollSubscription.isDisposed()) return;
         int intervalSeconds = appProperties.getPricePollIntervalSeconds();
         log.info("YahooPricePoller starting — polling {} tickers every {}s",
@@ -195,12 +199,24 @@ public class YahooPricePoller {
                 return Mono.empty();
             }
 
+            JsonNode price = meta.path("regularMarketPrice");
+            JsonNode change = meta.path("regularMarketChange");
+            JsonNode changePercent = meta.path("regularMarketChangePercent");
+            JsonNode volume = meta.path("regularMarketVolume");
+            if (!price.isNumber() || !change.isNumber() || !changePercent.isNumber()
+                    || !volume.isIntegralNumber() || !Double.isFinite(price.asDouble())
+                    || price.asDouble() <= 0 || !Double.isFinite(change.asDouble())
+                    || !Double.isFinite(changePercent.asDouble()) || volume.asLong() < 0) {
+                log.warn("[YahooPricePoller] Missing or invalid price fields for ticker={}", ticker);
+                return Mono.empty();
+            }
+
             PriceTick priceTick = PriceTick.builder()
                     .ticker(ticker)
-                    .regularMarketPrice(meta.path("regularMarketPrice").asDouble(0.0))
-                    .regularMarketChange(meta.path("regularMarketChange").asDouble(0.0))
-                    .regularMarketChangePercent(meta.path("regularMarketChangePercent").asDouble(0.0))
-                    .regularMarketVolume(meta.path("regularMarketVolume").asLong(0L))
+                    .regularMarketPrice(price.asDouble())
+                    .regularMarketChange(change.asDouble())
+                    .regularMarketChangePercent(changePercent.asDouble())
+                    .regularMarketVolume(volume.asLong())
                     .fetchedAt(Instant.now())
                     .build();
 

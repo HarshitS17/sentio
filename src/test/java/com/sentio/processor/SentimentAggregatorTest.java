@@ -3,6 +3,7 @@ package com.sentio.processor;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sentio.config.KafkaProducerService;
 import com.sentio.model.SentimentResult;
+import com.sentio.repository.NewsArticleStore;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -53,18 +54,23 @@ class SentimentAggregatorTest {
     @Mock
     private KafkaProducerService kafkaProducerService;
 
+    @Mock
+    private NewsArticleStore newsArticleStore;
+
     private SentimentAggregator aggregator;
 
     @BeforeEach
     void setUp() {
-        aggregator = new SentimentAggregator(objectMapper, redisTemplate, kafkaProperties, kafkaProducerService);
+        aggregator = new SentimentAggregator(objectMapper, redisTemplate, kafkaProperties, kafkaProducerService, newsArticleStore);
 
         Map<String, Object> props = new HashMap<>();
         when(kafkaProperties.buildConsumerProperties()).thenReturn(props);
 
         when(redisTemplate.opsForList()).thenReturn(listOps);
         when(redisTemplate.opsForValue()).thenReturn(valueOps);
+        when(listOps.range(anyString(), anyLong(), anyLong())).thenReturn(Flux.empty());
         when(kafkaProducerService.sendSerialized(any(), any(), any())).thenReturn(Mono.empty());
+        when(newsArticleStore.saveIfAbsent(any())).thenReturn(Mono.just(true));
     }
 
     @Test
@@ -89,7 +95,7 @@ class SentimentAggregatorTest {
         doReturn("snapshot-json").when(objectMapper).writeValueAsString(any(com.sentio.model.SentimentSnapshot.class));
         when(listOps.leftPush(anyString(), anyString())).thenReturn(Mono.just(1L));
         when(listOps.trim(anyString(), any(Integer.class), any(Integer.class))).thenReturn(Mono.just(true));
-        when(listOps.range(anyString(), any(Integer.class), any(Integer.class)))
+        when(listOps.range(anyString(), anyLong(), anyLong()))
                 .thenReturn(Flux.just(
                         "{\"ticker\":\"AAPL\",\"headline\":\"Test\",\"compound\":0.5,\"label\":\"POSITIVE\",\"timestamp\":\"2026-01-01T00:00:00Z\"}"));
         when(valueOps.set(anyString(), anyString(), any(Duration.class))).thenReturn(Mono.just(true));
@@ -157,6 +163,62 @@ class SentimentAggregatorTest {
         assertThat(aggResult.block(Duration.ofMinutes(1))).isNull();
 
         verify(offset, times(1)).acknowledge();
+    }
+
+    @Test
+    void processRecord_databaseFailureRetriesThenDeadLettersWithoutUpdatingRedis() throws Exception {
+        ReceiverRecord<String, String> record = mock(ReceiverRecord.class);
+        ReceiverOffset offset = mock(ReceiverOffset.class);
+        when(record.key()).thenReturn("AAPL");
+        when(record.value()).thenReturn("{\"ticker\":\"AAPL\",\"headline\":\"Test\",\"compound\":0.5,\"label\":\"POSITIVE\",\"timestamp\":\"2026-01-01T00:00:00Z\"}");
+        when(record.receiverOffset()).thenReturn(offset);
+        SentimentResult result = SentimentResult.builder().ticker("AAPL").headline("Test")
+                .compound(0.5f).label(com.sentio.model.SentimentLabel.POSITIVE)
+                .timestamp(java.time.Instant.parse("2026-01-01T00:00:00Z")).build();
+        doReturn(result).when(objectMapper).readValue(anyString(), eq(SentimentResult.class));
+        when(newsArticleStore.saveIfAbsent(any())).thenReturn(Mono.error(new RuntimeException("database down")));
+
+        Mono<Void> outcome = (Mono<Void>) ReflectionTestUtils.invokeMethod(aggregator, "processRecord", record);
+        outcome.block(Duration.ofSeconds(5));
+
+        verify(newsArticleStore, times(4)).saveIfAbsent(any());
+        verify(redisTemplate, never()).opsForList();
+        verify(kafkaProducerService).sendSerialized(eq("sentiment-out-dlq"), eq("AAPL"), any());
+        verify(offset).acknowledge();
+    }
+
+    @Test
+    void duplicateKafkaDeliveryUpsertsSameArticleAndReplacesItsRedisWindowEntry() throws Exception {
+        ReceiverRecord<String, String> record = mock(ReceiverRecord.class);
+        ReceiverOffset offset = mock(ReceiverOffset.class);
+        when(record.key()).thenReturn("AAPL");
+        when(record.value()).thenReturn("article-json");
+        when(record.receiverOffset()).thenReturn(offset);
+        SentimentResult result = SentimentResult.builder().articleId("a".repeat(64)).ticker("AAPL")
+                .headline("Same headline").compound(0.4f).label(com.sentio.model.SentimentLabel.POSITIVE)
+                .timestamp(java.time.Instant.parse("2026-11-04T10:00:00Z"))
+                .ingestedAt(java.time.Instant.parse("2026-11-04T09:59:00Z")).build();
+        String oldWindowEntry = "existing-article-json";
+        doReturn(result).when(objectMapper).readValue("article-json", SentimentResult.class);
+        doReturn(result).when(objectMapper).readValue("current-article-json", SentimentResult.class);
+        doReturn("current-article-json").when(objectMapper).writeValueAsString(result);
+        doReturn("snapshot-json").when(objectMapper).writeValueAsString(any(com.sentio.model.SentimentSnapshot.class));
+        doReturn(result).when(objectMapper).readValue(oldWindowEntry, SentimentResult.class);
+        when(listOps.range("results:AAPL", 0L, -1L)).thenReturn(Flux.just(oldWindowEntry));
+        when(listOps.remove("results:AAPL", 0L, oldWindowEntry)).thenReturn(Mono.just(1L));
+        when(listOps.leftPush("results:AAPL", "current-article-json")).thenReturn(Mono.just(1L));
+        when(listOps.trim("results:AAPL", 0L, 49L)).thenReturn(Mono.just(true));
+        when(listOps.range("results:AAPL", 0L, 49L)).thenReturn(Flux.just("current-article-json"));
+        when(valueOps.set(anyString(), anyString(), any(Duration.class))).thenReturn(Mono.just(true));
+
+        Mono<Void> outcome = (Mono<Void>) ReflectionTestUtils.invokeMethod(aggregator, "processRecord", record);
+        outcome.block(Duration.ofSeconds(5));
+        outcome = (Mono<Void>) ReflectionTestUtils.invokeMethod(aggregator, "processRecord", record);
+        outcome.block(Duration.ofSeconds(5));
+
+        verify(newsArticleStore, times(2)).saveIfAbsent(argThat(saved -> saved.getArticleId().equals("a".repeat(64))));
+        verify(listOps, times(2)).remove("results:AAPL", 0L, oldWindowEntry);
+        verify(offset, times(2)).acknowledge();
     }
 
     @Test

@@ -19,8 +19,12 @@ import java.time.Instant;
 @NoArgsConstructor
 @AllArgsConstructor
 public class NewsArticle {
+    private String articleId;       // Stable SHA-256 identity used for durable deduplication
+    private String ticker;
     private String title;        // headline text, e.g. "Apple beats Q3 earnings"
     private String description;  // article summary/snippet from the RSS feed
-    private Instant publishedAt; // when the article was originally published
+    private String sourceName;   // source title supplied by the RSS feed, when present
+    private Instant publishedAt; // null when the RSS entry does not provide it
+    private Instant ingestedAt;
     private String sourceUrl;    // link back to the full article
 }

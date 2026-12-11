@@ -87,6 +87,7 @@ async function mock(page, settings = {}) {
     const override = settings.handle?.(url, route, reply);
     if (override !== undefined) return override;
     if (path === '/api/tickers') return reply(catalog);
+    if (path === '/api/research/corporate-events') return reply([]);
     if (path === '/api/health')
       return reply({
         status: 'operational',

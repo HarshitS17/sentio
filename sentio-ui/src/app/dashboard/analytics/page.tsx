@@ -1,3 +1,5 @@
+import { CorporateEvents } from "@/components/shared/CorporateEvents";
+
 import { PageHeader } from '@/components/shared/Workspace';
 
 export default function AnalyticsPage() {
@@ -11,6 +13,7 @@ export default function AnalyticsPage() {
         </header>
         <div className="brief-columns">
           <div className="brief-method">
+            <CorporateEvents />
             <section>
               <h2>Methodology</h2>
               <p>For equities in the India research catalog, the target is the direction of the next NSE session’s adjusted close-to-close return. Each historical decision uses only information available by its fixed cutoff.</p>

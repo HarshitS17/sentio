@@ -1,2 +1,6 @@
 /mvnw text eol=lf
 *.cmd text eol=crlf
+
+# Empty final TSV fields require their tab delimiters.
+src/test/resources/development/news-headlines-v1.tsv whitespace=-blank-at-eol
+src/test/resources/evaluation/news-headlines-v2.tsv whitespace=-blank-at-eol

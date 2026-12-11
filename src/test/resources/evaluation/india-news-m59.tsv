@@ -1,0 +1,27 @@
+expected	category	headline
+RELIANCE	canonical	Reliance Industries reports quarterly earnings
+RELIANCE	canonical	Shares of Reliance Industries rise after results
+TCS	canonical	Tata Consultancy Services wins new contract
+TCS	qualified	NSE:TCS shares climb after earnings
+INFY	canonical	Infosys reports revenue growth
+INFY	qualified	NSE:INFY profit rises
+HDFCBANK	canonical	HDFC Bank announces dividend
+HDFCBANK	qualified	NSE:HDFCBANK shares fall after results
+ICICIBANK	canonical	ICICI Bank posts quarterly results
+ICICIBANK	qualified	ICICIBANK.NS stock advances
+RELIANCE	alias_true	RIL board approves dividend
+TCS	alias_true	TCS shares surge on NSE
+NONE	generic	Reliance on imports grows
+NONE	subsidiary	Reliance Retail opens stores
+NONE	generic	TCS exam dates released
+NONE	subsidiary	HDFC Life reports earnings
+NONE	subsidiary	ICICI Prudential reports results
+NONE	subsidiary	Infosys BPM wins contract
+NONE	subsidiary	Infosys Consulting expands operations
+NONE	multi	Reliance Industries and TCS sign agreement
+NONE	multi	Infosys and HDFC Bank discuss partnership
+NONE	negation	Not Reliance Industries but another group bought the asset
+NONE	multi	ICICI Bank denies HDFC Bank merger rumor
+NONE	nonpilot	State Bank of India reports profit
+NONE	unrelated	Microsoft reports cloud earnings
+NONE	subsidiary	Reliance Industries subsidiary plans listing

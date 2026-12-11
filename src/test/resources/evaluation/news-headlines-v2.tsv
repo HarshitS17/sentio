@@ -1,0 +1,27 @@
+id	headline	security_keys	ambiguous	events	status
+01	HDFC Bank reports annual earnings	INE040A01034	false	EARNINGS_RESULTS	CONFIRMED
+02	HDFC Bank denies stock split	INE040A01034	false		
+03	NSE:INFY declares dividend	INE009A01021	false	DIVIDEND_ANNOUNCEMENT	CONFIRMED
+04	INFY quarterly results released	INE009A01021	false	EARNINGS_RESULTS	REPORTED
+05	Reliance Industries plans merger with ICICI Bank	INE002A01018,INE090A01021	false	MERGER_ACQUISITION	REPORTED
+06	ICICI Bank completed merger	INE090A01021	false	MERGER_ACQUISITION	REPORTED
+07	RBI penalizes HDFC Bank	INE040A01034	false	REGULATORY_ACTION	REPORTED
+08	HDFC Bank fined by regulator	INE040A01034	false	REGULATORY_ACTION	REPORTED
+09	Bharti Airtel secures major order	INE397D01024	false	CONTRACT_ORDER	REPORTED
+10	Tata Consultancy Services wins an order	INE467B01029	false	CONTRACT_ORDER	REPORTED
+11	State Bank of India CFO steps down	INE062A01020	false	MANAGEMENT_CHANGE	REPORTED
+12	CFO resigns at State Bank of India	INE062A01020	false	MANAGEMENT_CHANGE	REPORTED
+13	Reliance Industries calls off dividend	INE002A01018	false		
+14	Infosys says no bonus issue	INE009A01021	false		
+15	Jio wins contract		false		
+16	Reliance Energy reports results		true		
+17	Infosys revenue increases	INE009A01021	false	REVENUE_GROWTH	REPORTED
+18	Infosys launches a new product	INE009A01021	false	PRODUCT_LAUNCH	REPORTED
+19	TCS shares climb	INE467B01029	false		
+20	Tata Consultancy Services faces litigation	INE467B01029	false	LEGAL_DISPUTE	REPORTED
+21	Bharti Airtel rumored acquisition	INE397D01024	false	MERGER_ACQUISITION	RUMORED
+22	SBI exams delayed		true		
+23	ICICI Bank announces demerger	INE090A01021	false	DEMERGER	CONFIRMED
+24	Reliance Industries completes stock split	INE002A01018	false	STOCK_SPLIT	REPORTED
+25	Bharti Airtel denies acquisition	INE397D01024	false		
+26	ICICI Bank and HDFC Bank report quarterly results	INE090A01021,INE040A01034	false	EARNINGS_RESULTS	CONFIRMED

@@ -10,6 +10,8 @@ import org.springframework.stereotype.Component;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.regex.Pattern;
 
 /**
@@ -42,12 +44,10 @@ public class AppProperties {
      */
     private List<String> tickers;
 
-    /**
-     * Yahoo Finance RSS feed URLs, one per ticker.
-     * Order must match tickers — index 0 = AAPL feed, index 1 = TSLA feed, etc.
-     * Comes from app.rss-feeds in application.yaml.
-     */
+    /** Legacy positional feed configuration, accepted for existing deployments only. */
     private List<String> rssFeeds;
+    /** Feed URLs keyed by their canonical ticker. */
+    private Map<String, String> rssFeedsByTicker;
 
     /**
      * How often the RSS scraper should poll, in seconds. Default: 30.
@@ -61,20 +61,16 @@ public class AppProperties {
      */
     private int pricePollIntervalSeconds = 60;
 
+    /** Existing external Yahoo polling stays off until automated-use rights are reviewed. */
+    private boolean externalPollingEnabled = false;
+
     @PostConstruct
     void applyOverridesAndValidate() {
-        if (!"__sentio_rss_feeds_unset__".equals(rssFeedsOverride)) {
-            rssFeeds = Arrays.stream(rssFeedsOverride.split(",", -1))
-                    .map(String::trim)
-                    .toList();
+        if (externalPollingEnabled) {
+            throw new IllegalStateException("External Yahoo polling cannot be enabled without reviewed collection rights");
         }
-
-        if (tickers == null || rssFeeds == null || tickers.size() != rssFeeds.size()) {
-            throw new IllegalStateException("app.tickers and app.rss-feeds must contain the same number of entries");
-        }
-        if (tickers.stream().anyMatch(ticker -> ticker == null || ticker.isBlank())
-                || rssFeeds.stream().anyMatch(feed -> feed == null || feed.isBlank())) {
-            throw new IllegalStateException("app.tickers and app.rss-feeds must not contain blank entries");
+        if (tickers == null || tickers.stream().anyMatch(ticker -> ticker == null || ticker.isBlank())) {
+            throw new IllegalStateException("app.tickers must not contain blank entries");
         }
         if (tickers.stream().anyMatch(ticker -> !TICKER_PATTERN.matcher(ticker.trim()).matches())) {
             throw new IllegalStateException("app.tickers contains an invalid ticker symbol");
@@ -83,5 +79,29 @@ public class AppProperties {
         if (tickers.stream().distinct().count() != tickers.size()) {
             throw new IllegalStateException("app.tickers must not contain duplicate symbols");
         }
+        if (rssFeedsOverride != null && !"__sentio_rss_feeds_unset__".equals(rssFeedsOverride)) {
+            rssFeeds = Arrays.stream(rssFeedsOverride.split(",", -1)).map(String::trim).toList();
+        }
+        if (rssFeeds != null) {
+            if (rssFeeds.size() != tickers.size()) {
+                throw new IllegalStateException("Legacy app.rss-feeds must match app.tickers in length");
+            }
+            Map<String, String> legacy = new LinkedHashMap<>();
+            for (int i = 0; i < tickers.size(); i++) legacy.put(tickers.get(i), rssFeeds.get(i));
+            rssFeedsByTicker = legacy;
+        }
+        if (rssFeedsByTicker == null) rssFeedsByTicker = Map.of();
+        Map<String, String> canonicalFeeds = new LinkedHashMap<>();
+        rssFeedsByTicker.forEach((symbol, url) -> {
+            if (symbol == null || !TICKER_PATTERN.matcher(symbol.trim()).matches()
+                    || url == null || url.isBlank()) {
+                throw new IllegalStateException("app.rss-feeds-by-ticker contains an invalid entry");
+            }
+            String canonical = symbol.trim().toUpperCase(Locale.ROOT);
+            if (!tickers.contains(canonical) || canonicalFeeds.putIfAbsent(canonical, url.trim()) != null) {
+                throw new IllegalStateException("app.rss-feeds-by-ticker contains an untracked or duplicate ticker");
+            }
+        });
+        rssFeedsByTicker = Map.copyOf(canonicalFeeds);
     }
 }
