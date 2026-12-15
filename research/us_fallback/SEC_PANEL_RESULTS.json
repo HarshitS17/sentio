@@ -1,0 +1,587 @@
+{
+  "by_issuer": {
+    "AAPL": {
+      "constant": {
+        "accuracy": 0.5180722891566265,
+        "brier": 0.24967653493517628,
+        "calibration": [
+          {
+            "count": 249,
+            "frequency": 0.5180722891566265,
+            "mean_probability": 0.5162995594713655,
+            "range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.692500115310771
+      },
+      "presence": {
+        "accuracy": 0.5542168674698795,
+        "brier": 0.2470786191429815,
+        "calibration": [
+          {
+            "count": 249,
+            "frequency": 0.5180722891566265,
+            "mean_probability": 0.5353899431394766,
+            "range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.687289285478747
+      },
+      "price": {
+        "accuracy": 0.5542168674698795,
+        "brier": 0.2473504830225046,
+        "calibration": [
+          {
+            "count": 249,
+            "frequency": 0.5180722891566265,
+            "mean_probability": 0.5353847305116607,
+            "range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.6878366809094398
+      },
+      "prior": {
+        "accuracy": 0.5180722891566265,
+        "brier": 0.24990199128472768,
+        "calibration": [
+          {
+            "count": 249,
+            "frequency": 0.5180722891566265,
+            "mean_probability": 0.5162120242920878,
+            "range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.6929516087951113
+      },
+      "semantic": {
+        "accuracy": 0.5502008032128514,
+        "brier": 0.24784100116582974,
+        "calibration": [
+          {
+            "count": 1,
+            "frequency": 1.0,
+            "mean_probability": 0.37779603711919885,
+            "range": [
+              0.2,
+              0.4
+            ]
+          },
+          {
+            "count": 248,
+            "frequency": 0.5161290322580645,
+            "mean_probability": 0.5352412874458905,
+            "range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.6888315058399513
+      }
+    },
+    "IBM": {
+      "constant": {
+        "accuracy": 0.4939759036144578,
+        "brier": 0.2504620558735553,
+        "calibration": [
+          {
+            "count": 249,
+            "frequency": 0.4939759036144578,
+            "mean_probability": 0.5162995594713655,
+            "range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.6940717140593851
+      },
+      "presence": {
+        "accuracy": 0.4819277108433735,
+        "brier": 0.2513581426059174,
+        "calibration": [
+          {
+            "count": 249,
+            "frequency": 0.4939759036144578,
+            "mean_probability": 0.514681390968514,
+            "range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.6958665291757167
+      },
+      "price": {
+        "accuracy": 0.4859437751004016,
+        "brier": 0.2513286792513716,
+        "calibration": [
+          {
+            "count": 249,
+            "frequency": 0.4939759036144578,
+            "mean_probability": 0.5145688241386253,
+            "range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.6958071683382198
+      },
+      "prior": {
+        "accuracy": 0.4939759036144578,
+        "brier": 0.2524923673863683,
+        "calibration": [
+          {
+            "count": 249,
+            "frequency": 0.4939759036144578,
+            "mean_probability": 0.5168731805878194,
+            "range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.6981390926216411
+      },
+      "semantic": {
+        "accuracy": 0.46987951807228917,
+        "brier": 0.2528680288952897,
+        "calibration": [
+          {
+            "count": 1,
+            "frequency": 1.0,
+            "mean_probability": 0.3577079252860278,
+            "range": [
+              0.2,
+              0.4
+            ]
+          },
+          {
+            "count": 246,
+            "frequency": 0.491869918699187,
+            "mean_probability": 0.5143294510733837,
+            "range": [
+              0.4,
+              0.6
+            ]
+          },
+          {
+            "count": 2,
+            "frequency": 0.5,
+            "mean_probability": 0.6252733266698447,
+            "range": [
+              0.6,
+              0.8
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.6989625607362709
+      }
+    },
+    "MSFT": {
+      "constant": {
+        "accuracy": 0.4497991967871486,
+        "brier": 0.251902177593917,
+        "calibration": [
+          {
+            "count": 249,
+            "frequency": 0.4497991967871486,
+            "mean_probability": 0.5162995594713655,
+            "range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.696952978431844
+      },
+      "presence": {
+        "accuracy": 0.4738955823293173,
+        "brier": 0.25074019796718877,
+        "calibration": [
+          {
+            "count": 249,
+            "frequency": 0.4497991967871486,
+            "mean_probability": 0.5029383550690242,
+            "range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.6946281457169416
+      },
+      "price": {
+        "accuracy": 0.4859437751004016,
+        "brier": 0.2504975537169121,
+        "calibration": [
+          {
+            "count": 249,
+            "frequency": 0.4497991967871486,
+            "mean_probability": 0.5027402371568297,
+            "range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.6941426643838546
+      },
+      "prior": {
+        "accuracy": 0.4497991967871486,
+        "brier": 0.2515848308203389,
+        "calibration": [
+          {
+            "count": 249,
+            "frequency": 0.4497991967871486,
+            "mean_probability": 0.5180853004633275,
+            "range": [
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.6963208549049872
+      },
+      "semantic": {
+        "accuracy": 0.4779116465863454,
+        "brier": 0.2509351100472375,
+        "calibration": [
+          {
+            "count": 1,
+            "frequency": 0.0,
+            "mean_probability": 0.34364346828678927,
+            "range": [
+              0.2,
+              0.4
+            ]
+          },
+          {
+            "count": 247,
+            "frequency": 0.4534412955465587,
+            "mean_probability": 0.5034332508070717,
+            "range": [
+              0.4,
+              0.6
+            ]
+          },
+          {
+            "count": 1,
+            "frequency": 0.0,
+            "mean_probability": 0.632966129268314,
+            "range": [
+              0.6,
+              0.8
+            ]
+          }
+        ],
+        "count": 249,
+        "log_loss": 0.6950198557713118
+      }
+    }
+  },
+  "incremental_evidence": false,
+  "issuers": {
+    "AAPL": "0000320193",
+    "IBM": "0000051143",
+    "MSFT": "0000789019"
+  },
+  "metadata": {
+    "AAPL": {
+      "exhibit_only": 0,
+      "item_mentions": {
+        "2.02": 21,
+        "4.01": 1,
+        "5.02": 12,
+        "5.03": 3,
+        "5.07": 3,
+        "8.01": 3,
+        "9.01": 22
+      },
+      "materiality_unassessed": 60,
+      "missing_items": 0,
+      "original_forms": {
+        "10-K": 5,
+        "10-Q": 15,
+        "8-K": 40
+      },
+      "polarity_unknown": 60,
+      "tagged_8k": 39,
+      "unknown_codes": {
+        "4.01": 1
+      }
+    },
+    "IBM": {
+      "exhibit_only": 16,
+      "item_mentions": {
+        "1.01": 1,
+        "2.02": 42,
+        "2.03": 1,
+        "5.02": 14,
+        "5.03": 5,
+        "5.07": 3,
+        "7.01": 12,
+        "8.01": 17,
+        "9.01": 26
+      },
+      "materiality_unassessed": 129,
+      "missing_items": 0,
+      "original_forms": {
+        "10-K": 5,
+        "10-Q": 15,
+        "8-K": 109
+      },
+      "polarity_unknown": 129,
+      "tagged_8k": 80,
+      "unknown_codes": {
+        "1.01": 1,
+        "2.03": 1,
+        "7.01": 12
+      }
+    },
+    "MSFT": {
+      "exhibit_only": 0,
+      "item_mentions": {
+        "2.02": 20,
+        "2.06": 1,
+        "5.02": 15,
+        "5.03": 2,
+        "5.07": 3,
+        "7.01": 3,
+        "8.01": 22,
+        "9.01": 52
+      },
+      "materiality_unassessed": 82,
+      "missing_items": 0,
+      "original_forms": {
+        "10-K": 5,
+        "10-Q": 15,
+        "8-K": 62
+      },
+      "polarity_unknown": 82,
+      "tagged_8k": 61,
+      "unknown_codes": {
+        "2.06": 1,
+        "7.01": 3
+      }
+    }
+  },
+  "models": {
+    "constant": {
+      "accuracy": 0.48728246318607765,
+      "brier": 0.2506802561342162,
+      "calibration": [
+        {
+          "count": 747,
+          "frequency": 0.48728246318607765,
+          "mean_probability": 0.5162995594713655,
+          "range": [
+            0.4,
+            0.6
+          ]
+        }
+      ],
+      "count": 747,
+      "log_loss": 0.6945082692673332
+    },
+    "presence": {
+      "accuracy": 0.5033467202141901,
+      "brier": 0.2497256532386959,
+      "calibration": [
+        {
+          "count": 747,
+          "frequency": 0.48728246318607765,
+          "mean_probability": 0.5176698963923382,
+          "range": [
+            0.4,
+            0.6
+          ]
+        }
+      ],
+      "count": 747,
+      "log_loss": 0.6925946534571353
+    },
+    "price": {
+      "accuracy": 0.5087014725568942,
+      "brier": 0.2497255719969294,
+      "calibration": [
+        {
+          "count": 747,
+          "frequency": 0.48728246318607765,
+          "mean_probability": 0.5175645972690386,
+          "range": [
+            0.4,
+            0.6
+          ]
+        }
+      ],
+      "count": 747,
+      "log_loss": 0.692595504543838
+    },
+    "prior": {
+      "accuracy": 0.48728246318607765,
+      "brier": 0.25132639649714494,
+      "calibration": [
+        {
+          "count": 747,
+          "frequency": 0.48728246318607765,
+          "mean_probability": 0.5170568351144115,
+          "range": [
+            0.4,
+            0.6
+          ]
+        }
+      ],
+      "count": 747,
+      "log_loss": 0.6958038521072464
+    },
+    "semantic": {
+      "accuracy": 0.499330655957162,
+      "brier": 0.25054804670278563,
+      "calibration": [
+        {
+          "count": 3,
+          "frequency": 0.6666666666666666,
+          "mean_probability": 0.35971581023067195,
+          "range": [
+            0.2,
+            0.4
+          ]
+        },
+        {
+          "count": 741,
+          "frequency": 0.48717948717948717,
+          "mean_probability": 0.5176962175438325,
+          "range": [
+            0.4,
+            0.6
+          ]
+        },
+        {
+          "count": 3,
+          "frequency": 0.3333333333333333,
+          "mean_probability": 0.6278375942026678,
+          "range": [
+            0.6,
+            0.8
+          ]
+        }
+      ],
+      "count": 747,
+      "log_loss": 0.694271307449178
+    }
+  },
+  "numpy": "2.4.2",
+  "paired_brier": {
+    "presence": {
+      "delta": 0.0008223934640897631,
+      "interval95": [
+        -0.00019355455414335484,
+        0.00197384020516401
+      ]
+    },
+    "price": {
+      "delta": 0.0008224747058562028,
+      "interval95": [
+        -0.00020582371476310244,
+        0.0019719351706313252
+      ]
+    }
+  },
+  "price_sha256": "5abadf99b2d394f920120a27de6f0df129859d71d4cfb0bf661bcc99446ab1fd",
+  "price_url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+  "protocol_sha256": "017702f7db37ba913cd86e45600f07b16f3aabbba26f367ed209222f2b7bb057",
+  "python": "3.14.3",
+  "sources": {
+    "accepted_clock_provenance": {
+      "trusted_snapshot_eastern": 271
+    },
+    "author": "Ian D. Gow",
+    "filings_sha256": "f2e3c041cb8eb2cb4b251e11eae25f61b5e18fab0bef34544b912611c0fd219e",
+    "license": "CC BY 4.0",
+    "release": "https://github.com/iangow/sec_submissions_data/releases/tag/2026-09-30"
+  },
+  "splits": [
+    {
+      "candidate_rows": 2268,
+      "common_observed_dates": 756,
+      "coverage_of_observed_candidates": 1.0,
+      "end": "2010-12-30",
+      "filing_positive_rows": 142,
+      "rows": 2268,
+      "semantic_positive_rows": 101,
+      "start": "2008-01-02",
+      "topic_counts": {
+        "2.02": 51,
+        "5.02": 24,
+        "5.03": 6,
+        "5.07": 3,
+        "8.01": 31
+      }
+    },
+    {
+      "candidate_rows": 753,
+      "common_observed_dates": 251,
+      "coverage_of_observed_candidates": 1.0,
+      "end": "2011-12-29",
+      "filing_positive_rows": 42,
+      "rows": 753,
+      "semantic_positive_rows": 30,
+      "start": "2011-01-03",
+      "topic_counts": {
+        "2.02": 16,
+        "5.02": 7,
+        "5.03": 2,
+        "5.07": 3,
+        "8.01": 4
+      }
+    },
+    {
+      "candidate_rows": 747,
+      "common_observed_dates": 249,
+      "coverage_of_observed_candidates": 1.0,
+      "end": "2012-12-28",
+      "filing_positive_rows": 49,
+      "rows": 747,
+      "semantic_positive_rows": 34,
+      "start": "2012-01-03",
+      "topic_counts": {
+        "2.02": 16,
+        "5.02": 10,
+        "5.03": 2,
+        "5.07": 3,
+        "8.01": 5
+      }
+    }
+  ],
+  "status": "RETROSPECTIVE_NOT_PIT",
+  "strategy": "preregistered original filings only",
+  "version": "sec-items-v1"
+}

@@ -1,0 +1,45 @@
+{
+  "cik": "0000320193",
+  "combinations": {
+    "2.02,9.01": 8,
+    "5.02": 1,
+    "5.02,5.07,9.01": 1,
+    "5.03,9.01": 1,
+    "5.07": 1,
+    "8.01,9.01": 11
+  },
+  "description_comparison": {
+    "disclosure_topics": {
+      "OTHER": 31
+    },
+    "engine": "headline-rules-2"
+  },
+  "distinct_8k": 23,
+  "exhibit_only": 0,
+  "filing_date_window": [
+    "2016-01-01",
+    "2017-11-09"
+  ],
+  "forms": {
+    "10-K": 2,
+    "10-Q": 6,
+    "8-K": 23
+  },
+  "items": {
+    "2.02": 8,
+    "5.02": 2,
+    "5.03": 1,
+    "5.07": 2,
+    "8.01": 11,
+    "9.01": 21
+  },
+  "mode": "RETROSPECTIVE_METADATA_ONLY",
+  "sha256": {
+    "aapl_sec_submissions.json": "303b9b9a5b32474c109f1760e5035185f7aee83f526b597d6ef276b89eed535a"
+  },
+  "typed_filings": 23,
+  "unassessed_materiality": 31,
+  "unknown_item_codes": {},
+  "unknown_polarity": 31,
+  "version": "sec-items-v1"
+}

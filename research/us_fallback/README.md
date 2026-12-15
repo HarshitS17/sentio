@@ -85,3 +85,8 @@ For a GKG 2.1 15-minute ZIP use `--format gkg2-15min` without the GKG 1.0 hash. 
 - NSE signed application remains pending. Existing follow-up is scheduled for **2026-12-16**.
 - Original GDELT 1.0 archive access was historically verified by the repo's M5 research manifest, **not by this execution environment**.
 - This package was generated and tested outside the user's local Mac. The connected GitHub integration returned **403** on a new-branch creation attempt, so **these files were not pushed or committed**. The accompanying ZIP and Git patch can be applied locally without connecting any paid service.
+
+
+## Semantic SEC follow-up
+
+The [SEC item audit and reproduction instructions](SEMANTIC_RESULTS.md) document the research-only classification of original filing metadata. The [three-issuer preregistration](SEMANTIC_PROTOCOL.md) uses an earlier, separate holdout. Neither experiment changes Sentio's production application or its historical eligibility rules.
