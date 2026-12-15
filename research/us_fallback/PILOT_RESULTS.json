@@ -1,0 +1,60 @@
+{
+  "status": "PRELIMINARY_RETROSPECTIVE_MIRROR_ONLY",
+  "evaluated_at_date": "2026-12-14",
+  "not_point_in_time": true,
+  "not_sentio_news_prediction": true,
+  "source": {
+    "repository": "keuperj/DATA",
+    "path": "aapl.us.txt",
+    "ref": "master",
+    "github_blob_sha1": "26ccd86e42188ef7cb66c294486aa22b73a8c410",
+    "bytes": 428286,
+    "original_kaggle_byte_comparison": "NOT_PERFORMED",
+    "upstream_license_listed": "Kaggle CC0",
+    "source_url": "https://github.com/keuperj/DATA/blob/master/aapl.us.txt",
+    "upstream_url": "https://www.kaggle.com/datasets/borismarjanovic/price-volume-data-for-all-us-stocks-etfs"
+  },
+  "audit": {
+    "total_rows": 8364,
+    "start": "1984-09-07",
+    "end": "2017-11-10",
+    "full_file_ohlc_anomaly_count": 1,
+    "anomaly_dates": ["2010-04-26"],
+    "invalid_rows_in_evaluation_window": 0,
+    "verified_nyse_calendar": false,
+    "price_adjustment_vintage": "UNKNOWN"
+  },
+  "experiment": {
+    "target": "next_observed_row_close_greater_than_current_close",
+    "training_dates": ["2016-01-04", "2016-12-30"],
+    "test_dates": ["2017-01-03", "2017-11-09"],
+    "train_examples": 251,
+    "train_up": 132,
+    "test_examples": 216,
+    "test_up": 123,
+    "fixed_baseline_probability": 0.525691699604743,
+    "fixed_conditionals": {
+      "after_previous_non_up": 0.5166666666666667,
+      "after_previous_up": 0.5333333333333333
+    },
+    "constant_baseline": {
+      "brier": 0.24709177181680975,
+      "log_loss": 0.6873261792367522,
+      "accuracy": 0.5694444444444444
+    },
+    "prior_day_direction_baseline": {
+      "brier": 0.24782407407407375,
+      "log_loss": 0.6887933775918996,
+      "accuracy": 0.5694444444444444
+    },
+    "price_direction_model_beats_constant": false
+  },
+  "data_remaining": {
+    "original_kaggle_sha_comparison": "PENDING",
+    "local_script_replay_on_exact_mirror_bytes": "PENDING",
+    "news_archive_available_in_this_workspace": false,
+    "issuer_labeled_news": 0,
+    "news_brier_score": null,
+    "sentio_strict_pit_eligible": false
+  }
+}
