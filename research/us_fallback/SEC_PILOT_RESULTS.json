@@ -1,0 +1,241 @@
+{
+  "status": "EXPLORATORY_RETROSPECTIVE_NOT_PIT",
+  "train_examples": 251,
+  "holdout_examples": 216,
+  "train_filing_positive_days": 14,
+  "holdout_filing_positive_days": 16,
+  "sec_sha256": "303b9b9a5b32474c109f1760e5035185f7aee83f526b597d6ef276b89eed535a",
+  "price_source": {
+    "input_type": "plain_file",
+    "ticker_sha256": "28ea6bff6cc5de7b7c9bde7ccf75544ce9e2ae66be32d9057d7cc32525f798e3",
+    "ticker_blob_sha1": "26ccd86e42188ef7cb66c294486aa22b73a8c410",
+    "ticker_bytes": 428286
+  },
+  "delay_calendar_days": 2,
+  "shrinkage_pseudo_observations": 20,
+  "constant_baseline": {
+    "brier": 0.2470917718,
+    "log_loss": 0.6873261792,
+    "directional_accuracy": 0.5694444444
+  },
+  "price_only": {
+    "brier": 0.2478240741,
+    "log_loss": 0.6887933776,
+    "directional_accuracy": 0.5694444444
+  },
+  "sec_only": {
+    "brier": 0.24759269258194497,
+    "log_loss": 0.6883296030916145,
+    "directional_accuracy": 0.5694444444444444
+  },
+  "combined": {
+    "brier": 0.2481190108049955,
+    "log_loss": 0.6893626142018929,
+    "directional_accuracy": 0.5370370370370371
+  },
+  "limitations": [
+    "Retrospective adjusted prices; no verified PIT availability.",
+    "Filing presence only; no sentiment or filing text evaluated.",
+    "Single issuer, sparse events, exploratory comparison."
+  ],
+  "events": [
+    {
+      "form": "10-K",
+      "accession": "0000320193-17-000070",
+      "accepted": "2017-11-03T12:01:37.000Z",
+      "eligible_session": "2017-11-06"
+    },
+    {
+      "form": "8-K",
+      "accession": "0000320193-17-000067",
+      "accepted": "2017-11-02T20:30:16.000Z",
+      "eligible_session": "2017-11-06"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-17-308859",
+      "accepted": "2017-10-12T20:31:33.000Z",
+      "eligible_session": "2017-10-16"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-17-282809",
+      "accepted": "2017-09-12T20:45:59.000Z",
+      "eligible_session": "2017-09-14"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-17-262261",
+      "accepted": "2017-08-18T20:30:58.000Z",
+      "eligible_session": "2017-08-21"
+    },
+    {
+      "form": "10-Q",
+      "accession": "0000320193-17-000009",
+      "accepted": "2017-08-02T20:31:28.000Z",
+      "eligible_session": "2017-08-04"
+    },
+    {
+      "form": "8-K",
+      "accession": "0000320193-17-000006",
+      "accepted": "2017-08-01T20:30:15.000Z",
+      "eligible_session": "2017-08-03"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-17-208226",
+      "accepted": "2017-06-20T20:36:33.000Z",
+      "eligible_session": "2017-06-22"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-17-181867",
+      "accepted": "2017-05-24T21:19:03.000Z",
+      "eligible_session": "2017-05-26"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-17-167400",
+      "accepted": "2017-05-11T20:56:33.000Z",
+      "eligible_session": "2017-05-15"
+    },
+    {
+      "form": "10-Q",
+      "accession": "0001628280-17-004790",
+      "accepted": "2017-05-03T20:32:23.000Z",
+      "eligible_session": "2017-05-05"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001628280-17-004663",
+      "accepted": "2017-05-02T20:31:37.000Z",
+      "eligible_session": "2017-05-04"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-17-069853",
+      "accepted": "2017-03-03T21:36:03.000Z",
+      "eligible_session": "2017-03-06"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-17-064019",
+      "accepted": "2017-03-01T14:00:56.000Z",
+      "eligible_session": "2017-03-03"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-17-036283",
+      "accepted": "2017-02-09T22:02:03.000Z",
+      "eligible_session": "2017-02-13"
+    },
+    {
+      "form": "10-Q",
+      "accession": "0001628280-17-000717",
+      "accepted": "2017-02-01T21:33:29.000Z",
+      "eligible_session": "2017-02-03"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001628280-17-000663",
+      "accepted": "2017-01-31T21:31:02.000Z",
+      "eligible_session": "2017-02-02"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001628280-16-022047",
+      "accepted": "2016-12-15T21:54:42.000Z",
+      "eligible_session": "2016-12-19"
+    },
+    {
+      "form": "10-K",
+      "accession": "0001628280-16-020309",
+      "accepted": "2016-10-26T20:42:16.000Z",
+      "eligible_session": "2016-10-28"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001628280-16-020258",
+      "accepted": "2016-10-25T20:32:39.000Z",
+      "eligible_session": "2016-10-27"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-16-672044",
+      "accepted": "2016-08-04T21:26:33.000Z",
+      "eligible_session": "2016-08-08"
+    },
+    {
+      "form": "10-Q",
+      "accession": "0001628280-16-017809",
+      "accepted": "2016-07-27T20:32:36.000Z",
+      "eligible_session": "2016-07-29"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001628280-16-017762",
+      "accepted": "2016-07-26T20:30:55.000Z",
+      "eligible_session": "2016-07-28"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-16-628957",
+      "accepted": "2016-06-22T20:31:03.000Z",
+      "eligible_session": "2016-06-24"
+    },
+    {
+      "form": "10-Q",
+      "accession": "0001193125-16-559625",
+      "accepted": "2016-04-27T20:32:53.000Z",
+      "eligible_session": "2016-04-29"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-16-556520",
+      "accepted": "2016-04-26T20:31:09.000Z",
+      "eligible_session": "2016-04-28"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-16-516891",
+      "accepted": "2016-03-24T20:13:11.000Z",
+      "eligible_session": "2016-03-28"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-16-488223",
+      "accepted": "2016-03-01T21:32:05.000Z",
+      "eligible_session": "2016-03-03"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-16-473562",
+      "accepted": "2016-02-23T21:13:37.000Z",
+      "eligible_session": "2016-02-25"
+    },
+    {
+      "form": "10-Q",
+      "accession": "0001193125-16-439878",
+      "accepted": "2016-01-27T21:32:03.000Z",
+      "eligible_session": "2016-01-29"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-16-438421",
+      "accepted": "2016-01-26T21:31:06.000Z",
+      "eligible_session": "2016-01-28"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-15-410853",
+      "accepted": "2015-12-22T21:33:05.000Z",
+      "eligible_session": "2015-12-24"
+    },
+    {
+      "form": "8-K",
+      "accession": "0001193125-15-406279",
+      "accepted": "2015-12-17T21:30:59.000Z",
+      "eligible_session": "2015-12-21"
+    }
+  ]
+}
