@@ -1,0 +1,151 @@
+{
+  "by_filing": {
+    "0001437749-23-019357": {
+      "company": "Clipper Realty Inc.",
+      "correct_evidence": 0,
+      "correct_outcomes": 0,
+      "derived_outcomes": 0,
+      "diagnostics": {
+        "VOTE_SECTION_MISSING": 1
+      },
+      "emitted": 0,
+      "expected_binary_outcomes": 0,
+      "proposals_detected": 0,
+      "proposals_matched": 0,
+      "proposals_reviewed": 0,
+      "result_cell_emissions": 0,
+      "titles_matched": 0
+    },
+    "0001437749-23-020436": {
+      "company": "ULTRALIFE CORP",
+      "correct_evidence": 0,
+      "correct_outcomes": 0,
+      "derived_outcomes": 0,
+      "diagnostics": {
+        "VOTING_TABLES": 3
+      },
+      "emitted": 0,
+      "expected_binary_outcomes": 3,
+      "proposals_detected": 4,
+      "proposals_matched": 4,
+      "proposals_reviewed": 4,
+      "result_cell_emissions": 0,
+      "titles_matched": 4
+    },
+    "0001437749-23-020986": {
+      "company": "Planet 13 Holdings Inc.",
+      "correct_evidence": 0,
+      "correct_outcomes": 0,
+      "derived_outcomes": 0,
+      "diagnostics": {
+        "VOTING_TABLES": 4
+      },
+      "emitted": 0,
+      "expected_binary_outcomes": 4,
+      "proposals_detected": 0,
+      "proposals_matched": 0,
+      "proposals_reviewed": 4,
+      "result_cell_emissions": 0,
+      "titles_matched": 0
+    },
+    "0001437749-23-021149": {
+      "company": "Cyclo Therapeutics, Inc.",
+      "correct_evidence": 0,
+      "correct_outcomes": 0,
+      "derived_outcomes": 0,
+      "diagnostics": {
+        "VOTING_TABLES": 5
+      },
+      "emitted": 0,
+      "expected_binary_outcomes": 5,
+      "proposals_detected": 0,
+      "proposals_matched": 0,
+      "proposals_reviewed": 5,
+      "result_cell_emissions": 0,
+      "titles_matched": 0
+    },
+    "0001437749-23-023329": {
+      "company": "AMERICAN SUPERCONDUCTOR CORP /DE/",
+      "correct_evidence": 0,
+      "correct_outcomes": 0,
+      "derived_outcomes": 0,
+      "diagnostics": {},
+      "emitted": 0,
+      "expected_binary_outcomes": 3,
+      "proposals_detected": 4,
+      "proposals_matched": 4,
+      "proposals_reviewed": 4,
+      "result_cell_emissions": 0,
+      "titles_matched": 4
+    },
+    "0001437749-23-024583": {
+      "company": "Rocky Mountain Chocolate Factory, Inc.",
+      "correct_evidence": 2,
+      "correct_outcomes": 2,
+      "derived_outcomes": 0,
+      "diagnostics": {
+        "VOTING_TABLES": 3
+      },
+      "emitted": 2,
+      "expected_binary_outcomes": 3,
+      "proposals_detected": 3,
+      "proposals_matched": 3,
+      "proposals_reviewed": 3,
+      "result_cell_emissions": 0,
+      "titles_matched": 3
+    },
+    "0001437749-23-025407": {
+      "company": "R F INDUSTRIES LTD",
+      "correct_evidence": 2,
+      "correct_outcomes": 2,
+      "derived_outcomes": 0,
+      "diagnostics": {},
+      "emitted": 2,
+      "expected_binary_outcomes": 3,
+      "proposals_detected": 3,
+      "proposals_matched": 3,
+      "proposals_reviewed": 3,
+      "result_cell_emissions": 0,
+      "titles_matched": 1
+    },
+    "0001437749-23-025497": {
+      "company": "NextDecade Corp.",
+      "correct_evidence": 0,
+      "correct_outcomes": 0,
+      "derived_outcomes": 0,
+      "diagnostics": {
+        "VOTING_TABLES": 2
+      },
+      "emitted": 0,
+      "expected_binary_outcomes": 1,
+      "proposals_detected": 2,
+      "proposals_matched": 2,
+      "proposals_reviewed": 2,
+      "result_cell_emissions": 0,
+      "titles_matched": 2
+    }
+  },
+  "counts": {
+    "correct_evidence": 4,
+    "correct_outcomes": 4,
+    "derived_outcomes": 0,
+    "emitted": 4,
+    "expected_binary_outcomes": 22,
+    "proposals_detected": 16,
+    "proposals_matched": 16,
+    "proposals_reviewed": 25,
+    "result_cell_emissions": 0,
+    "titles_matched": 14
+  },
+  "filings": 8,
+  "metrics": {
+    "evidence_accuracy": 1.0,
+    "outcome_coverage": 0.16,
+    "outcome_precision": 1.0,
+    "outcome_recall": 0.18181818181818182,
+    "proposal_number_precision": 1.0,
+    "proposal_number_recall": 0.64,
+    "title_match_rate_among_matched_numbers": 0.875
+  },
+  "version": "8k-document-votes-v1"
+}

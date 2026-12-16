@@ -1,0 +1,215 @@
+{
+  "0001437749-23-019357": {
+    "cases": [],
+    "company": "Clipper Realty Inc.",
+    "issuer": "SEC_CIK:0001649096",
+    "sha256": "a34f2dfc93ff40583fd5666d962bfcd9ca3ff9a30e6edfb345bce10e35ca2e3c",
+    "url": "https://www.sec.gov/Archives/edgar/data/1649096/000143774923019357/clpr20230703_8k.htm"
+  },
+  "0001437749-23-020436": {
+    "cases": [
+      {
+        "evidence_contains": "elected five directors",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_contains": "stockholders elected five directors"
+      },
+      {
+        "evidence_contains": "ratified the selection",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_contains": "stockholders ratified the selection"
+      },
+      {
+        "evidence_contains": "shareholders approved an advisory resolution",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_contains": "advisory resolution on executive compensation"
+      },
+      {
+        "evidence_contains": null,
+        "number": "4",
+        "outcome": null,
+        "title_contains": "frequency of future advisory votes"
+      }
+    ],
+    "company": "ULTRALIFE CORP",
+    "issuer": "SEC_CIK:0000875657",
+    "sha256": "07da5b9df075e2a253ace621b9ad80428eb023c5fa48a9f185f937c8e861073d",
+    "url": "https://www.sec.gov/Archives/edgar/data/875657/000143774923020436/ulbi20230720_8k.htm"
+  },
+  "0001437749-23-020986": {
+    "cases": [
+      {
+        "evidence_contains": "each nominee was elected",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_contains": "to elect four directors"
+      },
+      {
+        "evidence_contains": "shareholders reappointed davidson",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_contains": "to reappoint davidson"
+      },
+      {
+        "evidence_contains": "shareholders passed a special resolution",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_contains": "to pass a special resolution"
+      },
+      {
+        "evidence_contains": "shareholders passed an ordinary resolution",
+        "number": "4",
+        "outcome": "APPROVED",
+        "title_contains": "to pass an ordinary resolution"
+      }
+    ],
+    "company": "Planet 13 Holdings Inc.",
+    "issuer": "SEC_CIK:0001813452",
+    "sha256": "7caa212a1993264f863cf95fc4916bb8b20efb0d215118247495f432d21f6701",
+    "url": "https://www.sec.gov/Archives/edgar/data/1813452/000143774923020986/plnhf20230714_8k.htm"
+  },
+  "0001437749-23-021149": {
+    "cases": [
+      {
+        "evidence_contains": "were all elected",
+        "number": "i",
+        "outcome": "APPROVED",
+        "title_contains": "eight director nominees"
+      },
+      {
+        "evidence_contains": "held by rafael was approved",
+        "number": "ii",
+        "outcome": "APPROVED",
+        "title_contains": "exercise in full of a warrant"
+      },
+      {
+        "evidence_contains": "shares of common stock was approved",
+        "number": "iii",
+        "outcome": "APPROVED",
+        "title_contains": "sale and issuance to rafael"
+      },
+      {
+        "evidence_contains": "executive officers was approved",
+        "number": "iv",
+        "outcome": "APPROVED",
+        "title_contains": "compensation of the company s named executive officers"
+      },
+      {
+        "evidence_contains": "pc was approved",
+        "number": "v",
+        "outcome": "APPROVED",
+        "title_contains": "ratification of the appointment of withumsmith"
+      }
+    ],
+    "company": "Cyclo Therapeutics, Inc.",
+    "issuer": "SEC_CIK:0000922247",
+    "sha256": "67cb06e559eb97d92430bafb4fa58b8694eb37cedc9d1c744da0567ca828e4d5",
+    "url": "https://www.sec.gov/Archives/edgar/data/922247/000143774923021149/ctdh20230731_8k.htm"
+  },
+  "0001437749-23-023329": {
+    "cases": [
+      {
+        "evidence_contains": "stockholders elected the following directors",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_contains": "stockholders elected the following directors"
+      },
+      {
+        "evidence_contains": "stockholders voted to ratify",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_contains": "ratify the appointment by the audit committee"
+      },
+      {
+        "evidence_contains": "to approve the compensation",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_contains": "approve the compensation of the company s named executive officers"
+      },
+      {
+        "evidence_contains": null,
+        "number": "4",
+        "outcome": null,
+        "title_contains": "frequency of future advisory votes"
+      }
+    ],
+    "company": "AMERICAN SUPERCONDUCTOR CORP /DE/",
+    "issuer": "SEC_CIK:0000880807",
+    "sha256": "ec45ef6d28ffbbf89dc72b6f68f76dfc330808016b04a1f2c461b3a414a0875d",
+    "url": "https://www.sec.gov/Archives/edgar/data/880807/000143774923023329/amsc20230811_8k.htm"
+  },
+  "0001437749-23-024583": {
+    "cases": [
+      {
+        "evidence_contains": "was elected as a director",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_contains": "election of directors"
+      },
+      {
+        "evidence_contains": "2024 was ratified",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_contains": "ratification of independent registered public accountants"
+      },
+      {
+        "evidence_contains": "advisory basis was approved",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_contains": "compensation of the company s named executive officers"
+      }
+    ],
+    "company": "Rocky Mountain Chocolate Factory, Inc.",
+    "issuer": "SEC_CIK:0001616262",
+    "sha256": "885cca6b8abff6cc196f56bb88887b102ec2785a4c783508a7236789541c37fa",
+    "url": "https://www.sec.gov/Archives/edgar/data/1616262/000143774923024583/rmcfd20230823_8k.htm"
+  },
+  "0001437749-23-025407": {
+    "cases": [
+      {
+        "evidence_contains": "were elected as directors",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_contains": "gerald garland and jason cohenour"
+      },
+      {
+        "evidence_contains": "proposal 2 this proposal was approved",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_contains": "a proposal to approve on an advisory basis"
+      },
+      {
+        "evidence_contains": "proposal 3 this proposal was approved",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_contains": "a proposal to ratify cohnreznick"
+      }
+    ],
+    "company": "R F INDUSTRIES LTD",
+    "issuer": "SEC_CIK:0000740664",
+    "sha256": "9288937c6e1c61c75c21f6cfec6634ad52a8eeedd4c8601dd4831e63fdd7ad55",
+    "url": "https://www.sec.gov/Archives/edgar/data/740664/000143774923025407/rfil20230907_8k.htm"
+  },
+  "0001437749-23-025497": {
+    "cases": [
+      {
+        "evidence_contains": "as proposal 1 was approved",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_contains": "issuance of up to 14 830 994 shares"
+      },
+      {
+        "evidence_contains": null,
+        "number": "2",
+        "outcome": null,
+        "title_contains": "adjourn the special meeting"
+      }
+    ],
+    "company": "NextDecade Corp.",
+    "issuer": "SEC_CIK:0001612720",
+    "sha256": "d9d0a473eceeb9de72586964739fde8a915346b161ff7dda5066147be65c9415",
+    "url": "https://www.sec.gov/Archives/edgar/data/1612720/000143774923025497/next20230907_8k.htm"
+  }
+}
