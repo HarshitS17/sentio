@@ -1,0 +1,1362 @@
+{
+  "by_filing": {
+    "0001193125-23-205066": {
+      "company": "Wave Life Sciences Ltd.",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 7,
+        "parser_errors": 0,
+        "proposals_detected": 7,
+        "proposals_expected": 7,
+        "proposals_matched": 7,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 7
+      },
+      "emitted": [],
+      "format": "HEADING_PLUS_PROSE",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 1.0,
+        "proposal_recall": 1.0
+      },
+      "stratum": "other_declaration"
+    },
+    "0001193125-23-211385": {
+      "company": "FORWARD AIR CORP",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 1,
+        "controls_correct": 1,
+        "documents": 1,
+        "documents_with_any_error": 0,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 0,
+        "parser_errors": 0,
+        "proposals_detected": 0,
+        "proposals_expected": 0,
+        "proposals_matched": 0,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTE_SECTION_MISSING": 1
+      },
+      "emitted": [],
+      "format": "NON_VOTING",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": 1.0,
+        "document_error_rate": 0.0,
+        "emission_coverage": null,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": null,
+        "parser_error_rate": 0.0,
+        "proposal_precision": null,
+        "proposal_recall": null
+      },
+      "stratum": "control"
+    },
+    "0001193125-23-258490": {
+      "company": "NexImmune, Inc.",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 2,
+        "parser_errors": 0,
+        "proposals_detected": 0,
+        "proposals_expected": 2,
+        "proposals_matched": 0,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 1
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 2
+      },
+      "emitted": [],
+      "format": "HEADING_PLUS_PROSE",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": null,
+        "proposal_recall": 0.0
+      },
+      "stratum": "other_declaration"
+    },
+    "0001193125-23-287936": {
+      "company": "Premier, Inc.",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 4,
+        "parser_errors": 0,
+        "proposals_detected": 4,
+        "proposals_expected": 4,
+        "proposals_matched": 2,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 4
+      },
+      "emitted": [],
+      "format": "SUMMARY_PLUS_TABLES",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 0.5,
+        "proposal_recall": 0.5
+      },
+      "stratum": "other_declaration"
+    },
+    "0001193125-23-289928": {
+      "company": "FISERV INC",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 1,
+        "controls_correct": 1,
+        "documents": 1,
+        "documents_with_any_error": 0,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 0,
+        "parser_errors": 0,
+        "proposals_detected": 0,
+        "proposals_expected": 0,
+        "proposals_matched": 0,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTE_SECTION_MISSING": 1
+      },
+      "emitted": [],
+      "format": "NON_VOTING",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": 1.0,
+        "document_error_rate": 0.0,
+        "emission_coverage": null,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": null,
+        "parser_error_rate": 0.0,
+        "proposal_precision": null,
+        "proposal_recall": null
+      },
+      "stratum": "control"
+    },
+    "0001193125-24-102953": {
+      "company": "PUBLIC SERVICE ENTERPRISE GROUP INC",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 6,
+        "parser_errors": 0,
+        "proposals_detected": 1,
+        "proposals_expected": 6,
+        "proposals_matched": 1,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 2
+      },
+      "emitted": [],
+      "format": "SUMMARY_PLUS_TABLES",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 1.0,
+        "proposal_recall": 0.16666666666666666
+      },
+      "stratum": "rejection"
+    },
+    "0001193125-24-138342": {
+      "company": "PRUDENTIAL FINANCIAL INC",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 3,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 3,
+        "outcomes_emitted": 3,
+        "outcomes_expected": 4,
+        "parser_errors": 0,
+        "proposals_detected": 4,
+        "proposals_expected": 4,
+        "proposals_matched": 4,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 1
+      },
+      "emitted": [
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 1,
+          "number": "2",
+          "outcome": "APPROVED",
+          "title_span": [
+            38245,
+            38543
+          ]
+        },
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 2,
+          "number": "3",
+          "outcome": "APPROVED",
+          "title_span": [
+            39101,
+            39373
+          ]
+        },
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 3,
+          "number": "4",
+          "outcome": "REJECTED",
+          "title_span": [
+            39914,
+            40141
+          ]
+        }
+      ],
+      "format": "HEADING_PLUS_PROSE",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.75,
+        "evidence_accuracy": 1.0,
+        "explicit_abstention_recall": null,
+        "outcome_precision": 1.0,
+        "outcome_recall": 0.75,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 1.0,
+        "proposal_recall": 1.0
+      },
+      "stratum": "rejection"
+    },
+    "0001193125-24-138369": {
+      "company": "KLX Energy Services Holdings, Inc.",
+      "counts": {
+        "abstentions_expected": 1,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 5,
+        "explicit_abstentions_correct": 1,
+        "outcomes_correct": 5,
+        "outcomes_emitted": 5,
+        "outcomes_expected": 6,
+        "parser_errors": 0,
+        "proposals_detected": 7,
+        "proposals_expected": 7,
+        "proposals_matched": 6,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 7
+      },
+      "emitted": [
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 0,
+          "number": "1",
+          "outcome": "REJECTED",
+          "title_span": [
+            18425,
+            18986
+          ]
+        },
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 2,
+          "number": "3",
+          "outcome": "APPROVED",
+          "title_span": [
+            24965,
+            25452
+          ]
+        },
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 4,
+          "number": "5",
+          "outcome": "REJECTED",
+          "title_span": [
+            32198,
+            32820
+          ]
+        },
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 5,
+          "number": "6",
+          "outcome": "REJECTED",
+          "title_span": [
+            35117,
+            35784
+          ]
+        },
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 6,
+          "number": "7",
+          "outcome": "APPROVED",
+          "title_span": [
+            38081,
+            38502
+          ]
+        }
+      ],
+      "format": "HEADING_PLUS_PROSE",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.7142857142857143,
+        "evidence_accuracy": 1.0,
+        "explicit_abstention_recall": 1.0,
+        "outcome_precision": 1.0,
+        "outcome_recall": 0.8333333333333334,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 0.8571428571428571,
+        "proposal_recall": 0.8571428571428571
+      },
+      "stratum": "uncertain_or_frequency"
+    },
+    "0001193125-24-140571": {
+      "company": "Alcoa Corp",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 3,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 3,
+        "outcomes_emitted": 3,
+        "outcomes_expected": 4,
+        "parser_errors": 0,
+        "proposals_detected": 4,
+        "proposals_expected": 4,
+        "proposals_matched": 4,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 4
+      },
+      "emitted": [
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 1,
+          "number": "2",
+          "outcome": "APPROVED",
+          "title_span": [
+            38857,
+            39167
+          ]
+        },
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 2,
+          "number": "3",
+          "outcome": "APPROVED",
+          "title_span": [
+            42374,
+            42672
+          ]
+        },
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 3,
+          "number": "4",
+          "outcome": "REJECTED",
+          "title_span": [
+            45904,
+            46250
+          ]
+        }
+      ],
+      "format": "HEADING_PLUS_PROSE",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.75,
+        "evidence_accuracy": 1.0,
+        "explicit_abstention_recall": null,
+        "outcome_precision": 1.0,
+        "outcome_recall": 0.75,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 1.0,
+        "proposal_recall": 1.0
+      },
+      "stratum": "rejection"
+    },
+    "0001193125-24-142966": {
+      "company": "ATI INC",
+      "counts": {
+        "abstentions_expected": 3,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 0,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 3,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 0,
+        "parser_errors": 0,
+        "proposals_detected": 3,
+        "proposals_expected": 3,
+        "proposals_matched": 3,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 3
+      },
+      "emitted": [],
+      "format": "TALLY_ONLY_TABLES",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 0.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": 1.0,
+        "outcome_precision": null,
+        "outcome_recall": null,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 1.0,
+        "proposal_recall": 1.0
+      },
+      "stratum": "tally"
+    },
+    "0001193125-24-156183": {
+      "company": "Royalty Pharma plc",
+      "counts": {
+        "abstentions_expected": 10,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 0,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 10,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 0,
+        "parser_errors": 0,
+        "proposals_detected": 10,
+        "proposals_expected": 10,
+        "proposals_matched": 10,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 10
+      },
+      "emitted": [],
+      "format": "TALLY_ONLY_TABLES",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 0.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": 1.0,
+        "outcome_precision": null,
+        "outcome_recall": null,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 1.0,
+        "proposal_recall": 1.0
+      },
+      "stratum": "tally"
+    },
+    "0001193125-24-165716": {
+      "company": "VERU INC.",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 1,
+        "parser_errors": 0,
+        "proposals_detected": 0,
+        "proposals_expected": 1,
+        "proposals_matched": 0,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 1
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 1
+      },
+      "emitted": [],
+      "format": "HEADING_PLUS_PROSE",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": null,
+        "proposal_recall": 0.0
+      },
+      "stratum": "tally"
+    },
+    "0001437749-23-032434": {
+      "company": "Timber Pharmaceuticals, Inc.",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 3,
+        "parser_errors": 0,
+        "proposals_detected": 0,
+        "proposals_expected": 3,
+        "proposals_matched": 0,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 1
+      },
+      "diagnostics": {},
+      "emitted": [],
+      "format": "INLINE_NARRATIVE",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": null,
+        "proposal_recall": 0.0
+      },
+      "stratum": "rejection"
+    },
+    "0001437749-24-004623": {
+      "company": "AEMETIS, INC",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 1,
+        "controls_correct": 1,
+        "documents": 1,
+        "documents_with_any_error": 0,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 0,
+        "parser_errors": 0,
+        "proposals_detected": 0,
+        "proposals_expected": 0,
+        "proposals_matched": 0,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTE_SECTION_MISSING": 1
+      },
+      "emitted": [],
+      "format": "NON_VOTING",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": 1.0,
+        "document_error_rate": 0.0,
+        "emission_coverage": null,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": null,
+        "parser_error_rate": 0.0,
+        "proposal_precision": null,
+        "proposal_recall": null
+      },
+      "stratum": "control"
+    },
+    "0001437749-24-016111": {
+      "company": "BOYD GAMING CORP",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 4,
+        "parser_errors": 0,
+        "proposals_detected": 4,
+        "proposals_expected": 4,
+        "proposals_matched": 4,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 4
+      },
+      "emitted": [],
+      "format": "HEADING_PLUS_PROSE",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 1.0,
+        "proposal_recall": 1.0
+      },
+      "stratum": "rejection"
+    },
+    "0001437749-24-018592": {
+      "company": "Finward Bancorp",
+      "counts": {
+        "abstentions_expected": 1,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 1,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 3,
+        "parser_errors": 0,
+        "proposals_detected": 4,
+        "proposals_expected": 4,
+        "proposals_matched": 4,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 4
+      },
+      "emitted": [],
+      "format": "HEADING_PLUS_PROSE",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": 1.0,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 1.0,
+        "proposal_recall": 1.0
+      },
+      "stratum": "uncertain_or_frequency"
+    },
+    "0001437749-24-020335": {
+      "company": "CervoMed Inc.",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 3,
+        "parser_errors": 0,
+        "proposals_detected": 3,
+        "proposals_expected": 3,
+        "proposals_matched": 3,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 3
+      },
+      "emitted": [],
+      "format": "HEADING_PLUS_PROSE",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 1.0,
+        "proposal_recall": 1.0
+      },
+      "stratum": "tally"
+    },
+    "0001437749-24-020356": {
+      "company": "STREAMLINE HEALTH SOLUTIONS INC.",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 4,
+        "parser_errors": 0,
+        "proposals_detected": 4,
+        "proposals_expected": 4,
+        "proposals_matched": 4,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 4
+      },
+      "emitted": [],
+      "format": "HEADING_PLUS_PROSE",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 1.0,
+        "proposal_recall": 1.0
+      },
+      "stratum": "other_declaration"
+    },
+    "0001437749-24-020477": {
+      "company": "GENERAC HOLDINGS INC.",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 4,
+        "parser_errors": 0,
+        "proposals_detected": 4,
+        "proposals_expected": 4,
+        "proposals_matched": 4,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 4
+      },
+      "emitted": [],
+      "format": "SUMMARY_PLUS_TABLES",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 1.0,
+        "proposal_recall": 1.0
+      },
+      "stratum": "tally"
+    },
+    "0001437749-24-029675": {
+      "company": "FRIEDMAN INDUSTRIES INC",
+      "counts": {
+        "abstentions_expected": 2,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 2,
+        "parser_errors": 0,
+        "proposals_detected": 0,
+        "proposals_expected": 4,
+        "proposals_matched": 0,
+        "silent_abstentions": 2,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 1
+      },
+      "diagnostics": {},
+      "emitted": [],
+      "format": "INLINE_NARRATIVE",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": 0.0,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": null,
+        "proposal_recall": 0.0
+      },
+      "stratum": "rejection"
+    },
+    "0001437749-24-032130": {
+      "company": "SPAR Group, Inc.",
+      "counts": {
+        "abstentions_expected": 1,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 1,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 2,
+        "parser_errors": 0,
+        "proposals_detected": 3,
+        "proposals_expected": 3,
+        "proposals_matched": 3,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 3
+      },
+      "emitted": [],
+      "format": "HEADING_PLUS_PROSE",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": 1.0,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 1.0,
+        "proposal_recall": 1.0
+      },
+      "stratum": "other_declaration"
+    },
+    "0001437749-25-014527": {
+      "company": "EKSO BIONICS HOLDINGS, INC.",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 1,
+        "controls_correct": 1,
+        "documents": 1,
+        "documents_with_any_error": 0,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 0,
+        "parser_errors": 0,
+        "proposals_detected": 0,
+        "proposals_expected": 0,
+        "proposals_matched": 0,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTE_SECTION_MISSING": 1
+      },
+      "emitted": [],
+      "format": "NON_VOTING",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": 1.0,
+        "document_error_rate": 0.0,
+        "emission_coverage": null,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": null,
+        "parser_error_rate": 0.0,
+        "proposal_precision": null,
+        "proposal_recall": null
+      },
+      "stratum": "control"
+    },
+    "0001438133-24-000118": {
+      "company": "TANDEM DIABETES CARE INC",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 4,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 4,
+        "outcomes_emitted": 4,
+        "outcomes_expected": 5,
+        "parser_errors": 0,
+        "proposals_detected": 5,
+        "proposals_expected": 5,
+        "proposals_matched": 5,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 5
+      },
+      "emitted": [
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 1,
+          "number": "2",
+          "outcome": "APPROVED",
+          "title_span": [
+            37333,
+            37887
+          ]
+        },
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 2,
+          "number": "3",
+          "outcome": "APPROVED",
+          "title_span": [
+            40908,
+            41464
+          ]
+        },
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 3,
+          "number": "4",
+          "outcome": "APPROVED",
+          "title_span": [
+            44462,
+            45241
+          ]
+        },
+        {
+          "correct": true,
+          "evidence_correct": true,
+          "matched_review_index": 4,
+          "number": "5",
+          "outcome": "APPROVED",
+          "title_span": [
+            48240,
+            48789
+          ]
+        }
+      ],
+      "format": "HEADING_PLUS_PROSE",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.8,
+        "evidence_accuracy": 1.0,
+        "explicit_abstention_recall": null,
+        "outcome_precision": 1.0,
+        "outcome_recall": 0.8,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 1.0,
+        "proposal_recall": 1.0
+      },
+      "stratum": "other_declaration"
+    },
+    "0001439288-23-000080": {
+      "company": "Zurn Elkay Water Solutions Corp",
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 1,
+        "documents_with_any_error": 1,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 3,
+        "parser_errors": 0,
+        "proposals_detected": 0,
+        "proposals_expected": 3,
+        "proposals_matched": 0,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 1
+      },
+      "diagnostics": {
+        "VOTING_TABLES": 1
+      },
+      "emitted": [],
+      "format": "SUMMARY_PLUS_TABLES",
+      "parser_error": null,
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": null,
+        "proposal_recall": 0.0
+      },
+      "stratum": "tally"
+    }
+  },
+  "by_format": {
+    "HEADING_PLUS_PROSE": {
+      "counts": {
+        "abstentions_expected": 3,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 12,
+        "documents_with_any_error": 12,
+        "evidence_correct": 15,
+        "explicit_abstentions_correct": 3,
+        "outcomes_correct": 15,
+        "outcomes_emitted": 15,
+        "outcomes_expected": 45,
+        "parser_errors": 0,
+        "proposals_detected": 45,
+        "proposals_expected": 48,
+        "proposals_matched": 44,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 2
+      },
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.3125,
+        "evidence_accuracy": 1.0,
+        "explicit_abstention_recall": 1.0,
+        "outcome_precision": 1.0,
+        "outcome_recall": 0.3333333333333333,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 0.9777777777777777,
+        "proposal_recall": 0.9166666666666666
+      }
+    },
+    "INLINE_NARRATIVE": {
+      "counts": {
+        "abstentions_expected": 2,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 2,
+        "documents_with_any_error": 2,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 5,
+        "parser_errors": 0,
+        "proposals_detected": 0,
+        "proposals_expected": 7,
+        "proposals_matched": 0,
+        "silent_abstentions": 2,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 2
+      },
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": 0.0,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": null,
+        "proposal_recall": 0.0
+      }
+    },
+    "NON_VOTING": {
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 4,
+        "controls_correct": 4,
+        "documents": 4,
+        "documents_with_any_error": 0,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 0,
+        "parser_errors": 0,
+        "proposals_detected": 0,
+        "proposals_expected": 0,
+        "proposals_matched": 0,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "rates": {
+        "control_accuracy": 1.0,
+        "document_error_rate": 0.0,
+        "emission_coverage": null,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": null,
+        "parser_error_rate": 0.0,
+        "proposal_precision": null,
+        "proposal_recall": null
+      }
+    },
+    "SUMMARY_PLUS_TABLES": {
+      "counts": {
+        "abstentions_expected": 0,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 4,
+        "documents_with_any_error": 4,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 0,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 17,
+        "parser_errors": 0,
+        "proposals_detected": 9,
+        "proposals_expected": 17,
+        "proposals_matched": 7,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 1
+      },
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 1.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": null,
+        "outcome_precision": null,
+        "outcome_recall": 0.0,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 0.7777777777777778,
+        "proposal_recall": 0.4117647058823529
+      }
+    },
+    "TALLY_ONLY_TABLES": {
+      "counts": {
+        "abstentions_expected": 13,
+        "controls": 0,
+        "controls_correct": 0,
+        "documents": 2,
+        "documents_with_any_error": 0,
+        "evidence_correct": 0,
+        "explicit_abstentions_correct": 13,
+        "outcomes_correct": 0,
+        "outcomes_emitted": 0,
+        "outcomes_expected": 0,
+        "parser_errors": 0,
+        "proposals_detected": 13,
+        "proposals_expected": 13,
+        "proposals_matched": 13,
+        "silent_abstentions": 0,
+        "unsafe_outcomes_on_abstention_cases": 0,
+        "voting_documents_with_no_proposals": 0
+      },
+      "rates": {
+        "control_accuracy": null,
+        "document_error_rate": 0.0,
+        "emission_coverage": 0.0,
+        "evidence_accuracy": null,
+        "explicit_abstention_recall": 1.0,
+        "outcome_precision": null,
+        "outcome_recall": null,
+        "parser_error_rate": 0.0,
+        "proposal_precision": 1.0,
+        "proposal_recall": 1.0
+      }
+    }
+  },
+  "frozen_checkpoint": "145b3f5f86e4e5ec8cbad5be0a3d8157d3d26c13",
+  "pooled": {
+    "counts": {
+      "abstentions_expected": 18,
+      "controls": 4,
+      "controls_correct": 4,
+      "documents": 24,
+      "documents_with_any_error": 18,
+      "evidence_correct": 15,
+      "explicit_abstentions_correct": 16,
+      "outcomes_correct": 15,
+      "outcomes_emitted": 15,
+      "outcomes_expected": 67,
+      "parser_errors": 0,
+      "proposals_detected": 67,
+      "proposals_expected": 85,
+      "proposals_matched": 64,
+      "silent_abstentions": 2,
+      "unsafe_outcomes_on_abstention_cases": 0,
+      "voting_documents_with_no_proposals": 5
+    },
+    "rates": {
+      "control_accuracy": 1.0,
+      "document_error_rate": 0.75,
+      "emission_coverage": 0.17647058823529413,
+      "evidence_accuracy": 1.0,
+      "explicit_abstention_recall": 0.8888888888888888,
+      "outcome_precision": 1.0,
+      "outcome_recall": 0.22388059701492538,
+      "parser_error_rate": 0.0,
+      "proposal_precision": 0.9552238805970149,
+      "proposal_recall": 0.7529411764705882
+    }
+  },
+  "source_verification": {
+    "archive_hashes": 2,
+    "document_hashes": 24,
+    "known_acceptance_clocks": 0,
+    "known_publication_clocks": 0,
+    "recorded_local_receipts": 24
+  },
+  "version": "8k-document-votes-v2"
+}

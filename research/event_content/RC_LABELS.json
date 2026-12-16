@@ -1,0 +1,833 @@
+{
+  "0001193125-23-205066": {
+    "company": "Wave Life Sciences Ltd.",
+    "format": "HEADING_PLUS_PROSE",
+    "issuer": "SEC_CIK:0001631574",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "shareholders re elected",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "re elected nine"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "approved the re appointment",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "kpmg"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "approved the company s payment",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "non employee directors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "approved the amendment",
+        "number": "4",
+        "outcome": "APPROVED",
+        "title_cue": "2021 equity incentive plan"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "approved the amendment",
+        "number": "5",
+        "outcome": "APPROVED",
+        "title_cue": "2019 employee share purchase plan"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "approved a general authorization",
+        "number": "6",
+        "outcome": "APPROVED",
+        "title_cue": "allot and issue ordinary shares"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "shareholders approved",
+        "number": "7",
+        "outcome": "APPROVED",
+        "title_cue": "named executive officers"
+      }
+    ],
+    "sha256": "c1334e6ed4bd8c8e644398b1f073c57db6af20d2698a7bbc6acd2fa01f6ce91d",
+    "stratum": "other_declaration",
+    "url": "https://www.sec.gov/Archives/edgar/data/1631574/000119312523205066/d539015d8k.htm"
+  },
+  "0001193125-23-211385": {
+    "company": "FORWARD AIR CORP",
+    "format": "NON_VOTING",
+    "issuer": "SEC_CIK:0000912728",
+    "proposals": [],
+    "sha256": "5a83884fb3b2d4526f7fd7d6722391da21f7c60b53f39d21934f6fa4a1609ce7",
+    "stratum": "control",
+    "url": "https://www.sec.gov/Archives/edgar/data/912728/000119312523211385/d540303d8k.htm"
+  },
+  "0001193125-23-258490": {
+    "company": "NexImmune, Inc.",
+    "format": "HEADING_PLUS_PROSE",
+    "issuer": "SEC_CIK:0001538210",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "stockholders approved an amendment",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "reverse stock split"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "stockholders approved an adjournment",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "adjournment of the special meeting"
+      }
+    ],
+    "sha256": "d2ac59a9ebf48724517c0b22bdb857225b772b6b861f3302c298d184ce8ab2b5",
+    "stratum": "other_declaration",
+    "url": "https://www.sec.gov/Archives/edgar/data/1538210/000119312523258490/d331798d8k.htm"
+  },
+  "0001193125-23-287936": {
+    "company": "Premier, Inc.",
+    "format": "SUMMARY_PLUS_TABLES",
+    "issuer": "SEC_CIK:0001577916",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was elected by the stockholders",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "election of directors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was ratified by the stockholders",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "ernst young"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was approved by the stockholders",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "2023 equity incentive plan"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "stockholders approved",
+        "number": "4",
+        "outcome": "APPROVED",
+        "title_cue": "executive compensation"
+      }
+    ],
+    "sha256": "3a7557b22f76069ad3a609e59be1eaa42aaa0284f8f97a13a68a993dc91d061d",
+    "stratum": "other_declaration",
+    "url": "https://www.sec.gov/Archives/edgar/data/1577916/000119312523287936/d326097d8k.htm"
+  },
+  "0001193125-23-289928": {
+    "company": "FISERV INC",
+    "format": "NON_VOTING",
+    "issuer": "SEC_CIK:0000798354",
+    "proposals": [],
+    "sha256": "484da7703f3b54bfa54dd9008314af9cb0e496a9bcff4b5bdce9d5f6dbde9eae",
+    "stratum": "control",
+    "url": "https://www.sec.gov/Archives/edgar/data/798354/000119312523289928/d625221d8k.htm"
+  },
+  "0001193125-24-102953": {
+    "company": "PUBLIC SERVICE ENTERPRISE GROUP INC",
+    "format": "SUMMARY_PLUS_TABLES",
+    "issuer": "SEC_CIK:0000788784",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "nominees were elected",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "election of directors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "advisory vote on executive compensation was approved",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "executive compensation"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "were not approved",
+        "number": "3a",
+        "outcome": "REJECTED",
+        "title_cue": "certain business combinations"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "were not approved",
+        "number": "3b",
+        "outcome": "REJECTED",
+        "title_cue": "remove a director without cause"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "were not approved",
+        "number": "3c",
+        "outcome": "REJECTED",
+        "title_cue": "certain amendments"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was ratified",
+        "number": "4",
+        "outcome": "APPROVED",
+        "title_cue": "independent auditor"
+      }
+    ],
+    "sha256": "1c388076a9452cc812b9023e45f2996b30a6fbbff246be822cffc762b69a973e",
+    "stratum": "rejection",
+    "url": "https://www.sec.gov/Archives/edgar/data/788784/000119312524102953/d818831d8k.htm"
+  },
+  "0001193125-24-138342": {
+    "company": "PRUDENTIAL FINANCIAL INC",
+    "format": "HEADING_PLUS_PROSE",
+    "issuer": "SEC_CIK:0001137774",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "were elected",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "nominees for election"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was approved",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "pricewaterhousecoopers"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was approved",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "named executive officers"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was not approved",
+        "number": "4",
+        "outcome": "REJECTED",
+        "title_cue": "independent board chairman"
+      }
+    ],
+    "sha256": "32a96070b1ccea99478364e2e48be5e76ae897228b5a5f442e1770951073934f",
+    "stratum": "rejection",
+    "url": "https://www.sec.gov/Archives/edgar/data/1137774/000119312524138342/d757458d8k.htm"
+  },
+  "0001193125-24-138369": {
+    "company": "KLX Energy Services Holdings, Inc.",
+    "format": "HEADING_PLUS_PROSE",
+    "issuer": "SEC_CIK:0001738827",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was not approved",
+        "number": "1",
+        "outcome": "REJECTED",
+        "title_cue": "declassification of the board"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "nominees were elected",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "election of class iii directors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was approved",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "compensation of named executive officers"
+      },
+      {
+        "abstention_reason": "NONBINARY_FREQUENCY",
+        "evidence_cue": null,
+        "number": "4",
+        "outcome": null,
+        "title_cue": "frequency"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was not approved",
+        "number": "5",
+        "outcome": "REJECTED",
+        "title_cue": "amend the company s bylaws"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was not approved",
+        "number": "6",
+        "outcome": "REJECTED",
+        "title_cue": "amend the company s certificate"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was ratified",
+        "number": "7",
+        "outcome": "APPROVED",
+        "title_cue": "selection of independent registered"
+      }
+    ],
+    "sha256": "6a64766c006dbb9f1e5265801e51d0aa3254113d997318ef9882a96ee11d97b0",
+    "stratum": "uncertain_or_frequency",
+    "url": "https://www.sec.gov/Archives/edgar/data/1738827/000119312524138369/d824941d8k.htm"
+  },
+  "0001193125-24-140571": {
+    "company": "Alcoa Corp",
+    "format": "HEADING_PLUS_PROSE",
+    "issuer": "SEC_CIK:0001675149",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "were elected",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "director nominees"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was approved",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "pricewaterhousecoopers"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was approved",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "executive officer compensation"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was not approved",
+        "number": "4",
+        "outcome": "REJECTED",
+        "title_cue": "lobbying activities"
+      }
+    ],
+    "sha256": "129f84c464f8a3f61cb376fcbf3714852b17d6d552ad1ea6547f0e003f91ffa5",
+    "stratum": "rejection",
+    "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312524140571/d828947d8k.htm"
+  },
+  "0001193125-24-142966": {
+    "company": "ATI INC",
+    "format": "TALLY_ONLY_TABLES",
+    "issuer": "SEC_CIK:0001018963",
+    "proposals": [
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": "1",
+        "outcome": null,
+        "title_cue": "election of four directors"
+      },
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": "2",
+        "outcome": null,
+        "title_cue": "compensation"
+      },
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": "3",
+        "outcome": null,
+        "title_cue": "ernst young"
+      }
+    ],
+    "sha256": "0b31338f36638bedfefb8f9188c0762b3a3eb950ca59ccf781fd6339792d443f",
+    "stratum": "tally",
+    "url": "https://www.sec.gov/Archives/edgar/data/1018963/000119312524142966/d836673d8k.htm"
+  },
+  "0001193125-24-156183": {
+    "company": "Royalty Pharma plc",
+    "format": "TALLY_ONLY_TABLES",
+    "issuer": "SEC_CIK:0001802768",
+    "proposals": [
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": "1",
+        "outcome": null,
+        "title_cue": "elect eight directors"
+      },
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": "2",
+        "outcome": null,
+        "title_cue": "named executive officers"
+      },
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": "3",
+        "outcome": null,
+        "title_cue": "independent registered public accounting"
+      },
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": "4",
+        "outcome": null,
+        "title_cue": "statutory accounts"
+      },
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": "5",
+        "outcome": null,
+        "title_cue": "remuneration policy"
+      },
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": "6",
+        "outcome": null,
+        "title_cue": "remuneration report"
+      },
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": "7",
+        "outcome": null,
+        "title_cue": "statutory auditor under"
+      },
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": "8",
+        "outcome": null,
+        "title_cue": "determine the remuneration"
+      },
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": "9",
+        "outcome": null,
+        "title_cue": "allot shares"
+      },
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": "10",
+        "outcome": null,
+        "title_cue": "rights of pre emption"
+      }
+    ],
+    "sha256": "bf6a352f9594cbb30e24bc4b5076cb5817d71465f1e128518048525010130d1e",
+    "stratum": "tally",
+    "url": "https://www.sec.gov/Archives/edgar/data/1802768/000119312524156183/d843058d8k.htm"
+  },
+  "0001193125-24-165716": {
+    "company": "VERU INC.",
+    "format": "HEADING_PLUS_PROSE",
+    "issuer": "SEC_CIK:0000863894",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "shareholders voted to approve",
+        "number": null,
+        "outcome": "APPROVED",
+        "title_cue": "adjournment proposal"
+      }
+    ],
+    "sha256": "f213cfe121a87d54490da98908f0631da20f46913ed1ceff3cb5cf27755ab5eb",
+    "stratum": "tally",
+    "url": "https://www.sec.gov/Archives/edgar/data/863894/000119312524165716/d841380d8k.htm"
+  },
+  "0001437749-23-032434": {
+    "company": "Timber Pharmaceuticals, Inc.",
+    "format": "INLINE_NARRATIVE",
+    "issuer": "SEC_CIK:0001504167",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "merger agreement was not approved",
+        "number": "1",
+        "outcome": "REJECTED",
+        "title_cue": "merger agreement"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was approved",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "named executive officers"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was approved",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "adjourn the special meeting"
+      }
+    ],
+    "sha256": "1402b8e7763113e5097f7114f8c238e89196626069f82576e6ba73e2f06033f4",
+    "stratum": "rejection",
+    "url": "https://www.sec.gov/Archives/edgar/data/1504167/000143774923032434/tmbr20231117c_8k.htm"
+  },
+  "0001437749-24-004623": {
+    "company": "AEMETIS, INC",
+    "format": "NON_VOTING",
+    "issuer": "SEC_CIK:0000738214",
+    "proposals": [],
+    "sha256": "6497ea967731014f3bd85813b9e303779f9a4894bf3cee452e58feb07d5a4ac8",
+    "stratum": "control",
+    "url": "https://www.sec.gov/Archives/edgar/data/738214/000143774924004623/amtx20240216_8k.htm"
+  },
+  "0001437749-24-016111": {
+    "company": "BOYD GAMING CORP",
+    "format": "HEADING_PLUS_PROSE",
+    "issuer": "SEC_CIK:0000906553",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "nominees was elected",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "election of directors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was ratified",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "deloitte touche"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was approved",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "executive compensation"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was not approved",
+        "number": "4",
+        "outcome": "REJECTED",
+        "title_cue": "smokefree policy"
+      }
+    ],
+    "sha256": "b61838c52ba4bcf0999be4baef0a069e9b8bcaf9d4b5c0e9237fbc6705f195c8",
+    "stratum": "rejection",
+    "url": "https://www.sec.gov/Archives/edgar/data/906553/000143774924016111/bgc20240502_8k.htm"
+  },
+  "0001437749-24-018592": {
+    "company": "Finward Bancorp",
+    "format": "HEADING_PLUS_PROSE",
+    "issuer": "SEC_CIK:0000919864",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "elected two directors",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "election of directors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "declared to be duly adopted",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "ratification of auditors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "declared to be duly adopted",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "advisory vote on compensation"
+      },
+      {
+        "abstention_reason": "NONBINARY_FREQUENCY",
+        "evidence_cue": null,
+        "number": "4",
+        "outcome": null,
+        "title_cue": "frequency"
+      }
+    ],
+    "sha256": "e3ced321401364f4abd49c0711e17abd0977160ed4ffc8a2d0ab283cb89cf9fe",
+    "stratum": "uncertain_or_frequency",
+    "url": "https://www.sec.gov/Archives/edgar/data/919864/000143774924018592/fnwd20240528_8k.htm"
+  },
+  "0001437749-24-020335": {
+    "company": "CervoMed Inc.",
+    "format": "HEADING_PLUS_PROSE",
+    "issuer": "SEC_CIK:0001053691",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "requisite number of votes for election",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "elect eight persons"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "received the requisite number of votes for approval",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "rsm us"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "received the requisite number of votes for approval",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "named executive officers"
+      }
+    ],
+    "sha256": "7329ba1acc8d214bab513376491f9a402901f07e6f7dd692d697f20c1a08aeee",
+    "stratum": "tally",
+    "url": "https://www.sec.gov/Archives/edgar/data/1053691/000143774924020335/crvo20240613_8k.htm"
+  },
+  "0001437749-24-020356": {
+    "company": "STREAMLINE HEALTH SOLUTIONS INC.",
+    "format": "HEADING_PLUS_PROSE",
+    "issuer": "SEC_CIK:0001008586",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "each nominee was elected",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "election of seven directors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "proposal was approved",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "non binding advisory basis"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "proposal was approved",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "ratification of the appointment"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "proposal was approved",
+        "number": "4",
+        "outcome": "APPROVED",
+        "title_cue": "omnibus incentive compensation plan"
+      }
+    ],
+    "sha256": "1241915865f38da715e47a1f3bca633b61f4812502b6fadc431c6b36ef03e0aa",
+    "stratum": "other_declaration",
+    "url": "https://www.sec.gov/Archives/edgar/data/1008586/000143774924020356/strm20240614_8k.htm"
+  },
+  "0001437749-24-020477": {
+    "company": "GENERAC HOLDINGS INC.",
+    "format": "SUMMARY_PLUS_TABLES",
+    "issuer": "SEC_CIK:0001474735",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "elected each",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "election of directors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "ratified the appointment",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "deloitte touche"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "approved on an advisory",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "executive compensation"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "approved the amended",
+        "number": "4",
+        "outcome": "APPROVED",
+        "title_cue": "2019 equity incentive plan"
+      }
+    ],
+    "sha256": "24f9f4e555a5716c5c9d28ea4ae0965d77de1d5652a0449c91ae295c3e6f0621",
+    "stratum": "tally",
+    "url": "https://www.sec.gov/Archives/edgar/data/1474735/000143774924020477/gnrc20240617_8k.htm"
+  },
+  "0001437749-24-029675": {
+    "company": "FRIEDMAN INDUSTRIES INC",
+    "format": "INLINE_NARRATIVE",
+    "issuer": "SEC_CIK:0000039092",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "were elected at the meeting",
+        "number": null,
+        "outcome": "APPROVED",
+        "title_cue": "directors"
+      },
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": null,
+        "outcome": null,
+        "title_cue": "compensation"
+      },
+      {
+        "abstention_reason": "TALLY_ONLY",
+        "evidence_cue": null,
+        "number": null,
+        "outcome": null,
+        "title_cue": "moss adams"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was not approved",
+        "number": null,
+        "outcome": "REJECTED",
+        "title_cue": "articles of incorporation"
+      }
+    ],
+    "sha256": "f1807039d34b3a8b9dc7b24de736613371f8c031afd2a2c1eb6aff866c806ed9",
+    "stratum": "rejection",
+    "url": "https://www.sec.gov/Archives/edgar/data/39092/000143774924029675/frd20240919_8k.htm"
+  },
+  "0001437749-24-032130": {
+    "company": "SPAR Group, Inc.",
+    "format": "HEADING_PLUS_PROSE",
+    "issuer": "SEC_CIK:0001004989",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "merger proposal was approved",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "merger proposal"
+      },
+      {
+        "abstention_reason": "APPROVAL_AND_NOT_ACTED_UPON",
+        "evidence_cue": null,
+        "number": "2",
+        "outcome": null,
+        "title_cue": "adjournment proposal"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "compensation proposal was approved",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "compensation proposal"
+      }
+    ],
+    "sha256": "044c9859145cf1cfc2a4cda555f19155f449391568c0e0b4b7f31718d1103071",
+    "stratum": "other_declaration",
+    "url": "https://www.sec.gov/Archives/edgar/data/1004989/000143774924032130/sgrp20241022_8k.htm"
+  },
+  "0001437749-25-014527": {
+    "company": "EKSO BIONICS HOLDINGS, INC.",
+    "format": "NON_VOTING",
+    "issuer": "SEC_CIK:0001549084",
+    "proposals": [],
+    "sha256": "0ca859719799d209014a5d6e125b492bd856ed1ef48da95eddcf6e8a45c9b878",
+    "stratum": "control",
+    "url": "https://www.sec.gov/Archives/edgar/data/1549084/000143774925014527/ekso20250318c_8k.htm"
+  },
+  "0001438133-24-000118": {
+    "company": "TANDEM DIABETES CARE INC",
+    "format": "HEADING_PLUS_PROSE",
+    "issuer": "SEC_CIK:0001438133",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "stockholders elected nine directors",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "elect nine directors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "proposal was approved",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "employee stock purchase plan"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "proposal was approved",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "long term incentive plan"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "proposal was approved",
+        "number": "4",
+        "outcome": "APPROVED",
+        "title_cue": "named executive officers"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "proposal was approved",
+        "number": "5",
+        "outcome": "APPROVED",
+        "title_cue": "ernst young"
+      }
+    ],
+    "sha256": "67ce13a4eba5e946f7177f233b275c8b7dd4f501f7355580e8e841a618fb585d",
+    "stratum": "other_declaration",
+    "url": "https://www.sec.gov/Archives/edgar/data/1438133/000143813324000118/tndm-20240522.htm"
+  },
+  "0001439288-23-000080": {
+    "company": "Zurn Elkay Water Solutions Corp",
+    "format": "SUMMARY_PLUS_TABLES",
+    "issuer": "SEC_CIK:0001439288",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "elected three directors",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "elected three directors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "approved on an advisory",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "compensation"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "ratified the selection",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "ernst young"
+      }
+    ],
+    "sha256": "b55c603e179ca02cee59a55eb3629d94c57c4bbea45356f14a7f8b3fcb87e677",
+    "stratum": "tally",
+    "url": "https://www.sec.gov/Archives/edgar/data/1439288/000143928823000080/zws-20230504.htm"
+  }
+}
