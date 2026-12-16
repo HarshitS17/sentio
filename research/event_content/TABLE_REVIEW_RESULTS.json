@@ -1,0 +1,34 @@
+{
+  "controls": 1,
+  "controls_abstained": 1,
+  "correct": 7,
+  "coverage": 0.5384615384615384,
+  "declared_cell_cases": 7,
+  "declared_cell_matches": 7,
+  "diagnostics": {
+    "aee25": {},
+    "ava26": {
+      "NO_DECLARED_RESULT_COLUMN": 2
+    },
+    "eqr26": {
+      "NO_DECLARED_RESULT_COLUMN": 3
+    },
+    "msft22": {},
+    "msft26": {},
+    "proxy24": {
+      "OUT_OF_SCOPE_SECTION": 1
+    }
+  },
+  "emitted": 7,
+  "evidence_accuracy": 1.0,
+  "evidence_correct": 7,
+  "expected_outcomes": 12,
+  "filing_count": 6,
+  "manifest_sha256": "a4d6393d517be687017729cabe20cdcce6133340912c95198429b2ad16f03536",
+  "precision": 1.0,
+  "proposals": 13,
+  "recall": 0.5833333333333334,
+  "tally_only_abstentions": 5,
+  "tally_only_cases": 5,
+  "version": "declared-vote-tables-v1"
+}

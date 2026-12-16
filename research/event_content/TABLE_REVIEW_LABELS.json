@@ -1,0 +1,238 @@
+{
+  "aee25": {
+    "accepted_at_source": "https://www.sec.gov/Archives/edgar/data/1002910/000110465925046956/0001104659-25-046956-index.htm",
+    "cases": {
+      "2": {
+        "excerpt_sha256": "1258a352117f6131d26abc52f7d64f9ab8f5104b923f1e7528eb2268b6b21ea9",
+        "header_span": [
+          9,
+          20
+        ],
+        "kind": "8-K:5.07",
+        "locator": "Item 5.07, Ameren Corp. subsection, item 2, compensation table",
+        "outcome": "APPROVED",
+        "proposal_spans": [
+          [
+            0,
+            8
+          ]
+        ],
+        "result_span": [
+          31,
+          39
+        ]
+      },
+      "3": {
+        "excerpt_sha256": "2a3a7c13a181b87760d7f33597c8bba8941e3b82b27d6f02dc86210fe4304566",
+        "header_span": [
+          9,
+          20
+        ],
+        "kind": "8-K:5.07",
+        "locator": "Item 5.07, Ameren Corp. subsection, item 3, auditor table",
+        "outcome": "APPROVED",
+        "proposal_spans": [
+          [
+            0,
+            8
+          ]
+        ],
+        "result_span": [
+          31,
+          39
+        ]
+      },
+      "4": {
+        "excerpt_sha256": "a3e2f40d11e6e79fd7a500d5af7fd8283ec8b2705f19cbeae8870b9877337594",
+        "header_span": [
+          9,
+          20
+        ],
+        "kind": "8-K:5.07",
+        "locator": "Item 5.07, Ameren Corp. subsection, item 4, greenhouse gas targets table",
+        "outcome": "REJECTED",
+        "proposal_spans": [
+          [
+            0,
+            8
+          ]
+        ],
+        "result_span": [
+          31,
+          43
+        ]
+      }
+    },
+    "issuer": "SEC_CIK:0001002910",
+    "url": "https://www.sec.gov/Archives/edgar/data/1002910/000110465925046956/tm2514719d1_8k.htm"
+  },
+  "ava26": {
+    "accepted_at_source": null,
+    "cases": {
+      "3": {
+        "excerpt_sha256": "2052532f6fa566b99454c31001691302eec2e7d800faa8c92b7a89642efc5237",
+        "header_span": null,
+        "kind": "8-K:5.07",
+        "locator": "Item 5.07, compensation table, outcome stated in surrounding prose",
+        "outcome": "APPROVED",
+        "proposal_spans": null,
+        "result_span": null
+      },
+      "4": {
+        "excerpt_sha256": "bcc19ee649eb2a7cee907786855ffbf76d16c20fd484e51702924350598279ee",
+        "header_span": null,
+        "kind": "8-K:5.07",
+        "locator": "Item 5.07, voting threshold amendment table, outcome stated in surrounding prose",
+        "outcome": "REJECTED",
+        "proposal_spans": null,
+        "result_span": null
+      }
+    },
+    "issuer": "SEC_CIK:0000104918",
+    "url": "https://www.sec.gov/Archives/edgar/data/104918/000119312526231187/ava-20260514.htm"
+  },
+  "eqr26": {
+    "accepted_at_source": null,
+    "cases": {
+      "1": {
+        "excerpt_sha256": "e8fda633d50eef4eea1de39f008148b752d0cbf7750883612493806a5c743037",
+        "header_span": null,
+        "kind": "8-K:5.07",
+        "locator": "Item 5.07, share issuance table, outcome stated in surrounding prose",
+        "outcome": "APPROVED",
+        "proposal_spans": null,
+        "result_span": null
+      },
+      "2": {
+        "excerpt_sha256": "95190ae8d2969184dd098041e02cd09d8a3da45e8b04ec2480531bd4a2f449eb",
+        "header_span": null,
+        "kind": "8-K:5.07",
+        "locator": "Item 5.07, charter amendment table, outcome stated in surrounding prose",
+        "outcome": "APPROVED",
+        "proposal_spans": null,
+        "result_span": null
+      },
+      "3": {
+        "excerpt_sha256": "ab2093692316f84750beabba7f5b077a75e9e9c41e72d74c1b23c509455698c3",
+        "header_span": null,
+        "kind": "8-K:5.07",
+        "locator": "Item 5.07, conditional adjournment authority table, outcome stated in surrounding prose",
+        "outcome": "APPROVED",
+        "proposal_spans": null,
+        "result_span": null
+      }
+    },
+    "issuer": "SEC_CIK:0000906107",
+    "url": "https://www.sec.gov/Archives/edgar/data/906107/000114036126032504/ef20080049_8k.htm"
+  },
+  "msft22": {
+    "accepted_at_source": null,
+    "cases": {
+      "compensation": {
+        "excerpt_sha256": "e69e504084d55b9e5dd0556c77061cb2172634a3d7c32649cd2ff8de560147d9",
+        "header_span": [
+          62,
+          73
+        ],
+        "kind": "8-K:5.07",
+        "locator": "Item 5.07, executive compensation table",
+        "outcome": "APPROVED",
+        "proposal_spans": [
+          [
+            0,
+            61
+          ]
+        ],
+        "result_span": [
+          78,
+          86
+        ]
+      },
+      "diversity": {
+        "excerpt_sha256": "a7a86a0964e0223e4c6d6ae27d1728ccef1b82651eff8a42d2aeba76ab8fca5c",
+        "header_span": [
+          71,
+          82
+        ],
+        "kind": "8-K:5.07",
+        "locator": "Item 5.07, diversity cost-benefit table",
+        "outcome": "REJECTED",
+        "proposal_spans": [
+          [
+            0,
+            70
+          ]
+        ],
+        "result_span": [
+          87,
+          99
+        ]
+      }
+    },
+    "issuer": "SEC_CIK:0000789019",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312522306591/d434535d8k.htm"
+  },
+  "msft26": {
+    "accepted_at_source": null,
+    "cases": {
+      "chair": {
+        "excerpt_sha256": "ab9167edbe4939648c2220337c4ab18b50d7f97f0b23bb27307984d1f2e13809",
+        "header_span": [
+          53,
+          64
+        ],
+        "kind": "8-K:5.07",
+        "locator": "Item 5.07, board chair and CEO separation table",
+        "outcome": "REJECTED",
+        "proposal_spans": [
+          [
+            0,
+            52
+          ]
+        ],
+        "result_span": [
+          69,
+          81
+        ]
+      },
+      "compensation": {
+        "excerpt_sha256": "8aaa09c3dddaf5eccdcb85cb7bac7e08a515c86aefdb5daac5dca960cb4681bc",
+        "header_span": [
+          62,
+          73
+        ],
+        "kind": "8-K:5.07",
+        "locator": "Item 5.07, executive compensation table",
+        "outcome": "APPROVED",
+        "proposal_spans": [
+          [
+            0,
+            61
+          ]
+        ],
+        "result_span": [
+          78,
+          86
+        ]
+      }
+    },
+    "issuer": "SEC_CIK:0000789019",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
+  },
+  "proxy24": {
+    "accepted_at_source": null,
+    "cases": {
+      "6": {
+        "excerpt_sha256": "ef4e31b6efa4d368c7092baaa099308c764b18ecb4de4264397a47489a3cc5c8",
+        "header_span": null,
+        "kind": "DEF14A",
+        "locator": "Proxy summary, proposal 6, board recommendation and page reference",
+        "outcome": null,
+        "proposal_spans": null,
+        "result_span": null
+      }
+    },
+    "issuer": "SEC_CIK:0001364742",
+    "url": "https://www.sec.gov/Archives/edgar/data/1364742/000119312524087282/d577664ddef14a.htm"
+  }
+}
