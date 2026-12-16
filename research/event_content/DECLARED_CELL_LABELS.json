@@ -1,0 +1,100 @@
+{
+  "0001193125-23-291720": {
+    "cells": [
+      {
+        "number": null,
+        "outcome": "APPROVED",
+        "result_cell": "Approved",
+        "title_contains": "executive officer compensation"
+      },
+      {
+        "number": null,
+        "outcome": "APPROVED",
+        "result_cell": "Approved",
+        "title_contains": "independent auditor"
+      },
+      {
+        "number": null,
+        "outcome": "REJECTED",
+        "result_cell": "Not approved",
+        "title_contains": "benefit gaps"
+      },
+      {
+        "number": null,
+        "outcome": "REJECTED",
+        "result_cell": "Not approved",
+        "title_contains": "eeo policy"
+      },
+      {
+        "number": null,
+        "outcome": "REJECTED",
+        "result_cell": "Not approved",
+        "title_contains": "government takedown"
+      },
+      {
+        "number": null,
+        "outcome": "REJECTED",
+        "result_cell": "Not approved",
+        "title_contains": "weapons development"
+      },
+      {
+        "number": null,
+        "outcome": "REJECTED",
+        "result_cell": "Not approved",
+        "title_contains": "retirement plan beneficiaries"
+      },
+      {
+        "number": null,
+        "outcome": "REJECTED",
+        "result_cell": "Not approved",
+        "title_contains": "tax transparency"
+      },
+      {
+        "number": null,
+        "outcome": "REJECTED",
+        "result_cell": "Not approved",
+        "title_contains": "human rights hotspots"
+      },
+      {
+        "number": null,
+        "outcome": "REJECTED",
+        "result_cell": "Not approved",
+        "title_contains": "political reporting"
+      },
+      {
+        "number": null,
+        "outcome": "REJECTED",
+        "result_cell": "Not approved",
+        "title_contains": "ai misinformation"
+      }
+    ],
+    "company": "MICROSOFT CORP",
+    "sha256": "8d0dd3d43da507e7701f07cacb17d24abda9dec87a679bb09ac23b0c83175dbd",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312523291720/d636199d8k.htm"
+  },
+  "0001193125-24-142888": {
+    "cells": [
+      {
+        "number": "2",
+        "outcome": "APPROVED",
+        "result_cell": "Approved",
+        "title_contains": "ernst young"
+      },
+      {
+        "number": "3",
+        "outcome": "APPROVED",
+        "result_cell": "Approved",
+        "title_contains": "named executive officers"
+      },
+      {
+        "number": "4",
+        "outcome": "APPROVED",
+        "result_cell": "Approved",
+        "title_contains": "excess warrant shares"
+      }
+    ],
+    "company": "HAWAIIAN HOLDINGS INC",
+    "sha256": "5f3d37775719a551c8cd124c223c3036d939fa89232860c434cc6f611e06fe4a",
+    "url": "https://www.sec.gov/Archives/edgar/data/1172222/000119312524142888/d839856d8k.htm"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "by_filing": {
+    "0001193125-23-291720": {
+      "correct_evidence": 11,
+      "correct_outcomes": 11,
+      "diagnostics": {
+        "VOTING_TABLES": 13
+      },
+      "emitted": 11,
+      "expected": 11,
+      "matched": 11
+    },
+    "0001193125-24-142888": {
+      "correct_evidence": 3,
+      "correct_outcomes": 3,
+      "diagnostics": {
+        "VOTING_TABLES": 4
+      },
+      "emitted": 3,
+      "expected": 3,
+      "matched": 3
+    }
+  },
+  "counts": {
+    "correct_evidence": 14,
+    "correct_outcomes": 14,
+    "emitted": 14,
+    "expected": 14,
+    "matched": 14
+  },
+  "coverage": 1.0,
+  "evidence_accuracy": 1.0,
+  "filings": 2,
+  "precision": 1.0,
+  "proposal_matching": 1.0,
+  "recall": 1.0
+}
