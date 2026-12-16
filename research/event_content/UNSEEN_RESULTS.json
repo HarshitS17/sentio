@@ -1,0 +1,80 @@
+{
+  "abstention_rate": 0.9074074074074074,
+  "abstention_reasons": {
+    "NO_UNAMBIGUOUS_DECLARED_OUTCOME": 46,
+    "QUALIFIED_OR_MULTILINE": 2,
+    "SOURCE_SECTION_OUT_OF_SCOPE": 1
+  },
+  "by_format": {
+    "agenda only": {
+      "correct": 0,
+      "expected_outcomes": 0,
+      "extracted": 0,
+      "reviewed": 1
+    },
+    "ambiguous preliminary frequency vote": {
+      "correct": 0,
+      "expected_outcomes": 0,
+      "extracted": 0,
+      "reviewed": 1
+    },
+    "conditional authority": {
+      "correct": 0,
+      "expected_outcomes": 1,
+      "extracted": 0,
+      "reviewed": 1
+    },
+    "preliminary": {
+      "correct": 0,
+      "expected_outcomes": 0,
+      "extracted": 0,
+      "reviewed": 1
+    },
+    "result cell and first tally percentage": {
+      "correct": 0,
+      "expected_outcomes": 2,
+      "extracted": 0,
+      "reviewed": 2
+    },
+    "short narrative excerpt": {
+      "correct": 5,
+      "expected_outcomes": 7,
+      "extracted": 5,
+      "reviewed": 7
+    },
+    "tally cells in source order": {
+      "correct": 0,
+      "expected_outcomes": 41,
+      "extracted": 0,
+      "reviewed": 41
+    }
+  },
+  "correct_abstentions": 3,
+  "correct_outcomes": 5,
+  "coverage": 0.09259259259259259,
+  "distinct_source_documents": 11,
+  "evidence_accuracy": 1.0,
+  "evidence_correct": 5,
+  "evidence_evaluated": 5,
+  "expected_outcomes": 51,
+  "extracted": 5,
+  "false_or_wrong_outcomes": 0,
+  "full_publication_clocks": 0,
+  "gold_distribution": {
+    "ABSTAIN": 3,
+    "APPROVED": 29,
+    "REJECTED": 22
+  },
+  "headline_classifier": {
+    "disclosure_topics": {
+      "CORPORATE_ACTION": 1,
+      "OTHER": 53
+    },
+    "engine": "headline-rules-2"
+  },
+  "local_receipts": 54,
+  "precision": 1.0,
+  "recall": 0.09803921568627451,
+  "reviewed": 54,
+  "verified_acceptance_clocks": 0
+}

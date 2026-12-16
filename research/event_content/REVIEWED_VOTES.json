@@ -1,0 +1,11 @@
+{
+  "scope": "Manually reviewed, selected proposal excerpts. Labels are disclosure outcomes.",
+  "examples": {
+    "msft-2024-4": "REJECTED",
+    "msft-2024-5": "REJECTED",
+    "msft-2021-3": "APPROVED",
+    "msft-2021-5": "REJECTED",
+    "att-2024-b": "APPROVED",
+    "msft-proxy-2024": null
+  }
+}

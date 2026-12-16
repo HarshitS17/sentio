@@ -1,0 +1,620 @@
+{
+  "aapl24-2": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000320193",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 2 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "0e3fb9eae87b73ab6648038e05767c234a339cf801d34ca911f2d5ff1ae477da",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036124010155/ny20022580x1_8k.htm"
+  },
+  "aapl24-3": {
+    "expected": "APPROVED",
+    "format": "short narrative excerpt",
+    "issuer": "SEC_CIK:0000320193",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 3 / short narrative excerpt",
+    "market": "US_SEC",
+    "phrase_span": [
+      61,
+      69
+    ],
+    "sha256": "3bf83829d9278733fe70e4430981845878f56b0bfeae3b49fa11f603fecc9e51",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036124010155/ny20022580x1_8k.htm"
+  },
+  "aapl24-4": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000320193",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 4 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "bc48c6db3d119079e9d18371e237721683e5af7a188799ccdea6d7aec2e62cca",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036124010155/ny20022580x1_8k.htm"
+  },
+  "aapl24-5": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000320193",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 5 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "7b5b4177765c59d6b857ca607ebac4fb7b416ba0b0d0aa09653b2f5cf59f64c4",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036124010155/ny20022580x1_8k.htm"
+  },
+  "aapl24-6": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000320193",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 6 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "10726a194ac0713edc8d1a46725d188597fec0eec9cbd5480b1cbacb94451f6f",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036124010155/ny20022580x1_8k.htm"
+  },
+  "aapl24-7": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000320193",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 7 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "0d529f1bf6f1546298571f475ac3654e8d69f2672694224d7e870de7061c3f90",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036124010155/ny20022580x1_8k.htm"
+  },
+  "aapl24-8": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000320193",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 8 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "7a1bb9f1e1448ded503f9330a60ddecd74ad2c347cf8731c772e3314e6e25bd4",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036124010155/ny20022580x1_8k.htm"
+  },
+  "att26-EEO-1 disclosure": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000732717",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / EEO-1 disclosure / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "bb444c1da6816ebe92e4b69b0634df6f8c19254f0662e3e4a60eeb0ec78b3961",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312526232817/d227921d8k.htm"
+  },
+  "att26-auditors": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000732717",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / auditors / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "8b913e5323c92f55860a882350f5ac9de8023bdf3c137e87d0c5200e0c8b8f5b",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312526232817/d227921d8k.htm"
+  },
+  "att26-certificate of incorporation": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000732717",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / certificate of incorporation / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "d20544b6333fc9f63eb1fdba15c44df2e580cbd7af3c8b4ed485d0803d4473d3",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312526232817/d227921d8k.htm"
+  },
+  "att26-executive compensation": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000732717",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / executive compensation / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "c25a3731834b658098556a91aefa2c107f5c39c210440f03aad3a0413a92376c",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312526232817/d227921d8k.htm"
+  },
+  "att26-incentive plan": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000732717",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / incentive plan / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "deaa0b112e6cd8881a74534cdbf52198361c0b13c995bac88c89e3c78f9cbea3",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312526232817/d227921d8k.htm"
+  },
+  "att26-purchase and deferral plan": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000732717",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / purchase and deferral plan / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "de08edf22783ad7927ff85f9525b3d70f6a391ff58367a211a9f7be7ced5108c",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312526232817/d227921d8k.htm"
+  },
+  "att26-written consent": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000732717",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / written consent / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "4edc1f92b7c5cc8c36fb9affab555bcbe70293810ebe913574eb7ddb3f5c59f6",
+    "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312526232817/d227921d8k.htm"
+  },
+  "box25-2": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001372612",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 2 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "4349201714076695143ba14b11744e1fcb18b9c57d85cc13ac7e918b74aefc20",
+    "url": "https://www.sec.gov/Archives/edgar/data/1372612/000119312525155484/d943516d8k.htm"
+  },
+  "box25-3": {
+    "expected": "APPROVED",
+    "format": "short narrative excerpt",
+    "issuer": "SEC_CIK:0001372612",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 3 / short narrative excerpt",
+    "market": "US_SEC",
+    "phrase_span": [
+      0,
+      16
+    ],
+    "sha256": "6dc0acd4e85d9491fdecca8bf9de1424cf9421413910598a7b6bd2b9d4ecd210",
+    "url": "https://www.sec.gov/Archives/edgar/data/1372612/000119312525155484/d943516d8k.htm"
+  },
+  "box25-4": {
+    "expected": "APPROVED",
+    "format": "short narrative excerpt",
+    "issuer": "SEC_CIK:0001372612",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 4 / short narrative excerpt",
+    "market": "US_SEC",
+    "phrase_span": [
+      0,
+      16
+    ],
+    "sha256": "31b78256e2277aa31c6841be02ca2b6c8461bd6f0049756f513df9d46657e90c",
+    "url": "https://www.sec.gov/Archives/edgar/data/1372612/000119312525155484/d943516d8k.htm"
+  },
+  "box25-5": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001372612",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 5 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "35727d48c9dd064feb4d8b9955f9f1f84bf53fc3cc64acc4d118d09eaa10a853",
+    "url": "https://www.sec.gov/Archives/edgar/data/1372612/000119312525155484/d943516d8k.htm"
+  },
+  "box25-6": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001372612",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 6 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "7e27e317749d60bb425b6637dd9fa0c1d5c6c16b518869cec95a7cd5ecba9947",
+    "url": "https://www.sec.gov/Archives/edgar/data/1372612/000119312525155484/d943516d8k.htm"
+  },
+  "dg26-auditor": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000029534",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / auditor / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "2d729386a9e46072df483633efc82209e4e096933fb75985a2515aa0e6c085f1",
+    "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926069198/tm2616084d1_8k.htm"
+  },
+  "dg26-compensation": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000029534",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / compensation / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "3bc9c70e7900a32d1acc033a46473580eaf49a551124c9d09e528c3c21652d86",
+    "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926069198/tm2616084d1_8k.htm"
+  },
+  "dg26-director resignation policy": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000029534",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / director resignation policy / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "10342002c9bfa36476afef9ef8f7c7bec411e046967bbd02ff0fd26cbc1266f6",
+    "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926069198/tm2616084d1_8k.htm"
+  },
+  "dg26-human rights policy report": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000029534",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / human rights policy report / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "63b487c18dae53a9cc63b077737573ac3ac95154df4ec57bfcc04961864a0b80",
+    "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926069198/tm2616084d1_8k.htm"
+  },
+  "dg26-special meeting ownership threshold": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000029534",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / special meeting ownership threshold / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "df1491cd6c590effe8f3e61af2b700e389ff80f5843e4a6553620ef57b70ddf6",
+    "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926069198/tm2616084d1_8k.htm"
+  },
+  "goog26-10": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001652044",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 10 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "da282e8f3bc3b01e5d1dbe0cf4b54c42894a46975be251f5e5a55b70625bb373",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm"
+  },
+  "goog26-11": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001652044",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 11 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "edf69d363a2df309779089932d0a911a89d2bfae1121e284e327a5bf6d32d6e3",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm"
+  },
+  "goog26-12": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001652044",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 12 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "1ce5d544503f98f205956e4a0ed77cb0d238bc19e975e65c6650e05a7fca71b7",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm"
+  },
+  "goog26-13": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001652044",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 13 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "287e52e9def4dde26a70ce88b07476c42d51601a189ed0598695a452142dfaf4",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm"
+  },
+  "goog26-14": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001652044",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 14 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "42df20f21cc141f6f794452cc699846e6fa4c86558369388e9be7d71e018b54a",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm"
+  },
+  "goog26-2": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001652044",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 2 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "5766b16ff7fbb179f35c4786f60ae86dbbf82ee139ef2edc8233194886b724a2",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm"
+  },
+  "goog26-3": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001652044",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 3 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "3267e0c15cde9217466cc9a835d31d5903df8952e4e5c134ba93023f44dbc761",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm"
+  },
+  "goog26-4": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001652044",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 4 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "195b2217c72d57e89656e5bb8cc34639d5c4cb15aceb385ba96c1ece558be9f7",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm"
+  },
+  "goog26-5": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001652044",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 5 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "fa34f26ad8334af3a85a8461f68e2f1b548ee911053934d187e485aad5403eb9",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm"
+  },
+  "goog26-6": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001652044",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 6 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "4b8030c00195a7a3c8ca7a78ed5237926eeee31bc03dd605516f119d69082bd3",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm"
+  },
+  "goog26-7": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001652044",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 7 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "f1af813cf3cffc04e5062028df231f43fb5b7d8455aaf280a3858f741111d2e9",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm"
+  },
+  "goog26-8": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001652044",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 8 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "418b3ec61a83d5c7e1ce23d35c647e369b21fb75052a27563d2b7f941cb58681",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm"
+  },
+  "goog26-9": {
+    "expected": "REJECTED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001652044",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 9 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "e0139975507254ee248acfe37c7be1701bea96268b67e6f8c84d4eea9e39a96d",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm"
+  },
+  "lif25-2": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001783032",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 2 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "191e6bba1510c0487b0019c37b603165801fea67f3ae45f53efdaa5505722fd5",
+    "url": "https://www.sec.gov/Archives/edgar/data/1783032/000110465925057620/tm2517439d1_8k.htm"
+  },
+  "lif25-3": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001783032",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 3 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "361c8de14755f331373d2021d7ec96269831236db5019e330ff4157145c1a45e",
+    "url": "https://www.sec.gov/Archives/edgar/data/1783032/000110465925057620/tm2517439d1_8k.htm"
+  },
+  "lif25-4": {
+    "expected": "APPROVED",
+    "format": "conditional authority",
+    "issuer": "SEC_CIK:0001783032",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 4 / conditional authority",
+    "market": "US_SEC",
+    "phrase_span": [
+      0,
+      8
+    ],
+    "sha256": "3e9735fa512e01b96d0e1ea8d0aadcb186361fc83b572b876001797ddbed48de",
+    "url": "https://www.sec.gov/Archives/edgar/data/1783032/000110465925057620/tm2517439d1_8k.htm"
+  },
+  "msft25-2": {
+    "expected": "APPROVED",
+    "format": "result cell and first tally percentage",
+    "issuer": "SEC_CIK:0000789019",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 2 / result cell and first tally percentage",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "961cf335234029d7b3e670e558aa2486d7e916bbc35cedc51028d3c7144c5935",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525311196/d34077d8k.htm"
+  },
+  "msft25-3": {
+    "expected": "APPROVED",
+    "format": "result cell and first tally percentage",
+    "issuer": "SEC_CIK:0000789019",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 3 / result cell and first tally percentage",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "556545814e4fa856eb8bfa7b4a7ec73a441e5af88c5a00a9e9a0c37fab78dfad",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525311196/d34077d8k.htm"
+  },
+  "msft25-4": {
+    "expected": "APPROVED",
+    "format": "short narrative excerpt",
+    "issuer": "SEC_CIK:0000789019",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 4 / short narrative excerpt",
+    "market": "US_SEC",
+    "phrase_span": [
+      0,
+      16
+    ],
+    "sha256": "cac8fc6f1a02e01ac0985cafe949cc13c2be04a0f8a7fb13d122b16d65cef162",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525311196/d34077d8k.htm"
+  },
+  "msft25-5": {
+    "expected": "REJECTED",
+    "format": "short narrative excerpt",
+    "issuer": "SEC_CIK:0000789019",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 5 / short narrative excerpt",
+    "market": "US_SEC",
+    "phrase_span": [
+      0,
+      15
+    ],
+    "sha256": "a40346db8860b4ff128c0c76519bdf5c511b333a6d7047484a4520f123db10e4",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525311196/d34077d8k.htm"
+  },
+  "msft25-8": {
+    "expected": "REJECTED",
+    "format": "short narrative excerpt",
+    "issuer": "SEC_CIK:0000789019",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 8 / short narrative excerpt",
+    "market": "US_SEC",
+    "phrase_span": [
+      0,
+      15
+    ],
+    "sha256": "a40346db8860b4ff128c0c76519bdf5c511b333a6d7047484a4520f123db10e4",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525311196/d34077d8k.htm"
+  },
+  "oi25-2": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000812074",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 2 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "b93b432f4225e203a1661aae49e92d351816eece13c5ee79dd90d8cc2fdf480d",
+    "url": "https://www.sec.gov/Archives/edgar/data/812074/000110465925049508/tm2515249d1_8k.htm"
+  },
+  "oi25-3": {
+    "expected": "APPROVED",
+    "format": "short narrative excerpt",
+    "issuer": "SEC_CIK:0000812074",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 3 / short narrative excerpt",
+    "market": "US_SEC",
+    "phrase_span": [
+      13,
+      21
+    ],
+    "sha256": "952964a3dc9799ec3a3066eb436a2b7f3aad3040578ff21ca044c9025c73be1b",
+    "url": "https://www.sec.gov/Archives/edgar/data/812074/000110465925049508/tm2515249d1_8k.htm"
+  },
+  "oi25-4": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0000812074",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 4 / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "2b6aa035da36bf1bf7ee7699ad8315ec540b7e01f8212a8c033b09fe67c3c444",
+    "url": "https://www.sec.gov/Archives/edgar/data/812074/000110465925049508/tm2515249d1_8k.htm"
+  },
+  "org25-auditor": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001661181",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / auditor / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "c84eaf65aed8c49f56be0c496714ec068be039b356fc2b46aa8fb774ad385e70",
+    "url": "https://www.sec.gov/Archives/edgar/data/1661181/000119312525145767/d887674d8k.htm"
+  },
+  "org25-executive compensation": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001661181",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / executive compensation / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "8c4daa552f32b18385476c36bec34908f0225c591d4e9df8b0bbeefc01a82c85",
+    "url": "https://www.sec.gov/Archives/edgar/data/1661181/000119312525145767/d887674d8k.htm"
+  },
+  "org25-preferred stock conversion": {
+    "expected": "APPROVED",
+    "format": "tally cells in source order",
+    "issuer": "SEC_CIK:0001661181",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / preferred stock conversion / tally cells in source order",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "80c9430297c189fb019b965f17c94c4da4db1a5f77d1a91796e3dbd05dc64d13",
+    "url": "https://www.sec.gov/Archives/edgar/data/1661181/000119312525145767/d887674d8k.htm"
+  },
+  "prelim23-2": {
+    "expected": null,
+    "format": "preliminary",
+    "issuer": "SEC_CIK:0001419041",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 2 / preliminary",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "2b8f821dd71a2efaad48e55139e1399b73fbf6d74fe331ee8f00fba30f322f52",
+    "url": "https://www.sec.gov/Archives/edgar/data/1419041/000119312523238588/d538582d8k.htm"
+  },
+  "prelim23-3": {
+    "expected": null,
+    "format": "ambiguous preliminary frequency vote",
+    "issuer": "SEC_CIK:0001419041",
+    "kind": "8-K:5.07",
+    "locator": "Item 5.07 / 3 / ambiguous preliminary frequency vote",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "13a462004005a0be7f484a44be7b0aef8a63b85ce7bfb416976f5f06e82ad1d6",
+    "url": "https://www.sec.gov/Archives/edgar/data/1419041/000119312523238588/d538582d8k.htm"
+  },
+  "proxy25-reverse split": {
+    "expected": null,
+    "format": "agenda only",
+    "issuer": "SEC_CIK:0001107421",
+    "kind": "PRE14A",
+    "locator": "Proxy / reverse split / agenda only",
+    "market": "US_SEC",
+    "phrase_span": null,
+    "sha256": "af95d1cd9a6e711cb54a4f4fa2dbc1ad6f53f3ae266cfb65a47247a5284aac78",
+    "url": "https://www.sec.gov/Archives/edgar/data/1107421/000119312525116509/d921291dpre14a.htm"
+  }
+}
