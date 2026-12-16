@@ -1,0 +1,284 @@
+{
+  "0001193125-24-144374": {
+    "company": "Paragon 28, Inc.",
+    "format": "grouped_with_frequency",
+    "issuer": "SEC_CIK:0001531978",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "All matters voted on at the Annual Meeting were approved",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "election of"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "All matters voted on at the Annual Meeting were approved",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "compensation of the named executive officers"
+      },
+      {
+        "abstention_reason": "NON_BINARY_FREQUENCY",
+        "evidence_cue": null,
+        "number": "3",
+        "outcome": null,
+        "title_cue": "frequency"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "All matters voted on at the Annual Meeting were approved",
+        "number": "4",
+        "outcome": "APPROVED",
+        "title_cue": "independent registered public accounting firm"
+      }
+    ],
+    "sha256": "97da50ab46ebd60e82942e8012e5ec1689236392f361e3bc5c6623f56f593668",
+    "stratum": "grouped",
+    "url": "https://www.sec.gov/Archives/edgar/data/1531978/000119312524144374/d837077d8k.htm"
+  },
+  "0001193125-24-159929": {
+    "company": "Addus HomeCare Corp",
+    "format": "inline_with_numbered_tallies",
+    "issuer": "SEC_CIK:0001468328",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "elected R Dirk Allison",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "R Dirk Allison"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "ratified the appointment of PricewaterhouseCoopers",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "PricewaterhouseCoopers"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "iii approved on an advisory non binding basis",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "compensation of its named executive officers"
+      }
+    ],
+    "sha256": "0079df3e88d6fb79ef8bfa596ad85755c273169f942d202f284f7e4fd69e4b57",
+    "stratum": "inline",
+    "url": "https://www.sec.gov/Archives/edgar/data/1468328/000119312524159929/d632717d8k.htm"
+  },
+  "0001193125-24-160781": {
+    "company": "ROPER TECHNOLOGIES INC",
+    "format": "grouped_with_numbered_subset",
+    "issuer": "SEC_CIK:0000882835",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "was elected",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "Election of directors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "proposals 2 3 and 4 were approved",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "compensation of the company s named executive officers"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "proposals 2 3 and 4 were approved",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "PricewaterhouseCoopers"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "proposals 2 3 and 4 were approved",
+        "number": "4",
+        "outcome": "APPROVED",
+        "title_cue": "majority voting requirements"
+      }
+    ],
+    "sha256": "c954f84794497bde597396ef71a10bbdb5974634b6fa9c3daca6e78181bd8437",
+    "stratum": "grouped",
+    "url": "https://www.sec.gov/Archives/edgar/data/882835/000119312524160781/d858814d8k.htm"
+  },
+  "0001437749-23-031502": {
+    "company": "RUSH ENTERPRISES INC \\TX\\",
+    "format": "non_voting",
+    "issuer": "SEC_CIK:0001012019",
+    "proposals": [],
+    "sha256": "13ec88fa1a71dbe2ed5d683520062d9a902afca38ed1ec2660ae3c9f4177d3c6",
+    "stratum": "control",
+    "url": "https://www.sec.gov/Archives/edgar/data/1012019/000143774923031502/rusha20231113_8k.htm"
+  },
+  "0001437749-24-000183": {
+    "company": "BLACKBOXSTOCKS INC.",
+    "format": "grouped_with_inline_agenda",
+    "issuer": "SEC_CIK:0001567900",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "each of the matters submitted to a vote",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "election of five directors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "each of the matters submitted to a vote",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "Turner Stone"
+      }
+    ],
+    "sha256": "20f34caf9d84b8bc1216a2ff446adfe9e494205a172fe0e4a54be5d8dbcc6152",
+    "stratum": "grouped",
+    "url": "https://www.sec.gov/Archives/edgar/data/1567900/000143774924000183/blkbx20240102_8k.htm"
+  },
+  "0001437749-25-020784": {
+    "company": "BK Technologies Corp",
+    "format": "inline_with_numbered_tallies",
+    "issuer": "SEC_CIK:0000002186",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "i elected Joshua S Horowitz",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "directors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "ii ratified the appointment of Cherry Bekaert",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "independent registered public accounting firm"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "iii approved on an advisory non binding basis",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "compensation"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "iv approved the 2025 Plan",
+        "number": "4",
+        "outcome": "APPROVED",
+        "title_cue": "2025 Plan"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "v approved the ESPP",
+        "number": "5",
+        "outcome": "APPROVED",
+        "title_cue": "ESPP"
+      }
+    ],
+    "sha256": "095aa417f81dada7108f1eeca1095c091264e2b6a5954c0be39fd81fa95ae59d",
+    "stratum": "inline",
+    "url": "https://www.sec.gov/Archives/edgar/data/2186/000143774925020784/bkti20250616_8k.htm"
+  },
+  "0001437749-25-020948": {
+    "company": "Fluent, Inc.",
+    "format": "tally_only",
+    "issuer": "SEC_CIK:0001460329",
+    "proposals": [
+      {
+        "abstention_reason": "NO_DECLARED_BINARY_RESULT",
+        "evidence_cue": null,
+        "number": "1",
+        "outcome": null,
+        "title_cue": "election of seven directors"
+      },
+      {
+        "abstention_reason": "NO_DECLARED_BINARY_RESULT",
+        "evidence_cue": null,
+        "number": "2",
+        "outcome": null,
+        "title_cue": "2024 Compensation"
+      },
+      {
+        "abstention_reason": "NO_DECLARED_BINARY_RESULT",
+        "evidence_cue": null,
+        "number": "3",
+        "outcome": null,
+        "title_cue": "Grant Thornton"
+      },
+      {
+        "abstention_reason": "NO_DECLARED_BINARY_RESULT",
+        "evidence_cue": null,
+        "number": "4",
+        "outcome": null,
+        "title_cue": "November 29 2024"
+      },
+      {
+        "abstention_reason": "NO_DECLARED_BINARY_RESULT",
+        "evidence_cue": null,
+        "number": "5",
+        "outcome": null,
+        "title_cue": "March 19 2025"
+      },
+      {
+        "abstention_reason": "NO_DECLARED_BINARY_RESULT",
+        "evidence_cue": null,
+        "number": "6",
+        "outcome": null,
+        "title_cue": "convertible subordinated promissory notes"
+      },
+      {
+        "abstention_reason": "NO_DECLARED_BINARY_RESULT",
+        "evidence_cue": null,
+        "number": "7",
+        "outcome": null,
+        "title_cue": "2022 Omnibus Equity Incentive Plan"
+      },
+      {
+        "abstention_reason": "NO_DECLARED_BINARY_RESULT",
+        "evidence_cue": null,
+        "number": "8",
+        "outcome": null,
+        "title_cue": "adjournment of the Annual Meeting"
+      }
+    ],
+    "sha256": "1875453d1571ad2ec84e51ec156e448d776a504bd1a6d68204727563b4ae82f8",
+    "stratum": "tally",
+    "url": "https://www.sec.gov/Archives/edgar/data/1460329/000143774925020948/flnt20250620_8k.htm"
+  },
+  "0001439288-20-000151": {
+    "company": "Rexnord Corp",
+    "format": "inline_with_tallies",
+    "issuer": "SEC_CIK:0001439288",
+    "proposals": [
+      {
+        "abstention_reason": null,
+        "evidence_cue": "elected three directors",
+        "number": "1",
+        "outcome": "APPROVED",
+        "title_cue": "directors"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "ii approved on an advisory basis",
+        "number": "2",
+        "outcome": "APPROVED",
+        "title_cue": "compensation of the company s named executive officers"
+      },
+      {
+        "abstention_reason": null,
+        "evidence_cue": "iii ratified the selection of Ernst Young",
+        "number": "3",
+        "outcome": "APPROVED",
+        "title_cue": "Ernst Young"
+      }
+    ],
+    "sha256": "3e9cf6b00e2fdd9199a4c8ffe81aeed4715430e1ae76c5228dcd3e9e8b36c0d9",
+    "stratum": "inline",
+    "url": "https://www.sec.gov/Archives/edgar/data/1439288/000143928820000151/rxn-20200723.htm"
+  }
+}

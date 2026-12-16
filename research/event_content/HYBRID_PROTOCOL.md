@@ -1,0 +1,9 @@
+# Hybrid vote extraction evaluation protocol
+
+Freeze the hybrid and filing-selection code by SHA-256 before seeing the panel. This local freeze has no independent timestamp. Reuse the two pinned archive shards and document byte-length checks from the [release candidate](RC_PROTOCOL.md). Exclude accession numbers from all earlier recorded development or evaluation inputs and never reuse an issuer within this panel.
+
+Select up to eight previously unseen complete primary filings. Target three screened inline enumerations, three grouped declarations, one tally-only case and one ordinary non-voting control. Apply the listed category priority and rank by SHA-256 of `sentio-hybrid-v1:` followed by accession. Keep any shortfall and every selected document. Record screening strata separately from adjudicated layouts. These strata deliberately enrich uncommon language, and their proportions do not estimate population accuracy.
+
+Read the full selected filings and record proposal granularity, identity, a compact title cue, and the declared binary outcome where independently discernible. Treat a director slate as one proposal unless the filing identifies separate proposals. Attribute group declarations only to agenda items known to fall under the declaration. Tally-only, unresolved and non-binary outcomes require abstention. Freeze the human labels and original receipt manifest before scoring either implementation. No parser tweaks follow panel selection.
+
+Score the frozen structured extractor and the hybrid on identical filings. Use the release candidate's one-to-one matching, abstention and document error definitions. Evidence accuracy uses all emitted outcomes as its denominator and requires the correct outcome, a grounded title and the reviewed evidence cue. For hybrid group evidence additionally check the cited count and all cited agenda blocks. This is a single-reviewer benchmark.
