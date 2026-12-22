@@ -1,269 +1,66 @@
-# 🚀 Sentio
+# Sentio
 
-> **Real-time Stock Sentiment Analysis Platform** built with **Spring Boot, WebFlux, Apache Kafka, PostgreSQL, Redis, and VADER Sentiment Analysis**. Sentio continuously ingests financial news, analyzes sentiment in real time, persists scored articles, aggregates market insights, and streams live updates to clients using Server-Sent Events (SSE).
+**Can news and corporate disclosures improve on price data alone when predicting whether an Indian stock will close higher next session?**
 
-![Java](https://img.shields.io/badge/Java-25-orange?style=for-the-badge&logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.0-green?style=for-the-badge&logo=springboot)
-![Kafka](https://img.shields.io/badge/Apache_Kafka-Event_Driven-black?style=for-the-badge&logo=apachekafka)
-![Redis](https://img.shields.io/badge/Redis-Cache-red?style=for-the-badge&logo=redis)
-![Docker](https://img.shields.io/badge/Docker-Compose-blue?style=for-the-badge&logo=docker)
-![WebFlux](https://img.shields.io/badge/Spring-WebFlux-6DB33F?style=for-the-badge)
-![Maven](https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven)
+Sentio is an India-first financial research project focused on equities listed on the National Stock Exchange (NSE). It combines a workspace for inspecting articles, sentiment and price observations with an offline evaluator that reconstructs what was known at the end of each trading day.
 
----
+**The question remains open.** An Indian study needs permission to use both news and price histories, verified adjustments for corporate actions and records of when each input became available. Sentio has yet to secure a dataset that meets all three conditions. The application publishes no forecasts or trading signals.
 
-## 📖 Overview
+[Research design](docs/INDIA_PREDICTION_MVP.md) · [Offline evaluation](research/README.md) · [Local setup](sentio-ui/README.md) · [API contracts](API_CONTRACTS.md)
 
-Financial markets react to news within seconds. Sentio provides a **real-time event-driven pipeline** that continuously collects market news, evaluates sentiment using natural language processing, and exposes aggregated insights through REST APIs and live streaming endpoints.
+## What the evidence shows
 
-Instead of traditional request-response processing, Sentio leverages **Apache Kafka** to build a scalable asynchronous architecture where every component operates independently.
+| Study | Finding | What it establishes |
+| --- | --- | --- |
+| [India news coverage](research/M5_9_INDIA_NEWS_COVERAGE.md) | A GDELT RSS snapshot contained 4,839 entries. None passed the issuer checks for the five pilot securities. | The snapshot yielded no usable observations. It tells us little about coverage over longer periods. |
+| [NSE import checks](research/M5_11_NSE_IMPORT_READINESS.md) | Synthetic price, corporate action and disclosure files exercised duplicate detection, corrections and receipt timestamps. | The import workflow can preserve revisions. Real NSE archival and processing permissions remain unresolved. |
+| [US filing pilot](research/us_fallback/SEC_PILOT_RESULTS.json) | On 216 AAPL holdout days, adding a flag for SEC filings to the previous return direction worsened the Brier score from 0.247824 to 0.248119. Lower is better. | Only 16 days had the flag. The study used retrospectively adjusted prices and did not evaluate filing text or sentiment. |
 
----
+The NSE importer has reviewed mappings for **RELIANCE, TCS, INFY, HDFCBANK and ICICIBANK**. The next step is to verify one permitted Indian source file end to end, including its origin, first receipt and any later corrections.
 
-## ✨ Features
+## How the experiment works
 
-- 📰 Live financial news ingestion from Yahoo Finance RSS
-- 📊 Real-time stock price polling
-- 🧠 VADER-based sentiment analysis
-- ⚡ Event-driven architecture powered by Apache Kafka
-- 📦 Redis-backed rolling sentiment aggregation
-- 📡 Live streaming using Server-Sent Events (SSE)
-- 🌐 Reactive REST APIs built with Spring WebFlux
-- 🐳 Dockerized infrastructure for Kafka, Redis, and ZooKeeper
-- 📈 Interactive dashboard with live market sentiment
+1. **Set the cutoff.** At 18:00 IST on each verified NSE trading day, estimate the probability that the next session’s adjusted close will exceed the current session’s adjusted close. Exclude flat returns, missing sessions and unresolved corporate actions.
+2. **Reconstruct the inputs.** Use only the price adjustments, article versions, scores and event classifications available to Sentio by the cutoff. Count syndicated copies of a story once. A headline published at 17:55 but first received at 18:04 cannot inform that day’s estimate.
+3. **Compare like with like.** Split candidate dates chronologically into 60% training, 20% validation and 20% holdout. Keep securities from the same date together and remove labels that cross split boundaries. Compare historical frequency, prior direction, price-only, news-only and combined models on the same observations. An optional sixth model adds [corporate event features](research/event_features.py).
+4. **Measure the difference.** Report Brier score, log loss, calibration, directional accuracy and coverage. Before publishing any forecast, require an improvement over baselines on untouched data and in a prospective trial where predictions are recorded before outcomes are known.
 
----
+The [data eligibility checks](research/readiness.py) distinguish retrospective analysis from point-in-time evaluation. Redistribution and commercial use require separate permission checks.
 
-# 🏗️ Architecture
+### Research on filing content
 
-```text
-                    Yahoo Finance RSS
-                           │
-                           ▼
-                  RSS News Scraper
-                           │
-                           ▼
-                  Kafka (raw-news)
-                           │
-                           ▼
-              Sentiment Processor (VADER)
-                           │
-                           ▼
-              Kafka (sentiment-out)
-                           │
-                           ▼
-                 Sentiment Aggregator
-                     ┌─────┴─────┐
-                     ▼           ▼
-               PostgreSQL   Redis Cache
-                           │
-        ┌──────────────────┴──────────────────┐
-        ▼                                     ▼
-   REST API                            SSE Stream
-        │                                     │
-        └──────────── Dashboard ──────────────┘
+A [separate research checkpoint](https://github.com/HarshitS17/sentio/blob/56a652892ed06258bb483ffcdf4508b7ee4c6d44/research/FOUNDATION_RELEASE.md) tested whether the types of events reported in SEC filings improved forecasts. Across 747 observations from three US issuers, the study found no clear improvement over prices alone.
+
+That checkpoint also explores a more basic question. Can Sentio extract a shareholder vote outcome and point to the exact text that supports it? On eight fresh filings, the prototype matched all 29 proposals but recovered only 3 of 20 declared outcomes. Reliable extraction remains an open problem.
+
+## Run the research checks
+
+From the repository root, use a Python environment compatible with the [pinned NumPy version](research/requirements.txt). These checks run on synthetic fixtures without a database or market feed.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r research/requirements.txt
+python3 -B -m unittest discover -s research -p 'test_pipeline.py' -v
+python3 -B -m unittest discover -s research -p 'test_event_features.py' -v
+python3 -B -m unittest discover -s research -p 'test_readiness.py' -v
 ```
 
----
+Passing tests verify software behavior. For an experiment with authorized data, follow the [calendar, export and evaluation guide](research/README.md). The evaluator writes a local `report.json` and `samples.jsonl` with the results and underlying observations.
 
-# ⚙️ Tech Stack
+## Explore the application
 
-| Category | Technology |
-|----------|------------|
-| Language | Java 25 |
-| Framework | Spring Boot 4 |
-| Reactive Programming | Spring WebFlux |
-| Messaging | Apache Kafka |
-| Durable news storage | PostgreSQL via reactive R2DBC; Flyway migrations |
-| Cache | Redis |
-| NLP | VADER Sentiment Analysis |
-| Data Source | Yahoo Finance RSS |
-| Streaming | Server-Sent Events (SSE) |
-| Build Tool | Maven |
-| Containerization | Docker & Docker Compose |
+The **Next.js workspace** displays source-linked news, raw price history, rolling sentiment and a browser-local watchlist. The default API catalog contains AAPL, TSLA, NVDA and MSFT, independently of the NSE research pilot. External polling is **off by default**. A fresh database can legitimately return empty results.
 
----
+The **Spring Boot backend** with **WebFlux** uses Kafka for article processing, VADER for headline sentiment, PostgreSQL for durable observations and Redis for rolling summaries. REST serves stored observations and Server-Sent Events stream sentiment updates. A sentiment score describes the text. Only the offline evaluator tests whether it helps predict returns.
 
-# 🔄 Data Flow
+Follow the [local setup guide](sentio-ui/README.md) to start the Docker Compose services, apply Flyway migrations and run the API and frontend. Open the [local dashboard](http://localhost:3000/dashboard) or inspect the API directly.
 
-1. RSS Scraper continuously fetches financial news.
-2. News articles are published to Kafka (`raw-news` topic).
-3. Sentiment Processor consumes articles and computes sentiment using VADER.
-4. Processed results are published to Kafka (`sentiment-out` topic).
-5. Sentiment Aggregator maintains rolling sentiment statistics in Redis.
-6. Sentiment aggregation writes scored article provenance to PostgreSQL and updates Redis's current rolling window.
-7. REST APIs expose current snapshots, prices, ticker catalog, and persisted news.
-8. SSE streams push live sentiment updates directly to connected clients.
-
----
-
-# 📂 Project Structure
-
-```text
-sentio/
-│
-├── src/
-│   ├── main/
-│   │   ├── java/com/sentio/
-│   │   │   ├── config/
-│   │   │   ├── controller/
-│   │   │   ├── model/
-│   │   │   ├── processor/
-│   │   │   ├── scraper/
-│   │   │   ├── stream/
-│   │   │   └── SentioApplication.java
-│   │   └── resources/
-│   │       ├── application.yaml
-│   │       └── static/
-│   │           └── index.html
-│   │
-│   └── test/
-│
-├── docker-compose.yml
-├── pom.xml
-└── README.md
-```
-
----
-
-# 🌐 API Endpoints
-
-## Sentiment APIs
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/sentiment/summary` | Overall market sentiment |
-| GET | `/api/sentiment/snapshot/{ticker}` | Sentiment snapshot for a stock |
-| GET | `/api/sentiment/stream/{ticker}` | Live SSE sentiment updates |
-
----
-
-## Price APIs
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/price/{ticker}` | Latest stock price |
-| GET | `/api/price/full/{ticker}` | Price + sentiment information |
-
----
-
-# 🚀 Getting Started
-
-## Prerequisites
-
-- Java 25+
-- Maven
-- Docker Desktop
-- PostgreSQL credentials configured with `DB_USERNAME` and `DB_PASSWORD` (see `.env.example`)
-
----
-
-## Clone Repository
-
-```bash
-git clone https://github.com/HarshitS17/sentio.git
-cd sentio
-```
-
----
-
-## Start Infrastructure
-
-Create a local environment file and choose a database password:
-
-```bash
-cp .env.example .env
-```
-
-Start local services, then load the same database credentials into the shell that runs Spring Boot:
-
-```bash
-docker compose up -d
-set -a
-source .env
-set +a
-```
-```
-
-This starts:
-
-- Apache Kafka
-- ZooKeeper
-- Redis
-
----
-
-## Run the Application
-
-```bash
-./mvnw spring-boot:run
-```
-
-The application will start on:
-
-```
-http://localhost:8080
-```
-
----
-
-# 📡 Live Streaming
-
-Connect to the Server-Sent Events endpoint:
-
-```bash
+```sh
+curl http://localhost:8080/api/tickers
+curl http://localhost:8080/api/health
+curl http://localhost:8080/api/news
 curl -N http://localhost:8080/api/sentiment/stream/AAPL
 ```
 
-Example response:
-
-```text
-event: sentiment-update
-data: {
-  "ticker":"AAPL",
-  "rollingAverage":0.42,
-  "trend":"POSITIVE",
-  "sampleCount":3,
-  "recentHeadlines":[],
-  "generatedAt":"2026-11-17T12:00:00Z"
-}
-```
-
----
-
-# Frontend product scope
-
-The India-first, next-trading-day prediction direction and its evidence gate are documented in [docs/INDIA_PREDICTION_MVP.md](docs/INDIA_PREDICTION_MVP.md). Sentio does not currently generate stock-movement forecasts.
-
-The current public preview exposes the dashboard, tracked stock directory and detail pages, persisted news feed, and a browser-local watchlist. The frontend loads its tracked symbols from `GET /api/tickers`; a missing API or missing market data is shown as unavailable instead of being replaced with generated values. The news feed uses `GET /api/news` for source-linked, paginated articles.
-
-The watchlist is stored only in the current browser. Security detail includes raw stored price observations where available. Login, account sync, alert delivery and report generation remain unavailable. The analytics route explains research scope and evidence requirements. The alerts, reports and settings routes describe their availability. See [frontend setup and local verification](sentio-ui/README.md).
-
----
-
-# 🎯 Future Improvements
-
-- Authentication & user watchlists
-- Historical sentiment analytics
-- Market trend prediction
-- Multi-source news aggregation
-- AI-powered sentiment classification
-- Alert notifications for sentiment changes
-- Kubernetes deployment
-- Prometheus & Grafana monitoring
-
----
-
-# ⭐ Why Sentio?
-
-Sentio demonstrates modern backend engineering concepts including:
-
-- Reactive programming with Spring WebFlux
-- Event-driven microservice architecture
-- Asynchronous processing using Kafka
-- Redis caching strategies
-- Real-time streaming with SSE
-- NLP-based sentiment analysis
-- Dockerized distributed systems
-
-It serves as a practical example of building scalable, low-latency backend systems for real-time financial analytics.
+The stream can remain idle until an update arrives. See the [API contracts](API_CONTRACTS.md) for price history, filtering, pagination and unavailable-data responses.
